@@ -303,11 +303,11 @@ const anims = {
   },
   run: {
     loop: true, dur: 26, step: 2, keys: [
-      { t: 0, ...STAND, lean: 18, legF: { to: [9, 1] }, legB: { to: [-9, 4] }, armB: [50, 70], hip: [1, -3], ...pole(40, 50, 125), extra: { ...X0, cape: -75, tail: -55, flick: -1 } },
-      { t: 6, legF: { to: [0, 0] }, legB: { to: [-2, 7] }, armB: [10, 70], hip: [1, -1], ...pole(44, 48, 128), extra: { ...X0, cape: -70, tail: -48, flick: -1 } },
-      { t: 13, legF: { to: [-9, 4] }, legB: { to: [9, 1] }, armB: [-45, 60], hip: [1, -3], ...pole(48, 46, 130), extra: { ...X0, cape: -78, tail: -58, flick: -1 } },
-      { t: 19, legF: { to: [-2, 7] }, legB: { to: [0, 0] }, armB: [-10, 60], hip: [1, -1], ...pole(44, 48, 128), extra: { ...X0, cape: -70, tail: -48, flick: -1 } },
-      { t: 26, legF: { to: [9, 1] }, legB: { to: [-9, 4] }, armB: [50, 70], hip: [1, -3], ...pole(40, 50, 125), extra: { ...X0, cape: -75, tail: -55, flick: -1 } },
+      { t: 0, ...STAND, lean: 14, legF: { to: [9, 1] }, legB: { to: [-9, 4] }, armB: [50, 70], hip: [1, -2], ...pole(25, 30, -112), extra: { ...X0, cape: -75, tail: -55, flick: -1 } },
+      { t: 6, legF: { to: [0, 0] }, legB: { to: [-2, 7] }, armB: [10, 70], hip: [1, 0], ...pole(22, 32, -118), extra: { ...X0, cape: -68, tail: -45, flick: -1 } },
+      { t: 13, legF: { to: [-9, 4] }, legB: { to: [9, 1] }, armB: [-45, 60], hip: [1, -2], ...pole(25, 30, -112), extra: { ...X0, cape: -78, tail: -58, flick: -1 } },
+      { t: 19, legF: { to: [-2, 7] }, legB: { to: [0, 0] }, armB: [-10, 60], hip: [1, 0], ...pole(22, 32, -118), extra: { ...X0, cape: -68, tail: -45, flick: -1 } },
+      { t: 26, legF: { to: [9, 1] }, legB: { to: [-9, 4] }, armB: [50, 70], hip: [1, -2], ...pole(25, 30, -112), extra: { ...X0, cape: -75, tail: -55, flick: -1 } },
     ],
   },
   crouch: {
@@ -556,7 +556,7 @@ const anims = {
   dtilt: {
     dur: 28, keys: [
       { t: 0, ...STAND, hip: [0, -6], lean: 22, legF: { to: [5, 0] }, legB: { to: [-5, 0] }, ...pole(30, 50, 130) },
-      { t: 4, ease: 'out', headFrame: 'atk', ...pole(-30, 70, -110), extra: { ...X0, cape: -40 } },
+      { t: 4, ease: 'out', headFrame: 'atk', ...pole(-30, 70, -95), extra: { ...X0, cape: -40 } },
       { t: 7, ease: 'in', hip: [2, -8], lean: 26, legF: { to: [8, 0] }, ...pole(60, 20, 76), extra: { ...X0, cape: -70, tail: -35, wick: 1 } },
       { t: 10, ...pole(70, 20, 82) },
       { t: 28, ease: 'io', ...STAND },
@@ -610,6 +610,7 @@ const anims = {
       { t: 18, ease: 'in', headFlip: true, lean: -8, hip: [-1, -6], ...pole(-70, -10, -100), extra: { ...X0, cape: 30, tail: 20, wick: 1 } },
       { t: 24, ...pole(-76, -10, -104) },
       { t: 36, headFlip: false },
+      { t: 42, ease: 'io', ...pole(-10, 60, 210), lean: 0, hip: [0, -2] },
       { t: 50, ease: 'io', ...STAND },
     ],
   },
@@ -924,13 +925,13 @@ const moves = {
     anim: 'nair', total: 36, landLag: 7, autocancel: [4, 28], sfx: { 5: 'whoosh', 14: 'swingS' },
     hitboxes: [
       { start: 6, end: 9, at: 'chest', r: 14, dmg: 5, angle: 70, bkb: 2.2, kbg: 1.0, ...LIGHT },
-      { start: 14, end: 19, at: 'chest', r: 15, dmg: 7, angle: 48, bkb: 2.8, kbg: 2.9, group: 1, ...LIGHT },
+      { start: 14, end: 19, at: 'chest', r: 15, dmg: 7, angle: 48, bkb: 2.9, kbg: 3.2, group: 1, ...LIGHT },
     ],
   },
   fair: {
     anim: 'fair', total: 36, landLag: 8, autocancel: [4, 24], sfx: { 6: 'swingM' }, trail: TRAIL(6, 13),
     hitboxes: [
-      { start: 7, end: 10, at: 'wTip', r: 7, dmg: 13, angle: 45, bkb: 2.9, kbg: 3.6, ...LIGHT },
+      { start: 7, end: 10, at: 'wTip', r: 7, dmg: 13, angle: 45, bkb: 2.9, kbg: 3.9, ...LIGHT },
       { start: 7, end: 10, at: 'wMid', r: 6, dmg: 10, angle: 50, bkb: 2.7, kbg: 2.6 },
       { start: 7, end: 10, at: 'handF', r: 6, dmg: 7, angle: 50, bkb: 2.7, kbg: 2.2 },
     ],
@@ -946,7 +947,7 @@ const moves = {
   uair: {
     anim: 'uair', total: 32, landLag: 7, autocancel: [3, 22], sfx: { 5: 'swingM' }, trail: TRAIL(5, 12),
     hitboxes: [
-      { start: 6, end: 10, at: 'wTip', r: 7, dmg: 10, angle: 85, bkb: 2.7, kbg: 3.0, ...LIGHT },
+      { start: 6, end: 10, at: 'wTip', r: 7, dmg: 10, angle: 85, bkb: 2.8, kbg: 3.3, ...LIGHT },
       { start: 6, end: 10, at: 'wMid', r: 6, dmg: 7, angle: 90, bkb: 2.6, kbg: 2.6 },
       { start: 6, end: 10, at: 'handF', r: 6, dmg: 6, angle: 90, bkb: 2.6, kbg: 2.2 },
     ],
@@ -1061,7 +1062,7 @@ const wispHit = { dmg: 5, angle: 60, bkb: 2.3, kbg: 1.0, element: 'light', dir: 
 
 const projectiles = {
   wisp: {
-    r: 5, life: 840, collide: 'none', reflectable: false, minBreak: 10, blinkOut: 90, pierce: true,
+    r: 5, life: 840, collide: 'none', reflectable: false, destructible: false, blinkOut: 90, pierce: true,
     hit: (p) => (p.age > 10 && !p.data.shy ? wispHit : null),
     // A wisp spends itself on whatever it touches, but merely glances off a shield.
     onHit(p, t, w, res) { if (res !== 'shield') p.kill(); },
@@ -1177,8 +1178,17 @@ function dazzleFx(R) {
     draw(L, i) {
       const k = [0.35, 0.7, 1, 1, 1, 1, 1][i];
       const rr = Math.round(R * k);
-      if (i < 3) { L.disc(0, 0, rr, 'W'); if (i > 0) L.disc(0, 0, Math.max(1, rr - 3), 'F'); }
-      else {
+      if (i === 0) L.disc(0, 0, rr, 'W');
+      else if (i < 3) {
+        // dithered bloom with a hard bright rim
+        for (let y = -rr; y <= rr; y++) for (let x = -rr; x <= rr; x++) {
+          const d = Math.hypot(x, y);
+          if (d > rr) continue;
+          if (d > rr - 2) L.px(x, y, 'W');
+          else if ((x + y + i) % 2 === 0 && d > rr * (i === 1 ? 0.2 : 0.55)) L.px(x, y, 'F');
+          else if (d <= rr * 0.2 && i === 1) L.px(x, y, 'W');
+        }
+      } else {
         const th = [0, 0, 0, 3, 2, 2, 1][i];
         for (let y = -rr - 1; y <= rr + 1; y++) for (let x = -rr - 1; x <= rr + 1; x++) {
           const d = Math.hypot(x, y);
@@ -1253,34 +1263,43 @@ function portrait(L) {
   for (const [x, y] of [[19, 37], [20, 38], [21, 39], [21, 40], [20, 41]]) { P(x + 1, y, 'o'); P(x, y + 1, 'o'); }
   for (const [x, y] of [[19, 37], [20, 38], [21, 39], [21, 40]]) P(x, y, 'y');
   P(20, 41, 'Y');
-  // wick flame with a soft halo
-  for (const [x, y] of [[14, 40], [15, 44], [20, 45], [19, 47], [13, 43], [21, 43]]) P(x, y, 'r');
+  // wick flame
   R(16, 37, 18, 37, 'o'); P(15, 38, 'o'); P(19, 38, 'o'); P(15, 39, 'o'); P(19, 39, 'o'); P(15, 40, 'o'); P(19, 40, 'o');
   P(16, 41, 'o'); P(18, 41, 'o'); P(16, 42, 'o'); P(18, 42, 'o'); P(17, 43, 'o');
   R(16, 38, 18, 39, 'f'); R(16, 40, 18, 40, 'F'); P(17, 41, 'F'); P(17, 42, 'f'); P(17, 39, 'W'); P(17, 40, 'W'); P(16, 38, 'r'); P(18, 38, 'r');
+  P(14, 42, 'f'); P(20, 44, 'F'); P(19, 46, 'f');
 
-  // --- coat shoulders
-  L.ellipse(0, 1, 23, 11, 'o');
-  L.ellipse(0, 1, 22, 10, 'C');
-  L.ellipse(-3, 2, 19, 8, 'c');
-  L.ellipse(-8, 5, 9, 4, 'v');
-  // cape edge and seam
-  for (let x = -21; x <= 21; x++) { const y = Math.round(8 - Math.abs(x) * 0.28); P(x, y, 'o'); P(x, y - 1, 'C'); }
-  // lapels / front opening with brass buttons
-  R(-1, 0, 1, 9, 'C'); P(0, 9, 'o'); R(0, 0, 0, 8, 'o');
-  P(-3, 3, 'Y'); P(-3, 4, 'u'); P(3, 3, 'Y'); P(3, 4, 'y');
-  // glove on the pole
-  L.ellipse(15, 8, 4, 3, 'o'); L.ellipse(15, 8, 3, 2, 'k'); P(14, 9, 'v'); R(16, 7, 17, 7, 'K');
+  // --- shoulders under a short capelet
+  L.ellipse(0, -2, 24, 13, 'o');
+  L.ellipse(0, -2, 23, 12, 'C');
+  L.ellipse(0, 3, 22, 9, 'o');
+  L.ellipse(0, 3, 21, 8, 'c');
+  // capelet light: top-left rim and a softer band
+  for (let x = -20; x <= 20; x++) {
+    const top = Math.round(3 + 8 * Math.sqrt(Math.max(0, 1 - (x / 21) ** 2)));
+    if (x < 6) P(x, top, 'v');
+    if (x < -6) P(x, top - 1, 'v');
+  }
+  // folds and a soft shadow on the right
+  for (const fx0 of [-12, -5, 5, 12]) { P(fx0, 4, 'C'); P(fx0, 3, 'C'); }
+  for (let x = 10; x <= 19; x++) P(x, 3 + Math.round((x - 10) * -0.3), 'C');
+  // scalloped hem shadow
+  for (let x = -18; x <= 18; x += 6) { P(x, -3 + Math.round(Math.abs(x) * 0.05), 'C'); P(x + 1, -4 + Math.round(Math.abs(x) * 0.05), 'C'); }
+  // coat front below the capelet, with brass buttons
+  R(-3, 0, 3, 1, 'C'); P(-2, 0, 'y'); P(2, 0, 'Y');
 
   // --- high collar, flaring up either side of the lantern base
-  L.poly([[-15, 9], [-8, 9], [-8, 21], [-13, 24]], 'o');
-  L.poly([[-14, 10], [-9, 10], [-9, 20], [-12, 22]], 'c');
-  H(-13, -10, 20, 'v'); P(-12, 21, 'v'); R(-9, 10, -9, 19, 'C');
-  L.poly([[8, 9], [15, 9], [13, 24], [8, 21]], 'o');
-  L.poly([[9, 10], [14, 10], [12, 22], [9, 20]], 'C');
-  R(9, 11, 9, 19, 'c'); P(12, 21, 'c');
-  // warm lantern light on the collar tips
-  P(-12, 22, 'f'); P(-11, 21, 'F'); P(11, 21, 'f'); P(12, 22, 'r');
+  L.poly([[-15, 8], [-7, 8], [-7, 23], [-14, 27]], 'o');
+  L.poly([[-14, 9], [-8, 9], [-8, 22], [-13, 25]], 'c');
+  R(-13, 10, -12, 23, 'v'); P(-12, 24, 'v');
+  R(-8, 10, -8, 20, 'C');
+  L.poly([[7, 8], [15, 8], [14, 27], [7, 23]], 'o');
+  L.poly([[8, 9], [14, 9], [13, 25], [8, 22]], 'C');
+  R(8, 10, 8, 20, 'c'); R(11, 21, 12, 22, 'c');
+  // the lantern's warm light catching the collar's inner edges
+  P(-9, 21, 'f'); P(-8, 20, 'r'); P(-10, 22, 'F'); P(9, 20, 'r'); P(10, 21, 'f');
+  // clasp
+  R(-2, 6, 2, 8, 'o'); R(-1, 7, 1, 7, 'y'); P(-1, 7, 'u');
 
   // --- lantern base (neck socket)
   R(-5, 9, 5, 13, 'o'); R(-4, 10, 4, 12, 'y'); H(-4, -2, 12, 'u'); H(2, 4, 10, 'Y');
@@ -1315,8 +1334,8 @@ function portrait(L) {
   }
   // small, kind smile of darker flame
   P(cx - 2, 20, 'r'); P(cx - 1, 19, 'r'); P(cx, 19, 'r'); P(cx + 1, 19, 'r'); P(cx + 2, 20, 'r');
-  // glow spilling onto the side pane
-  P(-7, 22, 'r'); P(-7, 23, 'r'); P(-8, 24, 'r'); P(-6, 25, 'r'); P(-7, 26, 'r'); P(-6, 21, 'r');
+  // glow on the side pane
+  for (let y = 20; y <= 28; y++) { P(-7 + (y % 2), y, 'r'); if (y > 22 && y < 26) P(-8 + (y % 2), y, 'r'); }
   // glass glints (top-left light)
   P(8, 33, 'g'); P(9, 32, 'g'); P(8, 32, 'g'); P(7, 33, 'g'); P(-9, 33, 'g'); P(-8, 32, 'g');
 
@@ -1349,7 +1368,7 @@ export default {
     { r: '#6b2fc2', f: '#a970ff', F: '#dcc2ff', W: '#fbf6ff', q: '#231a3a', v: '#e8e0c8', c: '#bfb497', C: '#857a62', t: '#4a4235', T: '#2e2920' },
   ],
   stats: {
-    weight: 90, walkSpeed: 1.15, runSpeed: 2.75, airSpeed: 2.0, airAccel: 0.16, gravity: 0.31, fallSpeed: 4.1,
+    weight: 90, walkSpeed: 1.15, runSpeed: 2.75, airSpeed: 2.0, airAccel: 0.16, gravity: 0.32, fallSpeed: 4.2,
     fastFallSpeed: 6.4, jumpSpeed: 7.0, hopSpeed: 4.6, djumpSpeed: 7.8, jumps: 2, w: 6, h: 40, bodyR: 6,
     ledgeReach: [12, 32],
   },

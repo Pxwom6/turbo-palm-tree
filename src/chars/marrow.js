@@ -458,18 +458,18 @@ const myAnims = {
   // --- strong attacks
   // Anchor swing: unslings the anchor and brings it down over the top.
   fstrong: {
-    dur: 54, keys: [
+    dur: 50, keys: [
       { t: 0, ...STAND },
       { t: 4, ease: 'out', headFrame: 'atk', armB: [-150, 10], lean: -4, ...X({ anchor: 0, whip: 1, whipHand: 1, whipAng: -150, whipLen: 3 }) },
       { t: 9, ease: 'out', armB: [-120, 10], lean: -16, hip: [-3, -1], armF: [20, 40], weapon: 60, ...X({ whipAng: -110, whipLen: 6, hem: 0 }) },
       { t: 13, ease: 'in', armB: [-190, 0], lean: -6, ...X({ whipAng: -185, whipLen: 8, hem: -20 }) },
       { t: 16, ease: 'in', armB: [-250, 0], lean: 20, hip: [4, -4], legF: { to: [11, 0] }, legB: { to: [-8, 0] }, ...X({ whipAng: -265, whipLen: 10, hem: -55 }) },
-      { t: 19, armB: [-290, 0], lean: 26, ...X({ whipAng: -320, whipLen: 10, hem: -60 }) },
-      { t: 22, armB: [-300, 0], ...X({ whipAng: -340, whipLen: 9 }) },
-      { t: 34, lean: 24, ...X({ whipAng: -342, hem: -40 }) },
-      { t: 45, ease: 'io', armB: [-150, 10], lean: 2, hip: [0, -1], legF: { to: [5, 0] }, legB: { to: [-4, 0] }, ...X({ whipAng: -170, whipLen: 2 }) },
-      { t: 49, ...STAND },
-      { t: 54, ...STAND },
+      { t: 19, armB: [-290, 0], lean: 26, ...X({ whipAng: -318, whipLen: 7, hem: -60 }) },
+      { t: 22, armB: [-300, 0], ...X({ whipAng: -332, whipLen: 5 }) },
+      { t: 31, lean: 24, ...X({ whipAng: -334, hem: -40 }) },
+      { t: 42, ease: 'io', armB: [-150, 10], lean: 2, hip: [0, -1], legF: { to: [5, 0] }, legB: { to: [-4, 0] }, ...X({ whipAng: -170, whipLen: 2 }) },
+      { t: 46, ...STAND },
+      { t: 50, ...STAND },
     ],
   },
   ustrong: {
@@ -757,7 +757,7 @@ const moves = {
   dtilt: {
     anim: 'dtilt', total: 26, sfx: { 4: 'swingS' },
     hitboxes: [
-      { start: 6, end: 9, at: 'footF', r: 5, dmg: 7, angle: 28, bkb: 2.7, kbg: 1.6 },
+      { start: 6, end: 9, at: 'footF', r: 5, dmg: 8, angle: 28, bkb: 2.7, kbg: 1.6 },
       { start: 6, end: 9, at: 'kneeF', r: 4, dmg: 6, angle: 28, bkb: 2.6, kbg: 1.5 },
     ],
   },
@@ -772,12 +772,12 @@ const moves = {
 
   // Anchor swing — slow, his big kill move. Sweetspot = the flukes.
   fstrong: {
-    anim: 'fstrong', total: 54, charge: { frame: 9, max: 60, mult: 0.4 }, sfx: { 4: 'whoosh', 14: 'swingL' },
+    anim: 'fstrong', total: 50, charge: { frame: 9, max: 60, mult: 0.4 }, sfx: { 4: 'whoosh', 14: 'swingL' },
     canUse: (f) => !isHeadless(f), fallback: 'fstrong_nh',
     events: { 20: (f) => { f.fx('dustLand', { x: 26, y: 0 }); f.sfx('thud', 0.8); } },
     hitboxes: [
-      ...anchorBoxes('fstrong', 15, 21, { r: 9, dmg: 19, angle: 38, bkb: 3.5, kbg: 6.6, element: 'stone', sweet: true, group: 0 }),
-      { start: 15, end: 20, at: 'handB', r: 7, dmg: 13, angle: 40, bkb: 3.2, kbg: 4.8, group: 0 },
+      ...anchorBoxes('fstrong', 16, 21, { r: 9, dmg: 19, angle: 38, bkb: 3.5, kbg: 6.6, element: 'stone', sweet: true, group: 0 }),
+      { start: 16, end: 20, at: 'handB', r: 7, dmg: 13, angle: 40, bkb: 3.2, kbg: 4.8, group: 0 },
     ],
   },
   ustrong: {
@@ -805,14 +805,14 @@ const moves = {
     events: { 5: (f) => f.sfx('thud', 0.4) },
     hitboxes: [
       { start: 5, end: 17, at: 'chest', r: 13, dmg: 1.5, angle: 80, fixed: 1.8, rehit: 4, group: 0, hitlag: 0.5, selfLag: 1 },
-      { start: 20, end: 23, at: 'chest', r: 15, dmg: 5, angle: 45, bkb: 2.8, kbg: 2.8, dir: 'away', group: 1 },
+      { start: 20, end: 23, at: 'chest', r: 15, dmg: 6, angle: 45, bkb: 2.8, kbg: 2.8, dir: 'away', group: 1 },
     ],
   },
   fair: {
     anim: 'fair', total: 34, landLag: 10, autocancel: [4, 22], sfx: { 6: 'swingM' }, trail: TRAIL(5, 13),
     hitboxes: [
-      { start: 8, end: 11, at: 'wTip', r: 6, dmg: 10, angle: 42, bkb: 2.8, kbg: 3.4, ...SLASH },
-      { start: 8, end: 11, at: 'wMid', r: 6, dmg: 9, angle: 42, bkb: 2.7, kbg: 2.8, ...SLASH },
+      { start: 8, end: 11, at: 'wTip', r: 6, dmg: 11, angle: 42, bkb: 2.8, kbg: 3.4, ...SLASH },
+      { start: 8, end: 11, at: 'wMid', r: 6, dmg: 10, angle: 42, bkb: 2.7, kbg: 2.8, ...SLASH },
     ],
   },
   bair: {
@@ -825,13 +825,16 @@ const moves = {
   uair: {
     anim: 'uair', total: 30, landLag: 8, autocancel: [3, 20], sfx: { 5: 'swingM' }, trail: TRAIL(4, 13),
     hitboxes: [
-      { start: 6, end: 11, at: 'wTip', r: 6, dmg: 8, angle: 82, bkb: 2.6, kbg: 2.6, ...SLASH },
+      { start: 6, end: 11, at: 'wTip', r: 6, dmg: 9, angle: 82, bkb: 2.6, kbg: 2.6, ...SLASH },
       { start: 6, end: 11, at: 'wMid', r: 6, dmg: 7, angle: 82, bkb: 2.5, kbg: 2.4, ...SLASH },
     ],
   },
   dair: {
     anim: 'dair', total: 42, landLag: 15, autocancel: [5, 30], sfx: { 7: 'swingM' },
-    vel: [{ f: 8, vy: -2.5 }],
+    vel: [{ f: 8, vy: -3 }],
+    // A brief hitch before the stomp (cancels fast-fall until the leg drives down).
+    gravity: (t) => (t < 8 ? 0.6 : 1),
+    onFrame: (f, w, t) => { if (t < 8) { f.fastfall = false; f.vy = Math.min(f.vy, 1.6); } },
     hitboxes: [
       { start: 9, end: 11, at: 'footF', off: [0, -3], r: 7, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
       { start: 12, end: 20, at: 'footF', off: [0, -2], r: 6, dmg: 8, angle: 70, bkb: 2.5, kbg: 2.0 },
@@ -936,10 +939,13 @@ const moves = {
       2: (f, w) => { f.moveData.keg = w.spawn(f, 'keg', { x: f.x + f.facing * 2, y: f.y - 5, vx: 0, vy: 0, facing: f.facing, data: { t: 0 } }); },
       11: (f, w) => {
         f.pct += 3; f.tally.taken += 3;
-        f.vy = -8.2; f.vx = f.facing * 0.8 + f.inp.x * 0.6; f.leaveGround(); f.moveAir = true;
+        f.vy = -8.6; f.vx = f.facing * 0.7 + f.inp.x * 0.7; f.leaveGround(); f.moveAir = true;
       },
     },
-    onStart: (f) => { if (!f.ground) { f.vy = Math.min(f.vy, 0.6); } },
+    onStart: (f) => {
+      if (Math.abs(f.inp.x) > 0.3) f.facing = f.inp.x > 0 ? 1 : -1;
+      if (!f.ground) { f.vy = Math.min(f.vy, 0.6); f.vx *= 0.6; }
+    },
     hitboxes: [
       { start: 11, end: 18, at: 'chest', r: 9, dmg: 4, angle: 84, bkb: 3.0, kbg: 1.4, element: 'fire' },
     ],
@@ -1096,7 +1102,7 @@ const projectiles = {
     hit: (p) => {
       if (p.data.phase !== 'out') return null;
       const o = p.ownerFighter;
-      return { dmg: 7, angle: 12, fixed: 2.6, stun: 16, element: 'stone', dir: o && o.x < p.x ? 'left' : 'right', r: 7 };
+      return { dmg: 8, angle: 12, fixed: 2.6, stun: 16, element: 'stone', dir: o && o.x < p.x ? 'left' : 'right', r: 7 };
     },
     onFrame(p, w) {
       const d = p.data, o = p.ownerFighter;
@@ -1172,7 +1178,7 @@ const projectiles = {
   tide: {
     r: 6, life: 40, collide: 'none', pierce: true, destructible: false,
     data: { short: 0 },
-    hit: { dmg: 5, angle: 35, bkb: 2.6, kbg: 1.6, element: 'water', r: 7 },
+    hit: { dmg: 6, angle: 35, bkb: 2.6, kbg: 1.6, element: 'water', r: 7 },
     onSpawn(p, w) {
       if (p.data.short) p.life = 24;
       // Snap to the ground under the spawn point.
@@ -1194,16 +1200,24 @@ const projectiles = {
       }
     },
     sprite: {
-      size: [20, 18], frames: 4, fps: 12,
+      size: [24, 20], frames: 4, fps: 12,
       draw(L, i) {
-        const h = [5, 7, 8, 7][i];
-        // body of the wave
-        L.poly([[-8, -6], [6, -6], [5, -6 + h], [1, -6 + h + 3], [-4, -6 + h], [-8, -4]], 'q');
-        L.poly([[-6, -6], [5, -6], [4, -5 + h], [1, -4 + h + 1], [-3, -6 + h - 1]], 'g');
-        // curling crest
-        L.line(-1, -6 + h + 3, 3, -6 + h + 3, 'G', 1);
-        L.px(4, -6 + h + 2, 'G'); L.px(5, -6 + h, 'G');
-        L.px(-6 + i * 3, -4, 'G'); L.px(-3 + i, -2 + (i % 2), 'W');
+        const h = [7, 9, 10, 9][i];
+        const base = -8;
+        // mound of ghost water, higher toward the front
+        for (let x = -11; x <= 9; x++) {
+          const t = (x + 11) / 20;
+          const top = base + Math.round(h * Math.sin(t * Math.PI * 0.85) + (x > 2 ? 1 : 0));
+          for (let y = base; y <= top; y++) L.px(x, y, y > top - 2 ? 'g' : 'q');
+        }
+        // curling lip over a hollow face
+        for (let y = base; y <= base + h - 3; y++) for (let x = 6; x <= 10; x++) {
+          if (((x - 9) * (x - 9)) / 9 + ((y - base - 1) * (y - base - 1)) / ((h - 3) * (h - 3)) <= 1) L.erase(x, y);
+        }
+        L.line(2, base + h, 8, base + h - 1, 'G', 1); L.px(9, base + h - 2, 'G'); L.px(10, base + h - 3, 'W');
+        L.px(-4, base + h - 3, 'G'); L.px(-8 + i, base + 2 + (i % 2), 'G');
+        // spray
+        L.px(-10 - (i % 2), base + 4 + i, 'g'); L.px(5 + i, base + h + 2, 'G');
       },
       outline: 'q',
     },
@@ -1220,8 +1234,8 @@ const fx = {
     size: [40, 40], frames: 6, fps: 15, loop: false,
     draw(L, i) {
       const r = [5, 10, 14, 16, 17, 17][i];
-      if (i < 5) L.disc(0, 0, r, i < 2 ? 'W' : i < 3 ? 'y' : 'u');
-      if (i > 0 && i < 5) L.disc(0, 0, r - 4, i < 3 ? 'G' : 'y');
+      if (i < 5) L.disc(0, 0, r, i < 2 ? 'y' : i < 3 ? 'u' : 'r');
+      if (i > 0 && i < 5) L.disc(0, 0, r - 4, i < 3 ? 'W' : 'y');
       if (i >= 2) for (let y = -20; y <= 20; y++) for (let x = -20; x <= 20; x++) {
         const rr = [0, 0, 7, 11, 14, 16][i];
         if (x * x + y * y <= rr * rr) L.erase(x, y);
@@ -1376,8 +1390,8 @@ export default {
     { n: '#2f5a3a', N: '#1a3622', m: '#4f8a5a', g: '#ff5a5a', G: '#ffe0d8', q: '#a02a3a', r: '#7a6a5a', R: '#4a3e34', u: '#a8987e' },
   ],
   stats: {
-    weight: 94, walkSpeed: 1.1, runSpeed: 2.6, airSpeed: 1.95, gravity: 0.34, fallSpeed: 4.7,
-    jumpSpeed: 7.3, hopSpeed: 4.8, djumpSpeed: 6.8, jumps: 2, w: 7, h: 40, ledgeReach: [12, 32],
+    weight: 94, walkSpeed: 1.1, runSpeed: 2.7, airSpeed: 2.0, gravity: 0.34, fallSpeed: 4.7,
+    jumpSpeed: 7.4, hopSpeed: 4.9, djumpSpeed: 6.9, jumps: 2, w: 7, h: 40, ledgeReach: [12, 32],
   },
   rig,
   anims,

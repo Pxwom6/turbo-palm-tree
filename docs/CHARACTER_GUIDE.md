@@ -203,6 +203,9 @@ zero-damage burst for pure debuffs. `f.moveData.iasa = n` sets a cancel frame fo
 move only (e.g. cancel on hit). A move that leaves the ground through `vel` should set
 `f.moveAir = true` if it wants aerial landing behaviour.
 
+When a move is cancelled into another (via `iasa`, `next` or `f.startMove`), the first move's
+`onEnd` is NOT called — clean up in the new move's `onStart`, or from `onUpdate`.
+
 Shared fx recipes usable by name (no prefix): `hit dust dustLand jumpRing spark shieldHit
 parry shieldBreak iceBreak charge flame poison heal smoke trail respawn star leaf splash bolt rocks`.
 Traps, turrets, pets, clones, mines and summoned walls are all just long-lived projectiles

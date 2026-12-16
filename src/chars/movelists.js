@@ -102,4 +102,14 @@ export const MOVELISTS = {
       ['DOWN+SPECIAL', 'Still Water', 'Hold to meditate and gather pips. In the air: a plunging staff spike.'],
     ],
   },
+  marrow: {
+    style: 'Mid-range brawler with tethers. Wide cutlass arcs, a huge anchor swing, and strong play around the ledge.',
+    mechanic: 'LOOSE SKULL: throw your own head. It hops after foes and bites, and can be recalled through anything. While it is out, your strong attacks lose their sweet spot.',
+    specials: [
+      ['SPECIAL', 'Skull Toss', 'Lob the skull; press again to call it straight back, hitting on the way.'],
+      ['SIDE+SPECIAL', 'Anchor Hook', 'Hooks a foe at the tip and drags them in. In the air it reels you to a ledge.'],
+      ['UP+SPECIAL', 'Powder Keg', 'Rides a keg blast upward. Costs 3% of your own damage.'],
+      ['DOWN+SPECIAL', 'Dead Man\'s Tide', 'A ghost wave rolls along the floor both ways. In the air: a diving plunge.'],
+    ],
+  },
 };
