@@ -204,8 +204,9 @@ export class Renderer {
     const zmin = this.minZoom(world);
     if (!n) { tx = (cb.l + cb.r) / 2; ty = -60; tz = zmin; }
     else {
-      tx = (l + r) / 2; ty = (t + b) / 2 - 14;
-      const zx = VW / (r - l + 250), zy = VH / (b - t + 190);
+      // Frame the action in the area above the HUD strip at the bottom.
+      tx = (l + r) / 2; ty = (t + b) / 2 + 6;
+      const zx = VW / (r - l + 250), zy = (VH - 34) / (b - t + 190);
       tz = clamp(Math.min(zx, zy), zmin, 1.7);
     }
     const cam = this.cam;

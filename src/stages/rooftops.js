@@ -54,7 +54,7 @@ const BEACONS = [[-150, -150, 0], [178, -176, 40]];
 // Palette (night indigo / violet, neon magenta + cyan, sodium orange)
 const C = {
   ink: '#08061a', night0: '#0c0a26', night1: '#161238', night2: '#221a4e', night3: '#33205f', glow: '#55276f', glow2: '#7a2f78',
-  far0: '#1d1a48', far1: '#262257', farLit: '#5c4a86', farSod: '#9a6658',
+  far0: '#1d1a48', far1: '#262257', farLit: '#4c3f78', farSod: '#7a5462',
   mid0: '#181539', mid1: '#231e50', mid2: '#2f2964',
   near0: '#110e2a', near1: '#1b1740',
   brick0: '#2e2558', brick1: '#3a2f6a', brick2: '#4a3d80', mortar: '#1e1940',
@@ -178,11 +178,11 @@ export default {
     ]);
     A.stars(sky, 34, rnd, ['#8f88c8', '#c9c4f0', '#6d66a8'], 150);
     // hazy moon high on the right, half lost in cloud
-    A.glow(sky, 512, 62, 40, '#2c2463', 0.9);
-    A.glow(sky, 512, 62, 24, '#3e3478', 0.8);
-    sky.ellipse(512, 62, 11, 11, H('#c8c0ea'));
-    sky.ellipse(514, 60, 9, 9, H('#e4defa'));
-    for (const [mx, my, r] of [[508, 64, 2], [516, 58, 1.5], [511, 57, 1]]) sky.ellipse(mx, my, r, r, H('#b3abde'));
+    A.glow(sky, 250, 20, 40, '#2c2463', 0.9);
+    A.glow(sky, 250, 20, 24, '#3e3478', 0.8);
+    sky.ellipse(250, 20, 11, 11, H('#c8c0ea'));
+    sky.ellipse(252, 18, 9, 9, H('#e4defa'));
+    for (const [mx, my, r] of [[246, 22, 2], [254, 16, 1.5], [249, 15, 1]]) sky.ellipse(mx, my, r, r, H('#b3abde'));
     layers.push({ buf: sky, x: -320, y: -180, parallax: 0 });
 
     // ------------------------------------------------ 2. high cloud wrack
@@ -270,8 +270,8 @@ export default {
           for (let xx = x + 3; xx < x + w - 5; xx += pitch) {
             const r = rnd();
             let c = H(C.near0);
-            if (r < floorLit * 0.55) c = H(r < 0.08 ? C.sodL : r < 0.4 ? C.sod : C.sodD);
-            else if (r > 0.96) c = H(C.cyanD);
+            if (r < floorLit * 0.5) c = H(r < 0.05 ? C.sod : r < 0.25 ? C.sodD : '#6e4038');
+            else if (r > 0.97) c = H('#1d5a82');
             midB.wr(xx, yy, 2, 2, c);
           }
         }
@@ -292,6 +292,7 @@ export default {
           midB.wr(bx, by, 5, bh, H(C.near0));
           for (let k = 2; k < bh - 2; k += 4) midB.wr(bx + 1, by + k, 3, 2, (k / 4) % 3 === 1 ? dim : col);
         }
+        x += w + Math.floor(rnd() * 10) - 2;
       }
       // ground-level glow
       for (let y = MH - 150; y < MH; y++) {
@@ -306,7 +307,7 @@ export default {
     layers.push({ buf: midB, x: -550, y: MY, parallax: 0.3, repeatX: true });
 
     // ------------------------------------------- 6. elevated train line
-    const VW_ = 1000, VY = -30;
+    const VW_ = 1000, VY = 12;
     const via = wrapBuf(VW_, 120);
     {
       const deck = H('#1c1842'), deck2 = H('#2c2660'), lite = H('#4a4290');
@@ -441,10 +442,10 @@ export default {
       if (f === 11) { letters.fill(1); letters[1] = 0; }
       signFrames.push(signFrame({ letters, logo: f !== 8, chase: f % 3 }));
     }
-    layers.push({ frames: signFrames, fps: 6, x: 70, y: -236, parallax: 0.5 });
+    layers.push({ frames: signFrames, fps: 6, x: 64, y: -214, parallax: 0.5 });
 
     // ------------------------------------- 8. near blocks across the street
-    const NW = 1200, NH = 220, NY = -10;
+    const NW = 1200, NH = 200, NY = 30;
     const near = wrapBuf(NW, NH);
     {
       let x = 0;
@@ -459,8 +460,8 @@ export default {
         for (let yy = top + 8; yy < NH - 6; yy += 11) for (let xx = x + 5; xx < x + w - 8; xx += 8) {
           const r = rnd();
           if (r < 0.32) {
-            near.wr(xx, yy, 4, 5, H(r < 0.06 ? C.sodL : C.sod));
-            near.wr(xx, yy + 4, 4, 1, H(C.sodD));
+            near.wr(xx, yy, 4, 5, H(r < 0.07 ? C.sod : C.sodD));
+            near.wr(xx, yy + 4, 4, 1, H('#6e4038'));
             if (r < 0.15) near.wr(xx + 1, yy + 2, 2, 2, H('#5a2c3c'));
           } else if (r > 0.95) {
             near.wr(xx, yy, 4, 5, H(C.cyanD)); near.ws(xx + 1, yy + 1, H(C.cyan));
@@ -491,9 +492,10 @@ export default {
           near.wr(bx, top + 8, 7, 40, H(C.ink));
           for (let k = 0; k < 5; k++) { near.wr(bx + 2, top + 11 + k * 7, 3, 4, H(col)); near.ws(bx + 3, top + 12 + k * 7, H('#ffffff')); }
         }
+        x += w + Math.floor(rnd() * 8);
       }
-      for (let y = 60; y < NH; y++) {
-        const t = (y - 60) / (NH - 60);
+      for (let y = 50; y < NH; y++) {
+        const t = (y - 50) / (NH - 50);
         for (let x = 0; x < NW; x++) if (near.get(x, y) >>> 24 && t * 0.9 > A.bayer(x, y)) near.set(x, y, H(C.near0));
       }
     }
@@ -505,13 +507,15 @@ export default {
     const bx = (x) => x - OX, by = (y) => y - OY;
     // alley between the roofs: a dark back wall far behind
     {
-      const ax = bx(LEFT.x + LEFT.w), aw = RIGHT.x - (LEFT.x + LEFT.w), ay = by(-4);
+      const ax = bx(LEFT.x + LEFT.w), aw = RIGHT.x - (LEFT.x + LEFT.w), ay = by(52);
       for (let y = ay; y < PH; y++) for (let x = ax; x < ax + aw; x++) {
         const row = (y - ay) % 5 === 0, col = ((x + (Math.floor((y - ay) / 5) % 2) * 4) % 9) === 0;
         let c = row || col ? '#130f2e' : '#1b1640';
         if (fbm(x * 0.2, y * 0.1, 7, 2) > 0.62) c = '#211b4c';
         pf.set(x, y, H(c));
       }
+      pf.rect(ax, ay - 3, aw, 3, H('#2a2458')); pf.rect(ax, ay - 3, aw, 1, H('#4a4290')); pf.rect(ax, ay, aw, 1, H(C.ink));
+      pf.rect(ax + 50, ay - 9, 1, 6, H('#2a2458')); pf.rect(ax + 47, ay - 9, 7, 1, H('#2a2458'));
       // one lit alley window and an exit lamp
       pf.rect(ax + 40, ay + 22, 9, 12, H('#130f2e'));
       pf.rect(ax + 41, ay + 23, 7, 10, H(C.sodD)); pf.rect(ax + 41, ay + 23, 7, 4, H(C.sod));

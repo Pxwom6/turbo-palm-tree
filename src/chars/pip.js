@@ -104,20 +104,42 @@ const HEAD = {
   ],
 };
 
+// Belly-slide head: the head grid turned 90 degrees counter-clockwise so that
+// once the whole body is rotated flat (rot ~84) Pip still looks where he goes.
+function rotCCW(g) {
+  const H = g.length, W = Math.max(...g.map((r) => r.length));
+  const out = [];
+  for (let y = 0; y < W; y++) {
+    let row = '';
+    for (let x = 0; x < H; x++) row += g[x][W - 1 - y] || '.';
+    out.push(row);
+  }
+  return out;
+}
+HEAD.slide = rotCCW(HEAD.atk);
+HEAD.slideIdle = rotCCW(HEAD.idle);
+const HEAD_AT = { slide: [12, 9], slideIdle: [12, 9] };
+
+function drawHead(L, j, p, R, g) {
+  const at = HEAD_AT[p.headFrame] || R.head.at;
+  L.stamp(g, j.headAt[0], j.headAt[1], { ax: at[0], ay: at[1], flip: !!p.headFlip });
+}
+
 const torso = {
-  hip: [7, 10], neck: [8, 0], shF: [7, 3], shB: [4, 3], lgF: [9, 10], lgB: [5, 10],
+  hip: [8, 11], neck: [9, 0], shF: [6, 3], shB: [3, 3], lgF: [10, 11], lgB: [6, 11],
   grid: [
-    '....nnnccccc...',
-    '..vnnnccccccc..',
-    '.vnnnccccccccc.',
-    '.nnnnccccccwcc.',
-    'vnnnccccccccccc',
-    'nnnnccccccccccc',
-    'nnnnccccccccccC',
-    'NnnnccccccccCC.',
-    'NNnnCcccccccC..',
-    '.NNNnCCcccCC...',
-    '...NNNNCCCC....',
+    '.....nnnccc......',
+    '...vnnnccccccc...',
+    '..vnnnccccccccc..',
+    '.vnnnnccccccwccc.',
+    '.nnnnccccccccwcc.',
+    'vnnnncccccccccccc',
+    'nnnnncccccccccccc',
+    'nnnnncccccccccccC',
+    'NnnnnCccccccccCC.',
+    '.NNnnnCcccccCCC..',
+    '..NNNnCCCCCCC....',
+    '....NNNNCCC......',
   ],
 };
 
@@ -165,17 +187,17 @@ function scarfAxis(j) {
 // angle, extra.sw = wave phase 0..1, extra.sl = length scale).
 function drawScarfTail(L, j, p) {
   const ex = p.extra || {};
-  const base = ex.scarf !== undefined ? ex.scarf : -110;
+  const base = ex.scarf !== undefined ? ex.scarf : -120;
   const ph = (ex.sw || 0) * Math.PI * 2;
-  const amp = ex.amp !== undefined ? ex.amp : 9;
+  const amp = ex.amp !== undefined ? ex.amp : 12;
   const len = ex.sl !== undefined ? ex.sl : 1;
   const [ux, uy] = scarfAxis(j);
   // knot at the back of the neck
   let x = j.neck[0] - uy * 4 - ux, y = j.neck[1] + ux * 4 - uy;
-  const n = Math.max(3, Math.round(8 * len));
+  const n = Math.max(3, Math.round(7 * len));
   const pts = [[x, y]];
   for (let k = 0; k < n; k++) {
-    const a = base + Math.sin(ph - k * 0.8) * amp * (0.3 + k / n) + k * 3;
+    const a = base + Math.sin(ph - k * 0.8) * amp * (0.3 + k / n) + k * 7;
     const d = dirv(a);
     x += d[0] * 2.3; y += d[1] * 2.3;
     pts.push([x, y]);
@@ -262,6 +284,7 @@ const rig = {
     { name: 'ball', z: 'front', draw: drawBall },
   ],
   draw: {
+    head: drawHead,
     armF: (L, j) => drawFlipper(L, j, 'F'),
     armB: (L, j) => drawFlipper(L, j, 'B'),
     legF: (L, j) => drawLeg(L, j, 'F'),
@@ -269,20 +292,20 @@ const rig = {
   },
   stand: {
     hip: [0, 0], lean: 0,
-    armF: [-8, 18], armB: [-34, 6],
+    armF: [-22, 14], armB: [-40, 6],
     legF: { to: [3, 0] }, legB: { to: [-3, 0] },
     weapon: 0,
-    extra: { scarf: -110, sw: 0, amp: 9, sl: 1, ball: 0, ice: 0 },
+    extra: { scarf: -120, sw: 0, amp: 12, sl: 1, ball: 0, ice: 0 },
   },
 };
 
 // ---------------------------------------------------------------------------
 // Animations
 
-const EX = { scarf: -110, sw: 0, amp: 9, sl: 1, ball: 0, ice: 0 };
+const EX = { scarf: -120, sw: 0, amp: 12, sl: 1, ball: 0, ice: 0 };
 const STAND = {
   hip: [0, 0], lean: 0, head: [0, 0], headFrame: 'idle', headFlip: false, rot: 0, sx: 1, sy: 1,
-  armF: [-8, 18], armB: [-34, 6], legF: { to: [3, 0] }, legB: { to: [-3, 0] }, weapon: 0,
+  armF: [-22, 14], armB: [-40, 6], legF: { to: [3, 0] }, legB: { to: [-3, 0] }, weapon: 0,
   footF: undefined, footB: undefined, pivot: undefined,
   extra: { ...EX },
 };
@@ -294,9 +317,9 @@ const AIR = {
 };
 // Belly-slide pose (run, dash attack, belly rocket): flat on the belly, head first.
 const BELLY = {
-  hip: [0, 0], lean: 0, rot: 84, pivot: [0, 8], head: [1, -1], headFrame: 'atk',
-  armF: [-80, -10], armB: [-95, -10], legF: [-20, -10], legB: [-35, -10], footF: -40, footB: -60,
-  extra: { ...EX, scarf: -140, amp: 6 },
+  hip: [0, 0], lean: 0, rot: 84, pivot: [0, 8], head: [0, 0], headFrame: 'slide',
+  armF: [-14, 0], armB: [-24, 0], legF: [6, -4], legB: [-6, -4], footF: -40, footB: -50,
+  extra: { ...EX, scarf: -10, amp: 8 },
 };
 
 const anims = {
@@ -305,7 +328,7 @@ const anims = {
     loop: true, dur: 72, step: 6, keys: [
       { t: 0, ...STAND },
       { t: 18, ease: 'io', hip: [0, -1], sy: 0.96, sx: 1.04, armF: [32, 36], armB: [-30, -26], extra: { sw: 0.25 } },
-      { t: 36, ease: 'io', hip: [0, 0], sy: 1, sx: 1, armF: [-8, 18], armB: [-34, 6], extra: { sw: 0.5 } },
+      { t: 36, ease: 'io', hip: [0, 0], sy: 1, sx: 1, armF: [-22, 14], armB: [-40, 6], extra: { sw: 0.5 } },
       { t: 48, headFrame: 'blink' },
       { t: 52, headFrame: 'idle' },
       { t: 54, ease: 'io', hip: [0, -1], sy: 0.96, sx: 1.04, extra: { sw: 0.75 } },
@@ -326,10 +349,10 @@ const anims = {
   run: {
     loop: true, dur: 24, step: 4, keys: [
       { t: 0, ...STAND, ...BELLY, extra: { ...BELLY.extra, sw: 0 } },
-      { t: 6, legF: [-5, -10], legB: [-45, -10], armF: [-70, -10], extra: { sw: 0.25 } },
-      { t: 12, legF: [-30, -10], legB: [-25, -10], armF: [-80, -10], hip: [0, 1], extra: { sw: 0.5 } },
-      { t: 18, legF: [-10, -10], legB: [-45, -10], armF: [-72, -10], hip: [0, 0], extra: { sw: 0.75 } },
-      { t: 24, legF: [-20, -10], legB: [-35, -10], armF: [-80, -10], extra: { sw: 1 } },
+      { t: 6, legF: [16, -4], legB: [-12, -4], footF: -20, footB: -60, armF: [-6, 0], extra: { sw: 0.25 } },
+      { t: 12, legF: [-2, -4], legB: [4, -4], footF: -50, footB: -30, armF: [-14, 0], hip: [0, 1], extra: { sw: 0.5 } },
+      { t: 18, legF: [12, -4], legB: [-10, -4], footF: -25, footB: -55, armF: [-8, 0], hip: [0, 0], extra: { sw: 0.75 } },
+      { t: 24, legF: [6, -4], legB: [-6, -4], footF: -40, footB: -50, armF: [-14, 0], extra: { sw: 1 } },
     ],
   },
   skid: {
@@ -379,7 +402,7 @@ const anims = {
   land: {
     dur: 8, keys: [
       { t: 0, ...STAND, sy: 0.78, sx: 1.2, armF: [80, 10], armB: [-80, -10], extra: { scarf: -30 } },
-      { t: 8, ease: 'out', sy: 1, sx: 1, armF: [-8, 18], armB: [-34, 6], extra: { scarf: -110 } },
+      { t: 8, ease: 'out', sy: 1, sx: 1, armF: [-22, 14], armB: [-40, 6], extra: { scarf: -120 } },
     ],
   },
   hurt: {
@@ -411,7 +434,7 @@ const anims = {
     dur: 24, keys: [
       { t: 0, ...STAND, hip: [0, -1], sy: 0.9, armF: [60, 80], armB: [40, 80], legF: [40, -60], legB: [20, -60], rot: 0, pivot: [0, 10], extra: { scarf: -60, sw: 0 } },
       { t: 18, rot: 360, extra: { sw: 1 } },
-      { t: 24, rot: 360, sy: 1, legF: { to: [3, 0] }, legB: { to: [-3, 0] }, armF: [-8, 18], armB: [-34, 6] },
+      { t: 24, rot: 360, sy: 1, legF: { to: [3, 0] }, legB: { to: [-3, 0] }, armF: [-22, 14], armB: [-40, 6] },
     ],
   },
   spotdodge: {

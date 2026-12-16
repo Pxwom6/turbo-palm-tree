@@ -34,12 +34,12 @@ const head = {
       '..l...l..l..',
       '.lgl.lgllgl.',
       '.lgggggggggG',
-      'lggGGggGGGgG',
-      '.ggweggweeoG',
-      'Gggeoggeeoo.',
-      '.GgggggggggG',
-      '.Ggggokgkgo.',
-      '..GgggookoG.',
+      'lgggGgggGGGG',
+      '.ggwegggweeG',
+      'Gggeogggeeo.',
+      '.Gggggggggo.',
+      '.Ggggggooog.',
+      '..Ggooogwg..',
       '...GGgggGG..',
       '....GGGG....',
     ],
@@ -47,12 +47,12 @@ const head = {
       '..l...l..l..',
       '.lgl.lgllgl.',
       '.lgggggggggG',
-      'lgggGgggGGGG',
-      '.ggGeggGeeoG',
+      'lgggoggooGGG',
+      '.gggeggGeeoG',
       'Gggeoggeeoo.',
       '.GgggggggggG',
       '.Ggokkkkkko.',
-      '..Ggowwwwo..',
+      '..Ggkwkwko..',
       '...GGooooG..',
       '....GGGG....',
     ],
@@ -74,24 +74,37 @@ const head = {
       '.lgl.lgllgl.',
       '.lgggggggggG',
       'lgggggggggGG',
-      '.ggoGggoooGG',
+      '.ggoGgggoooG',
       'Gggggggggg..',
-      '.GgggggggggG',
-      '.Gggggkkkko.',
-      '..Ggggowwo..',
-      '...GGgoooG..',
+      '.Gggggggggo.',
+      '.Ggggggooog.',
+      '..Ggooogwg..',
+      '...GGgggGG..',
       '....GGGG....',
     ],
     spit: [
       '..l...l..l..',
       '.lgl.lgllgl.',
       '.lgggggggggG',
-      'lggGGggGGGgG',
-      '.ggweggweeoG',
-      'Gggeoggeeoo.',
+      'lgggGgggGGGG',
+      '.ggwegggweeG',
+      'Gggeogggeeo.',
       '.Ggggggggggl',
       '.Ggggggggkol',
       '..Ggggggoko.',
+      '...GGgggGG..',
+      '....GGGG....',
+    ],
+    blink: [
+      '..l...l..l..',
+      '.lgl.lgllgl.',
+      '.lgggggggggG',
+      'lgggggggggGG',
+      '.ggggggggggG',
+      'GggoogggoooG',
+      '.Gggggggggo.',
+      '.Ggggggooog.',
+      '..Ggooogwg..',
       '...GGgggGG..',
       '....GGGG....',
     ],
@@ -139,14 +152,17 @@ function drawBloom(L, j, p) {
     const a = 180 + u * 150 * puff - sway * 0.6 * flip + (flip < 0 ? 0 : 0);
     const len = (8.5 - Math.abs(u) * 4 + ((i % 2) ? 1.2 : 0)) * (0.75 + 0.25 * puff);
     const d = dirv(a);
-    L.line(bx, by, bx + d[0] * len * flip, by + d[1] * len, 'p', 2);
-    L.px(bx + d[0] * (len + 0.6) * flip, by + d[1] * (len + 0.6), 'q');
+    const back = i % 2 === 1;
+    L.line(bx, by, bx + d[0] * len * flip, by + d[1] * len, back ? 'P' : 'p', 2);
+    if (!back) L.px(bx + d[0] * (len + 0.6) * flip, by + d[1] * (len + 0.6), u < 0.15 ? 'q' : 'p');
   }
   L.ellipse(bx - sway * 0.08 * flip, by + 3.5, 6, 4, 'p');
   // shading: deep magenta at the base / back, light on the upper left
   L.ellipse(bx + 2 * flip, by + 1, 5, 1.5, 'P');
   L.px(bx - 3 * flip, by + 6, 'q'); L.px(bx - 2 * flip, by + 7, 'q'); L.px(bx - 4 * flip, by + 5, 'q');
   L.px(bx, by + 8, 'q'); L.px(bx + 3 * flip, by + 7, 'q');
+  L.px(bx + 4 * flip, by + 4, 'P'); L.px(bx + 5 * flip, by + 3, 'P'); L.px(bx + 2 * flip, by + 3, 'P');
+  L.px(bx - 1 * flip, by + 5, 'q'); L.px(bx - 5 * flip, by + 3, 'q');
   L.line(bx - 5 * flip, by + 1, bx + 5 * flip, by + 1, 'P', 1);
 }
 
@@ -191,21 +207,27 @@ function drawPuff(L, j, p) {
   L.disc(top[0] + 1, top[1] + r * 0.4, Math.max(1, r * 0.35), 'y');
 }
 
-// Root feet: a stem shin ending in splayed root toes.
+// Root feet: a stem thigh, a bark shin and a gnarled foot that splits into roots.
 function drawLeg(side) {
   return (L, j, p, R) => {
     const limb = R['leg' + side];
     const a = j['lg' + side], k = j['knee' + side], f = j['foot' + side], t = j['toe' + side];
     const back = side === 'B';
+    const bark = back ? 'T' : 't';
     L.line(a[0], a[1], k[0], k[1], back ? 'M' : 'm', limb.w[0]);
-    L.line(k[0], k[1], f[0], f[1], back ? 'T' : 't', limb.w[1]);
-    L.line(f[0], f[1], t[0], t[1], back ? 'T' : 't', 2);
-    // little root toes
+    L.taper(k[0], k[1], f[0], f[1], bark, 3, 2);
     const fa = j['footAng' + side] || 90;
-    const d1 = dirv(fa + 18), d2 = dirv(fa - 60);
-    L.line(t[0], t[1], t[0] + d1[0] * 2, t[1] + d1[1] * 2, back ? 'T' : 'u', 1);
-    L.line(f[0], f[1], f[0] - d2[0] * -2.5, f[1] - d2[1] * -2.5, 'T', 1);
-    if (!back) { L.shade('m', 'M', 'n'); L.px(k[0], k[1], 'u'); }
+    const df = dirv(fa), dd = dirv(fa - 50), db = dirv(fa - 165);
+    // forward root toe, a downward root and a heel root
+    L.taper(f[0], f[1], t[0], t[1], bark, 2, 1);
+    L.px(t[0] + df[0], t[1] + df[1], back ? 'T' : 'u');
+    L.line(f[0], f[1], f[0] + dd[0] * 2, f[1] + dd[1] * 2, bark, 1);
+    L.line(f[0], f[1], f[0] + db[0] * 3, f[1] + db[1] * 3, 'T', 1);
+    if (!back) {
+      L.shade('m', 'M', 'n');
+      // bark grain highlight
+      L.px((k[0] + f[0]) / 2 - 0.5, (k[1] + f[1]) / 2, 'u');
+    }
   };
 }
 
@@ -215,7 +237,7 @@ function drawVine(L, hx, hy, ang, p) {
   const ex = p.extra || {};
   const curl = ex.curl === undefined ? 0 : ex.curl;
   const wave = ex.wave || 0;
-  const len = 30 * (1 - 0.3 * curl);
+  const len = 30 * (1 - 0.3 * Math.abs(curl));
   let a = ang, x = hx, y = hy;
   const pts = [[x, y]];
   for (let s = 1; s <= len; s++) {
@@ -257,8 +279,9 @@ function drawVine(L, hx, hy, ang, p) {
 
 const rig = {
   hipH: 13,
+  frame: { w: 144, h: 108, ox: 72, oy: 84 },
   torso, head,
-  armF: { len: [6, 6], w: [2, 2], col: ['m', 'm'], sh: ['M', 'M'], hi: ['n', null], hand: { d: 3, col: 't', sh: 'T' } },
+  armF: { len: [6, 6], w: [2, 2], col: ['m', 'm'], sh: ['M', 'M'], hi: ['n', null], hand: { d: 2, col: 'M', sh: null } },
   armB: { len: [5, 5], w: [2, 2], col: ['M', 'M'], hand: { d: 3, col: 'm', sh: null } },
   legF: { len: [7, 6], w: [3, 3], col: ['m', 't'], sh: ['M', 'T'], foot: { len: 4, d: 2, col: 't', sh: 'T' } },
   legB: { len: [7, 6], w: [3, 3], col: ['M', 'T'], foot: { len: 4, d: 2, col: 'T' } },
@@ -316,11 +339,11 @@ const anims = {
   },
   run: {
     loop: true, dur: 28, step: 4, keys: [
-      { t: 0, ...STAND, lean: 16, legF: { to: [7, 1] }, legB: { to: [-6, 3] }, armF: [-60, 30], armB: [50, 60], weapon: -20, hip: [1, -1], extra: { skirt: 0.45, bloom: 14, pad: 8, curl: 0.35, wave: 0 } },
-      { t: 7, legF: { to: [1, 0] }, legB: { to: [-2, 5] }, hip: [1, 0], extra: { skirt: 0.35, wave: 2 } },
-      { t: 14, legF: { to: [-6, 3] }, legB: { to: [7, 1] }, armF: [-50, 30], armB: [30, 60], hip: [1, -1], extra: { skirt: 0.45, wave: 4 } },
-      { t: 21, legF: { to: [-2, 5] }, legB: { to: [1, 0] }, hip: [1, 0], extra: { skirt: 0.35, wave: 6 } },
-      { t: 28, legF: { to: [7, 1] }, legB: { to: [-6, 3] }, hip: [1, -1], extra: { skirt: 0.45, wave: 8 } },
+      { t: 0, ...STAND, lean: 16, legF: { to: [7, 1] }, legB: { to: [-6, 3] }, armF: [-70, -20], armB: [50, 60], weapon: -10, hip: [1, -1], extra: { skirt: 0.45, bloom: 14, pad: 8, curl: -0.35, wave: 0 } },
+      { t: 7, legF: { to: [1, 0] }, legB: { to: [-2, 5] }, hip: [1, 0], armF: [-76, -20], extra: { skirt: 0.35, curl: -0.42, wave: 2 } },
+      { t: 14, legF: { to: [-6, 3] }, legB: { to: [7, 1] }, armF: [-70, -20], armB: [30, 60], hip: [1, -1], extra: { skirt: 0.45, curl: -0.35, wave: 4 } },
+      { t: 21, legF: { to: [-2, 5] }, legB: { to: [1, 0] }, hip: [1, 0], armF: [-76, -20], extra: { skirt: 0.35, curl: -0.42, wave: 6 } },
+      { t: 28, legF: { to: [7, 1] }, legB: { to: [-6, 3] }, armF: [-70, -20], hip: [1, -1], extra: { skirt: 0.45, curl: -0.35, wave: 8 } },
     ],
   },
   jump: {
@@ -370,14 +393,14 @@ const anims = {
   },
   ledge: {
     loop: true, dur: 48, step: 12, keys: [
-      { t: 0, ...STAND, lean: 4, hip: [0, 0], armF: [172, 6], armB: [160, 14], weapon: 0, legF: [14, -22], legB: [-6, -14], head: [0, -1], extra: { skirt: 0.0, bloom: -6, pad: 4, curl: 0.15 } },
+      { t: 0, ...STAND, lean: 4, hip: [0, 0], armF: [172, 6], armB: [160, 14], weapon: -10, legF: [14, -22], legB: [-6, -14], head: [0, -1], extra: { skirt: 0.0, bloom: -6, pad: 4, curl: -0.9 } },
       { t: 24, ease: 'io', legF: [8, -16], legB: [-12, -10], extra: { skirt: 0.06, bloom: -2 } },
       { t: 48, ease: 'io', legF: [14, -22], legB: [-6, -14], extra: { skirt: 0.0, bloom: -6 } },
     ],
   },
   ledgeup: {
     dur: 24, keys: [
-      { t: 0, ...STAND, lean: 4, armF: [172, 6], armB: [160, 14], weapon: 0, legF: [14, -22], legB: [-6, -14], extra: { skirt: 0, bloom: -6, curl: 0.15 } },
+      { t: 0, ...STAND, lean: 4, armF: [172, 6], armB: [160, 14], weapon: -10, legF: [14, -22], legB: [-6, -14], extra: { skirt: 0, bloom: -6, curl: -0.9 } },
       { t: 11, ease: 'in', lean: 20, armF: [120, 60], armB: [110, 60], legF: [70, -100], legB: [30, -60], extra: { skirt: 0.6, bloom: 10, curl: 0.5 } },
       { t: 12, ease: 'step', hip: [0, -5], lean: 22, legF: { to: [4, 0] }, legB: { to: [-4, 0] }, armF: [20, 40], armB: [0, 40] },
       { t: 24, ease: 'out', ...STAND },
@@ -485,7 +508,7 @@ Object.assign(anims, {
   dtilt: {
     dur: 32, keys: [
       { t: 0, ...STAND, hip: [0, -4], lean: 18, armF: [30, 40] },
-      { t: 4, ease: 'out', headFrame: 'atk', armF: [-30, 20], weapon: 0, extra: { curl: 0.3, wave: 0, skirt: 0.3 } },
+      { t: 4, ease: 'out', headFrame: 'atk', armF: [-80, 0], weapon: 0, extra: { curl: -0.3, wave: 0, skirt: 0.3 } },
       { t: 8, ease: 'in', hip: [2, -5], lean: 26, armF: [72, 4], weapon: 6, legF: { to: [8, 0] }, extra: { curl: 0, wave: 3 } },
       { t: 11, armF: [78, 4], weapon: 8, extra: { wave: 6 } },
       { t: 32, ease: 'io', ...STAND },
@@ -494,7 +517,7 @@ Object.assign(anims, {
   dash: {
     dur: 40, keys: [
       { t: 0, ...STAND, headFrame: 'atk', lean: 20, hip: [0, -4], armF: [-60, 40], armB: [60, 60], extra: { curl: 1.3, skirt: 0.6 } },
-      { t: 6, ease: 'in', lean: 30, hip: [3, -6], rot: 0, legF: [70, -120], legB: [60, -110], armF: [80, 110], armB: [70, 110], pivot: [0, 10], extra: { skirt: 1, curl: 1.6 } },
+      { t: 6, ease: 'in', lean: 30, hip: [3, -6], rot: 0, legF: [70, -120], legB: [60, -110], armF: [80, 110], armB: [70, 110], pivot: [0, 13], extra: { skirt: 1, curl: 1.6 } },
       { t: 22, rot: 360 },
       { t: 26, rot: 360, hip: [1, -3], lean: 14, legF: { to: [5, 0] }, legB: { to: [-5, 0] }, armF: [60, 40], armB: [-20, 40], extra: { skirt: 0.3, curl: 1 } },
       { t: 40, ease: 'io', ...STAND, rot: 360 },
@@ -503,8 +526,8 @@ Object.assign(anims, {
   fstrong: {
     dur: 56, keys: [
       { t: 0, ...STAND },
-      { t: 10, ease: 'out', headFrame: 'atk', lean: -16, hip: [-3, -1], armF: [-150, 20], weapon: -10, armB: [60, 40], extra: { curl: 0.15, wave: 0, bloom: 18, pad: -14, skirt: 0.3 } },
-      { t: 14, armF: [-170, 10], extra: { wave: 2 } },
+      { t: 10, ease: 'out', headFrame: 'atk', lean: -16, hip: [-3, -1], armF: [200, 20], weapon: -15, armB: [60, 40], extra: { curl: 0.15, wave: 0, bloom: 18, pad: -14, skirt: 0.3 } },
+      { t: 14, armF: [215, 10], extra: { wave: 2 } },
       { t: 17, ease: 'in', lean: 22, hip: [5, -3], armF: [80, 2], weapon: 2, armB: [-60, 40], legF: { to: [10, 0] }, legB: { to: [-6, 0] }, extra: { curl: 0, wave: 5, bloom: -18, pad: 14, skirt: 0.6 } },
       { t: 20, armF: [92, 0], weapon: 2, extra: { wave: 8 } },
       { t: 30, lean: 20, armF: [86, 6], extra: { wave: 10 } },
@@ -523,7 +546,7 @@ Object.assign(anims, {
   dstrong: {
     dur: 52, keys: [
       { t: 0, ...STAND },
-      { t: 8, ease: 'out', headFrame: 'atk', hip: [0, -5], lean: 12, armF: [-40, 30], weapon: -10, extra: { curl: 0.3, wave: 0, skirt: 0.4 } },
+      { t: 8, ease: 'out', headFrame: 'atk', hip: [0, -5], lean: 6, armF: [160, 30], weapon: 10, extra: { curl: 0.4, wave: 0, skirt: 0.4 } },
       { t: 11, ease: 'in', hip: [1, -6], lean: 20, armF: [70, 4], weapon: 8, legF: { to: [8, 0] }, extra: { curl: 0, wave: 3, skirt: 0.7 } },
       { t: 15, armF: [80, 2], extra: { wave: 6 } },
       { t: 19, ease: 'in', headFlip: true, lean: -12, armF: [-74, -2], weapon: -6, hip: [-1, -6], extra: { wave: 9, skirt: 0.9, bloom: 12 } },
@@ -574,9 +597,10 @@ Object.assign(anims, {
     dur: 44, keys: [
       { t: 0, ...AIR },
       { t: 8, ease: 'out', headFrame: 'atk', hip: [0, 3], lean: 30, legF: [100, -140], legB: [80, -130], armF: [60, 120], armB: [50, 120], extra: { skirt: 1.3, pad: 30, curl: 1.8, bloom: 10, puffy: 0.6 } },
-      { t: 11, ease: 'in', lean: 0, rot: 0, sx: 1.05, sy: 0.95, legF: [10, -20], legB: [-10, -20], extra: { skirt: 1.4, pad: 40, puffy: 1.2 } },
-      { t: 24, rot: 0, extra: { skirt: 1.3 } },
-      { t: 44, ease: 'io', ...AIR, sx: 1, sy: 1 },
+      { t: 11, ease: 'in', lean: 10, rot: 0, pivot: [0, 18], sx: 1.05, sy: 0.95, legF: [30, -40], legB: [-20, -40], extra: { skirt: 1.4, pad: 40, puffy: 1.25 } },
+      { t: 24, rot: 360, extra: { skirt: 1.3 } },
+      { t: 30, ease: 'out', rot: 360 },
+      { t: 44, ease: 'io', ...AIR, rot: 360, sx: 1, sy: 1 },
     ],
   },
 
@@ -791,8 +815,8 @@ const moves = {
     anim: 'dair', total: 44, landLag: 15, autocancel: [5, 34], sfx: { 9: 'swingM' },
     events: { 11: (f) => f.fx('thistle:thorns', { x: 0, y: 12 }) },
     hitboxes: [
-      { start: 11, end: 13, at: 'hip', off: [0, -6], r: 9, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8, ...POISON(160) },
-      { start: 11, end: 24, at: 'hip', off: [0, 2], r: 12, dmg: 7, angle: 60, bkb: 2.5, kbg: 2.0, ...POISON(100) },
+      { start: 11, end: 13, at: 'hip', off: [0, -12], r: 10, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8, ...POISON(160) },
+      { start: 11, end: 24, at: 'hip', off: [0, -4], r: 12, dmg: 7, angle: 60, bkb: 2.5, kbg: 2.0, ...POISON(100) },
     ],
   },
 

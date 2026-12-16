@@ -789,7 +789,7 @@ const moves = {
         if (!f.ground) f.vy = Math.min(f.vy * 0.8, 0.6);
       } else if (t === 8) {
         if (md.air) f.setVel(emp ? 5.0 : 4.3, emp ? -2.4 : -3.3);
-        else f.setVel(emp ? 5.0 : 4.4, emp ? 3.4 : 3.0);
+        else { f.setVel(emp ? 5.0 : 4.4, emp ? 3.4 : 3.0); f.moveAir = true; }
       } else if (t <= end) {
         if (!md.air && !f.ground) f.vy += f.stats.gravity * (emp ? 0.5 : 0.75);
         if (t % 3 === 0) f.fx('zeph:streak', { x: -6, y: 18 });
@@ -1004,7 +1004,7 @@ const fx = {
         L.px(Math.cos(a) * rr, Math.sin(a) * rr, s < 4 ? 'w' : i < 4 ? 'a' : 'A');
       }
     },
-    outline: false,
+    outline: false, loop: false,
   },
   puff: {
     size: [26, 18], frames: 5, fps: 15,
@@ -1016,7 +1016,7 @@ const fx = {
         if (len > 2) L.px(x + 1, y - 1, 'A');
       }
     },
-    outline: false,
+    outline: false, loop: false,
   },
   burst: {
     size: [46, 34], frames: 6, fps: 16,
@@ -1028,7 +1028,7 @@ const fx = {
         if (i < 4) L.px(Math.cos(a + 0.12) * (r - 2), Math.sin(a + 0.12) * (r - 2) * 0.7, 'A');
       }
     },
-    outline: false,
+    outline: false, loop: false,
   },
   streak: {
     size: [16, 8], frames: 4, fps: 15,
@@ -1036,7 +1036,7 @@ const fx = {
       L.line(-6 + i, 1, 4 - i * 2, 1, i < 2 ? 'a' : 'A', 1);
       if (i < 3) L.line(-4 + i, -2, 2 - i, -2, 'w', 1);
     },
-    outline: false,
+    outline: false, loop: false,
   },
   mote: {
     size: [8, 14], frames: 5, fps: 10,
@@ -1044,7 +1044,7 @@ const fx = {
       L.px(Math.sin(i * 1.3) * 2, i * 2.2 - 4, i < 3 ? 'w' : 'a');
       L.px(Math.sin(i * 1.3 + 2) * 2, i * 2.2 - 6, 'A');
     },
-    outline: false,
+    outline: false, loop: false,
   },
 };
 

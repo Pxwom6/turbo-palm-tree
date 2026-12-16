@@ -309,22 +309,23 @@ const anims = {
       { t: 24, armF: [86, 12], armB: [78, 18], hip: [1, -1], extra: { cape: -24, flap: 1 } },
     ],
   },
-  taunt: {
+  taunt: { // "Can't hear you!" — cups an ear to the crowd, then pumps a fist
     dur: 64, keys: [
       { t: 0, ...STAND },
-      { t: 8, ease: 'out', headFrame: 'grin', lean: -6, armF: [175, 5], armB: [-150, -120], hip: [0, 0], extra: { cape: -30, flap: 2 } },
-      { t: 20, armF: [178, 2], hip: [0, 1], extra: { cape: -36, flap: -2 } },
-      { t: 30, ease: 'in', armF: [170, 10], hip: [0, 0], extra: { cape: -30, flap: 2 } },
-      { t: 40, armF: [178, 2], hip: [0, 1], extra: { cape: -36, flap: -2 } },
-      { t: 50, armF: [170, 10], hip: [0, 0] },
+      { t: 8, ease: 'out', headFrame: 'grin', lean: -8, head: [-1, 0], armF: [150, 150], armB: [-60, 60], extra: { cape: -36, flap: 2, tail: 1 } },
+      { t: 22, lean: -10, armF: [152, 152], hip: [0, 1], extra: { cape: -40, flap: -2, tail: 0 } },
+      { t: 30, ease: 'in', headFrame: 'atk', head: [0, 0], lean: 2, armF: [95, 70], armB: [175, 5], hip: [0, -1], extra: { cape: -20, flap: 2, tail: 1 } },
+      { t: 36, armB: [168, 20], hip: [0, 0] },
+      { t: 42, ease: 'in', armB: [178, 2], hip: [0, -1], extra: { cape: -26, flap: -2 } },
+      { t: 48, armB: [168, 20], headFrame: 'grin' },
       { t: 64, ease: 'io', ...STAND },
     ],
   },
   win: {
     loop: true, dur: 48, step: 6, keys: [
-      { t: 0, ...STAND, headFrame: 'grin', lean: -4, armF: [100, 85], armB: [-100, -85], sx: 1.04, extra: { cape: -40, flap: 2, tail: 1 } },
-      { t: 24, ease: 'io', armF: [104, 92], armB: [-104, -92], hip: [0, 1], sx: 1.08, extra: { cape: -48, flap: -2, tail: 0 } },
-      { t: 48, ease: 'io', armF: [100, 85], armB: [-100, -85], hip: [0, 0], sx: 1.04, extra: { cape: -40, flap: 2, tail: 1 } },
+      { t: 0, ...STAND, headFrame: 'grin', lean: -6, armF: [25, -115], armB: [172, 30], sx: 1.04, legF: { to: [7, 0] }, legB: { to: [-7, 0] }, extra: { cape: -40, flap: 2, tail: 1 } },
+      { t: 24, ease: 'io', armB: [176, 50], hip: [0, 1], sx: 1.07, extra: { cape: -48, flap: -2, tail: 0 } },
+      { t: 48, ease: 'io', armB: [172, 30], hip: [0, 0], sx: 1.04, extra: { cape: -40, flap: 2, tail: 1 } },
     ],
   },
   lose: {
@@ -565,8 +566,8 @@ const anims = {
   },
   diveland: {
     dur: 30, keys: [
-      { t: 0, ...STAND, headFrame: 'hurt', rot: 80, pivot: [0, 8], hip: [0, -6], armF: [150, 20], armB: [140, 24], legF: [-10, -20], legB: [-25, -15], extra: { cape: -100 } },
-      { t: 10, armF: [150, 20] },
+      { t: 0, ...STAND, headFrame: 'hurt', rot: 80, pivot: [0, 8], hip: [0, -6], armF: [150, 20], armB: [140, 24], legF: [-10, -20], legB: [-25, -15], extra: { cape: -40, flap: 2 } },
+      { t: 10, armF: [150, 20], extra: { cape: -30, flap: -1 } },
       { t: 20, ease: 'out', rot: 0, hip: [0, -5], lean: 20, headFrame: 'grin', armF: [40, 60], armB: [20, 60], legF: { to: [6, 0] }, legB: { to: [-6, 0] }, extra: { cape: -30 } },
       { t: 30, ease: 'io', ...STAND },
     ],
@@ -944,6 +945,7 @@ const moves = {
     gravity: (t) => (t < 6 ? 0 : t < 38 ? 0.6 : 0),
     sfx: { 5: 'jump', 36: 'whoosh' },
     vel: [{ f: 6, vx: 2.2, vy: 7.8 }, { from: 38, to: 95, vy: -6.4 }],
+    events: { 6: (f) => { f.moveAir = true; f.fx('dustLand', { x: 0, y: 0 }); } },
     onLand(f, w) {
       if (f.mf >= 30) {
         w.burst(f, { x: f.x, y: f.y - 6, r: 28, dmg: 8, angle: 70, bkb: 3.2, kbg: 3.4 });
@@ -999,6 +1001,7 @@ function spin(f) {
 
 const fx = {
   quake: {
+    loop: false,
     size: [36, 18], frames: 5, fps: 15,
     draw(L, i) {
       const w = [6, 10, 14, 16, 17][i], h = [3, 5, 6, 6, 5][i];
@@ -1016,6 +1019,7 @@ const fx = {
     outline: false,
   },
   sparkle: {
+    loop: false,
     size: [11, 13], frames: 5, fps: 12,
     draw(L, i) {
       const s = [1, 3, 4, 2, 1][i];
@@ -1027,6 +1031,7 @@ const fx = {
     outline: false,
   },
   showstar: {
+    loop: false,
     size: [44, 44], frames: 6, fps: 15,
     draw(L, i) {
       const r = [4, 9, 14, 17, 19, 20][i];

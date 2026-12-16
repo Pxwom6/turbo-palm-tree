@@ -1284,65 +1284,76 @@ const fx = {
 
 function portrait(L) {
   const E = (x, y, rx, ry, k) => L.ellipse(x, y, rx, ry, k);
-  // body boulder
-  E(-1, 3, 26, 17, 'o');
-  E(-1, 3, 25, 16, 'S');
-  E(-4, 5, 21, 13, 's');
-  E(-9, 9, 11, 6, 'i');
-  // shoulder cracks and the ember core
-  for (const [x, y] of [[-17, 8], [-16, 7], [-15, 5], [16, 9], [17, 8], [18, 6], [-6, 13], [-5, 12]]) L.px(x, y, 'D');
-  const crack = [[2, 0], [3, 1], [3, 2], [4, 3], [4, 4], [3, 5], [4, 6], [5, 7], [6, 8], [5, 9], [6, 10]];
-  for (const [x, y] of crack) { L.px(x - 1, y, 'G'); L.px(x, y, 'g'); L.px(x + 1, y, 'G'); }
-  L.px(4, 4, 'w'); L.px(4, 3, 'w'); L.px(3, 2, 'w');
-  for (const [x, y] of [[7, 3], [8, 2], [9, 2], [10, 1], [-1, 5], [-2, 4], [-3, 4]]) L.px(x, y, 'G');
-  L.px(9, 2, 'g'); L.px(-2, 4, 'g');
-  // moss mantle over the back and left shoulder
-  E(-12, 18, 15, 7, 'o');
-  E(-12, 18, 14, 6, 'M');
-  E(-13, 19, 12, 5, 'm');
-  E(-15, 21, 6, 2, 'l');
-  E(16, 14, 8, 4, 'o'); E(16, 14, 7, 3, 'M'); E(15, 15, 5, 2, 'm'); L.px(13, 16, 'l'); L.px(14, 16, 'l');
-  for (const [x, y] of [[-24, 14], [-22, 12], [-20, 11], [-6, 13], [-4, 14]]) L.px(x, y, 'M');
-  for (const [x, y] of [[-23, 13], [-21, 11], [-5, 13]]) L.px(x, y, 'm');
-  // flowers in the moss
+  const P = (pts, k) => { for (const [x, y] of pts) L.px(x, y, k); };
   const flower = (x, y, k) => { L.px(x, y + 1, k); L.px(x - 1, y, k); L.px(x + 1, y, k); L.px(x, y - 1, k); L.px(x, y, k === 'y' ? 'G' : 'y'); };
-  flower(-18, 22, 'p'); flower(-9, 23, 'y'); flower(-14, 17, 'y'); flower(18, 16, 'p');
-  L.px(-21, 19, 'w'); L.px(-4, 20, 'p'); L.px(-12, 24, 'w');
-  // head
-  E(3, 27, 12, 11, 'o');
-  E(3, 27, 11, 10, 'S');
-  E(1, 28, 9.5, 8.5, 's');
-  E(-2, 32, 5, 3.5, 'i');
-  // jaw: a broad block under the face
-  L.rect(-6, 17, 12, 21, 'S'); L.rect(-5, 18, 10, 21, 's');
-  L.rect(-7, 16, 13, 16, 'o'); L.px(-7, 17, 'o'); L.px(13, 17, 'o');
-  // brow ridge: a jutting ledge of rock
-  L.rect(-9, 26, 15, 26, 'o');
-  L.rect(-8, 27, 14, 30, 's');
-  L.rect(-8, 30, 12, 30, 'i'); L.rect(-7, 29, 4, 29, 'i');
-  L.px(13, 30, 'S'); L.px(14, 29, 'S'); L.px(14, 28, 'S'); L.rect(-8, 27, 14, 27, 'S');
-  L.px(-9, 27, 'o'); L.px(-9, 28, 'o'); L.px(-9, 29, 'o'); L.px(-8, 31, 'o'); L.rect(-7, 31, 11, 31, 'o'); L.px(15, 27, 'o'); L.px(15, 28, 'o'); L.px(13, 31, 'o'); L.px(14, 30, 'o');
-  // deep sockets and warm eyes
-  L.rect(-7, 22, 13, 25, 'D');
-  L.rect(1, 21, 3, 25, 'S'); L.px(1, 24, 's'); L.px(1, 23, 's'); L.px(2, 21, 'S'); L.px(3, 21, 'D');
-  for (const ex0 of [-5, 7]) {
-    L.rect(ex0 - 1, 23, ex0 + 2, 24, 'G');
-    L.rect(ex0, 23, ex0 + 1, 24, 'g');
-    L.px(ex0, 24, 'w');
+
+  // --- shoulders: a boulder mantle, moss on top
+  E(0, 1, 28, 15, 'o');
+  E(0, 1, 27, 14, 'S');
+  E(-3, 3, 23, 11, 's');
+  E(-12, 8, 8, 4, 'i');
+  P([[-20, 4], [-19, 3], [-18, 1], [19, 7], [20, 6], [21, 4], [12, 3], [13, 2]], 'D');
+  E(-17, 12, 11, 4.5, 'o'); E(-17, 12, 10, 3.5, 'M'); E(-18, 13, 8, 2.6, 'm'); E(-20, 14, 3, 1, 'l');
+  E(18, 11, 9, 3.5, 'o'); E(18, 11, 8, 2.5, 'M'); E(17, 12, 6, 1.6, 'm'); P([[14, 13], [15, 13]], 'l');
+  P([[-27, 9], [-25, 8], [-10, 9], [9, 9], [24, 8], [26, 7]], 'M');
+  flower(-14, 15, 'p'); flower(-22, 13, 'y'); flower(21, 13, 'p'); L.px(-9, 13, 'w'); L.px(12, 12, 'y');
+  // ember core showing in a chest crack under the chin
+  const crack = [[1, 0], [2, 1], [2, 2], [3, 3], [2, 4], [3, 5], [4, 6]];
+  for (const [x, y] of crack) { L.px(x - 1, y, 'G'); L.px(x, y, 'g'); L.px(x + 1, y, 'G'); }
+  P([[2, 2], [2, 3]], 'w'); P([[6, 2], [7, 1], [8, 1], [-2, 3], [-3, 2]], 'G');
+
+  // --- head: a big craggy block, lit from the top-left
+  E(1, 28, 17, 15.5, 'o');
+  E(1, 28, 16, 14.5, 'S');
+  E(-1, 29.5, 14.5, 13, 's');
+  E(-6, 36, 7, 4.5, 'i');
+  P([[-12, 33], [-13, 31], [-11, 35], [-3, 41], [-1, 42]], 'i');
+  // facets and cracks
+  P([[9, 39], [10, 38], [11, 37], [11, 36], [12, 35]], 'S');
+  P([[-2, 39], [-1, 38], [-1, 37], [0, 36]], 'S');
+  P([[14, 31], [15, 30], [14, 22], [15, 21], [-14, 22], [-13, 21]], 'D');
+  // heavy brow shelf, slightly arched, overhanging the eyes
+  L.poly([[-15, 29], [-6, 31], [1, 30], [8, 31], [17, 29], [17, 26], [8, 27], [1, 26], [-6, 27], [-15, 26]], 's');
+  for (let x = -14; x <= 15; x++) {
+    const top = x < -6 ? 29 + Math.round((x + 15) / 4) : x < 1 ? 31 : x < 8 ? 30 + (x >= 5 ? 1 : 0) : 31 - Math.round((x - 8) / 4);
+    L.px(x, top, x < 6 ? 'i' : 's');
+    L.px(x, top + 1, 'o');
   }
-  L.px(-7, 22, 'S'); L.px(13, 22, 'S');
-  // cheeks and mouth
-  L.rect(-6, 19, -2, 21, 's'); L.px(-6, 21, 'i'); L.px(-5, 21, 'i');
-  L.line(-4, 18, 6, 18, 'D', 1); L.px(7, 19, 'D'); L.px(-5, 19, 'D');
-  L.px(1, 17, 'S'); L.px(2, 17, 'S');
-  // craggy texture
-  for (const [x, y] of [[8, 34], [9, 33], [10, 31], [-6, 32], [11, 20], [12, 23]]) L.px(x, y, 'S');
-  // moss tuft + flower on the crown
-  E(3, 37, 7, 2.5, 'o'); E(3, 37, 6, 1.6, 'M'); E(2, 38, 4.5, 1.3, 'm');
-  L.px(0, 39, 'l'); L.px(1, 39, 'l'); L.px(-3, 38, 'm'); L.px(8, 37, 'M');
-  L.line(5, 38, 6, 41, 'M', 1); flower(6, 42, 'p');
-  // a little songbird on the shoulder moss
-  drawBird(L, -18, 26, 0);
+  for (let x = -14; x <= 16; x++) L.px(x, 26, x > 10 ? 'S' : 's');
+  // deep sockets
+  E(-6, 24, 5, 2.6, 'D');
+  E(8, 24, 5, 2.6, 'D');
+  L.rect(-11, 25, 13, 25, 'D');
+  // warm glowing eyes: the focal point
+  for (const ex0 of [-6, 8]) {
+    E(ex0, 24, 2.8, 1.6, 'G');
+    E(ex0, 24, 1.7, 1.1, 'g');
+    L.px(ex0, 24, 'w'); L.px(ex0 - 1, 24, 'w'); L.px(ex0 - 1, 25, 'g');
+    L.px(ex0 - 3, 21, 'G'); L.px(ex0 + 3, 21, 'G'); // glow spilling onto the cheeks
+    L.px(ex0, 21, 'g');
+  }
+  // nose: a blunt wedge of rock
+  L.poly([[0, 25], [3, 25], [4, 18], [-1, 18]], 's');
+  P([[0, 24], [0, 23], [-1, 22], [-1, 21], [-1, 20]], 'i');
+  P([[3, 24], [4, 23], [4, 22], [4, 21], [4, 20], [5, 19]], 'S');
+  L.line(-1, 17, 5, 17, 'D', 1); L.px(-2, 18, 'o'); L.px(6, 18, 'o');
+  // cheeks
+  E(-9, 19, 3.5, 2, 's'); P([[-11, 20], [-10, 20], [-9, 21]], 'i');
+  E(11, 19, 3, 2, 'S');
+  // a gentle, wide smile
+  L.line(-7, 13, 9, 13, 'D', 1);
+  P([[-8, 14], [-9, 15], [10, 14], [11, 15]], 'D');
+  L.line(-6, 12, 8, 12, 'S', 1);
+  L.line(-5, 11, 7, 11, 's', 1);
+  // moss cap on the crown with a flower and a sprout
+  E(1, 41, 12, 4, 'o'); E(1, 41, 11, 3, 'M'); E(0, 42, 9, 2.2, 'm'); E(-3, 43, 4, 1, 'l');
+  P([[11, 39], [12, 38], [12, 37], [13, 36], [-10, 39], [-11, 38]], 'M');
+  P([[12, 39], [-10, 40]], 'm');
+  L.line(4, 43, 5, 45, 'M', 1); flower(5, 46, 'p');
+  L.line(-4, 44, -5, 45, 'M', 1); L.px(-6, 46, 'l'); L.px(-4, 46, 'l');
+  flower(-8, 42, 'y');
+  // songbird on the shoulder moss
+  drawBird(L, -21, 17, 0);
   L.buf.outline(L.c('o'));
 }
 

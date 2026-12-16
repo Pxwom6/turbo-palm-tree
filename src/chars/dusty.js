@@ -55,7 +55,7 @@ const head = {
       '.ssssssssssS...',
       'SssssssoosssS..',
       'SsssssSewSsccss',
-      'SSssssssssssssе',
+      'SSsssssssssssse',
       '.SSssssSoooSSS.',
       '..SSSSS........',
     ],
@@ -89,8 +89,6 @@ const head = {
     ],
   },
 };
-// fix accidental non-ascii in atk frame (kept simple: rebuild row)
-head.frames.atk[9] = 'SSssssssssssssse'.slice(0, 15);
 
 // Hat grids (16 wide). Column 7 sits over head column 5, row 0 over head row 2.
 const HATS = [
@@ -1280,7 +1278,7 @@ const fx = {
       if (i < 2) { L.disc(0, 0, r, 'y'); L.disc(0, 0, r - 1, 'w'); }
       else { L.ring(0, 0, r, 'c'); L.px(r + 1, 0, 'C'); L.px(0, r + 1, 'C'); }
     },
-    outline: false,
+    outline: false, loop: false,
   },
   puff: {
     size: [16, 14], frames: 5, fps: 18,
@@ -1290,7 +1288,7 @@ const fx = {
       if (i < 4) L.disc(i - 1, 1, r - 2, i < 2 ? 'w' : 'c');
       if (i >= 3) { L.erase(i + 1, 0); L.erase(i + 2, -1); }
     },
-    outline: false,
+    outline: false, loop: false,
   },
   boom: {
     size: [34, 34], frames: 7, fps: 20,
@@ -1309,7 +1307,7 @@ const fx = {
         }
       }
     },
-    outline: false,
+    outline: false, loop: false,
   },
   thump: {
     size: [30, 16], frames: 5, fps: 18,
@@ -1321,7 +1319,7 @@ const fx = {
       }
       if (i < 2) L.disc(0, 0, 3 - i, 'w');
     },
-    outline: false,
+    outline: false, loop: false,
   },
   glint: {
     size: [13, 13], frames: 5, fps: 18,
@@ -1331,7 +1329,7 @@ const fx = {
       L.px(0, 0, 'y');
       if (i > 0 && i < 4) { L.px(1, 1, 'y'); L.px(-1, -1, 'y'); L.px(1, -1, 'y'); L.px(-1, 1, 'y'); }
     },
-    outline: false,
+    outline: false, loop: false,
   },
   click: {
     size: [16, 12], frames: 6, fps: 12,
@@ -1340,7 +1338,7 @@ const fx = {
       L.px(0, i, 'C'); L.px(1, i + 1, 'C'); L.px(-1, i + 2, 'H');
       if (i < 3) { L.line(3, 3, 5, 5, 'w', 1); L.line(5, 2, 7, 3, 'w', 1); }
     },
-    outline: false,
+    outline: false, loop: false,
   },
   reload: {
     size: [16, 16], frames: 8, fps: 20,
@@ -1354,7 +1352,7 @@ const fx = {
       }
       L.px(0, 0, 'Y');
     },
-    outline: 'o',
+    outline: 'o', loop: false,
   },
 };
 

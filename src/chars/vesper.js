@@ -1041,6 +1041,7 @@ const projectiles = {
       p.vx *= 0.975;
       p.vy = Math.sin(p.age / 14) * 0.22 - 0.05;
     },
+    alpha: (p) => Math.max(0.25, Math.min(0.95, (p.life - p.age) / 40, p.age / 6)),
     frame: (p) => {
       const left = p.life - p.age, b = Math.floor(p.age / 8);
       if (left < 18 || p.data.fading) return 6 + (b & 1);
@@ -1073,7 +1074,7 @@ const projectiles = {
 
 const fx = {
   sigil: {
-    size: [30, 30], frames: 6, fps: 15, outline: false,
+    size: [30, 30], frames: 6, fps: 15, loop: false, outline: false,
     draw(L, i) {
       const r = [3, 6, 9, 11, 12, 13][i];
       L.ring(0, 0, r, i < 4 ? 'g' : 'G');
@@ -1086,7 +1087,7 @@ const fx = {
     },
   },
   hexboom: {
-    size: [48, 48], frames: 7, fps: 16, outline: false,
+    size: [48, 48], frames: 7, fps: 16, loop: false, outline: false,
     draw(L, i) {
       const r = [5, 10, 15, 18, 20, 21, 22][i];
       if (i < 5) {
@@ -1104,7 +1105,7 @@ const fx = {
     },
   },
   moonflash: {
-    size: [30, 30], frames: 5, fps: 15, outline: false,
+    size: [30, 30], frames: 5, fps: 15, loop: false, outline: false,
     draw(L, i) {
       const r = [5, 9, 11, 12, 12][i];
       for (let y = -13; y <= 13; y++) for (let x = -13; x <= 13; x++) {
@@ -1116,7 +1117,7 @@ const fx = {
     },
   },
   moths: {
-    size: [40, 40], frames: 8, fps: 14, outline: false,
+    size: [40, 40], frames: 8, fps: 14, loop: false, outline: false,
     draw(L, i) {
       const pts = [[-6, 2], [5, 5], [0, -6], [8, -3], [-8, -5], [2, 9]];
       for (let k = 0; k < pts.length; k++) {
@@ -1132,7 +1133,7 @@ const fx = {
     },
   },
   motes: {
-    size: [20, 20], frames: 6, fps: 12, outline: false,
+    size: [20, 20], frames: 6, fps: 12, loop: false, outline: false,
     draw(L, i) {
       for (let k = 0; k < 7; k++) {
         const a = k * 0.9 + i * 0.3, d = 2 + i * 1.3 + (k % 3);
@@ -1142,7 +1143,7 @@ const fx = {
     },
   },
   spark: {
-    size: [16, 16], frames: 4, fps: 15, outline: false,
+    size: [16, 16], frames: 4, fps: 15, loop: false, outline: false,
     draw(L, i) {
       const r = [2, 4, 5, 6][i];
       L.line(-r, 0, r, 0, i < 2 ? 'W' : 'g', 1); L.line(0, -r, 0, r, i < 2 ? 'W' : 'g', 1);
