@@ -68,6 +68,7 @@ export class Input {
   constructor(settings) {
     this.settings = settings;
     this.keys = new Set();
+    this.latch = new Set();         // keys pressed since the last poll (so a quick tap is never missed)
     this.devices = {};
     for (const id of ['kb1', 'kb2', 'pad0', 'pad1', 'pad2', 'pad3', 'touch']) this.devices[id] = new Device(id);
     this.devices.touch.connected = false;
@@ -79,19 +80,20 @@ export class Input {
     if (typeof window !== 'undefined') {
       window.addEventListener('keydown', (e) => {
         if (this.capture) { const cb = this.capture; this.capture = null; cb(e.code); e.preventDefault(); return; }
-        this.keys.add(e.code); this.lastKey = e.code;
+        this.keys.add(e.code); this.latch.add(e.code); this.lastKey = e.code;
         if (e.code.startsWith('Arrow') || e.code === 'Space' || e.code === 'Tab' || e.code.startsWith('Numpad') || e.code === 'Slash' || e.code === 'Backspace') e.preventDefault();
       });
       window.addEventListener('keyup', (e) => this.keys.delete(e.code));
-      window.addEventListener('blur', () => this.keys.clear());
+      window.addEventListener('blur', () => { this.keys.clear(); this.latch.clear(); });
     }
   }
 
   bindings(id) { return (this.settings.keys && this.settings.keys[id]) || DEFAULT_KEYS[id]; }
-  down(list) { for (const c of list || []) if (this.keys.has(c)) return true; return false; }
+  isDown(c) { return this.keys.has(c) || this.latch.has(c); }
+  down(list) { for (const c of list || []) if (this.isDown(c)) return true; return false; }
 
   // Simulate keys (tests / touch).
-  press(code) { this.keys.add(code); }
+  press(code) { this.keys.add(code); this.latch.add(code); }
   release(code) { this.keys.delete(code); }
 
   poll() {
@@ -106,14 +108,16 @@ export class Input {
       d.game = g;
       d.setRaw({
         up: u, down: dn, left: l, right: r,
-        ok: g.attack || g.jump || (id === 'kb1' && this.keys.has('Enter')) || (id === 'kb2' && this.keys.has('NumpadEnter')),
-        back: g.special || (id === 'kb1' && (this.keys.has('Escape') || this.keys.has('Backspace'))),
-        start: id === 'kb1' ? this.keys.has('Enter') : this.keys.has('NumpadEnter'),
+        ok: g.attack || g.jump || (id === 'kb1' && this.isDown('Enter')) || (id === 'kb2' && this.isDown('NumpadEnter')),
+        back: g.special || (id === 'kb1' && (this.isDown('Escape') || this.isDown('Backspace'))),
+        start: id === 'kb1' ? this.isDown('Enter') : this.isDown('NumpadEnter'),
         alt: g.strong, alt2: g.shield,
       });
       anyPressed = anyPressed || d.any;
     }
-    const pads = (typeof navigator !== 'undefined' && navigator.getGamepads) ? navigator.getGamepads() : [];
+    // getGamepads() throws in frames where the gamepad permission is denied.
+    let pads = [];
+    if (!this.noPads) { try { pads = (typeof navigator !== 'undefined' && navigator.getGamepads) ? navigator.getGamepads() || [] : []; } catch (e) { this.noPads = true; pads = []; } }
     for (let i = 0; i < 4; i++) {
       const d = this.devices['pad' + i], p = pads[i];
       if (!p || !p.connected) { d.connected = false; d.game = blankInput(); d.setRaw({}); continue; }
@@ -148,7 +152,8 @@ export class Input {
       anyPressed = anyPressed || td.any;
     }
     this.anyPressed = anyPressed;
-    this.prevEscape = this.escape; this.escape = this.keys.has('Escape');
+    this.prevEscape = this.escape; this.escape = this.isDown('Escape');
+    this.latch.clear();
   }
 
   // Merged menu input from every device (or a subset).

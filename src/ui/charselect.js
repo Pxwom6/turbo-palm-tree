@@ -314,14 +314,14 @@ export class CharSelectScene {
       drawText(ctx, 'PRESS START / ENTER  (OR CLICK)', VW / 2, iy + 25, { align: 'center', color: '#3a2a08' });
     } else if (ic >= 0 && ic < n) {
       const ch = this.roster[ic];
-      drawText(ctx, ch.name.toUpperCase(), 40, iy + 8, { scale: 2, color: '#ffffff', shadow: '#0b0b14' });
+      drawText(ctx, ch.name.toUpperCase(), 40, iy + 4, { scale: 2, color: '#ffffff', shadow: '#0b0b14' });
       const nw = textWidth(ch.name.toUpperCase()) * 2;
-      drawText(ctx, (ch.title || '').toUpperCase(), 48 + nw, iy + 14, { color: UI.gold });
-      drawWrapped(ctx, ch.blurb || '', 40, iy + 26, VW - 80, { color: UI.soft });
+      drawText(ctx, (ch.title || '').toUpperCase(), 48 + nw, iy + 10, { color: UI.gold });
+      drawWrapped(ctx, ch.blurb || '', 40, iy + 21, VW - 80, { color: UI.soft, lh: 9 });
       // difficulty pips
       const dif = ch.difficulty || 1;
-      drawText(ctx, 'DIFFICULTY', VW - 110, iy + 8, { color: UI.dim });
-      for (let k = 0; k < 3; k++) drawText(ctx, '\x06', VW - 52 + k * 8, iy + 8, { color: k < dif ? UI.gold : '#3a3a5c' });
+      drawText(ctx, 'DIFFICULTY', VW - 110, iy + 5, { color: UI.dim });
+      for (let k = 0; k < 3; k++) drawText(ctx, '\x06', VW - 52 + k * 8, iy + 5, { color: k < dif ? UI.gold : '#3a3a5c' });
     } else if (ic === n) {
       drawText(ctx, 'RANDOM', 40, iy + 8, { scale: 2, color: '#ffffff' });
       drawText(ctx, 'Let fate pick your fighter.', 40, iy + 26, { color: UI.soft });
