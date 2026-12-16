@@ -112,4 +112,14 @@ export const MOVELISTS = {
       ['DOWN+SPECIAL', 'Dead Man\'s Tide', 'A ghost wave rolls along the floor both ways. In the air: a diving plunge.'],
     ],
   },
+  lumen: {
+    style: 'Orbital mage. Long, slow pole strikes with a glowing sweet spot; dangerous with wisps stocked, ordinary without.',
+    mechanic: 'WISPS: conjure up to three wisps that orbit you, burn foes on contact and snuff out enemy projectiles. Your other specials spend them.',
+    specials: [
+      ['SPECIAL', 'Kindle', 'Light a wisp. At three, flare them into a wider orbit instead.'],
+      ['SIDE+SPECIAL', 'Flare', 'Launch every wisp as a homing bolt. With none: a short spark.'],
+      ['UP+SPECIAL', 'Beamstep', 'Zip as a streak of light in any of eight directions.'],
+      ['DOWN+SPECIAL', 'Dazzle', 'A flash that reflects projectiles and stuns. More wisps: bigger, longer; at three it launches.'],
+    ],
+  },
 };
