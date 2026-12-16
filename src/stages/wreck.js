@@ -677,6 +677,14 @@ export default {
       else if (gx === 48) { hull.line(x - 1, y + 9, x + 3, y + 18, H.wood3, 3); } // hanging lid
       else { hull.rect(x, y, 9, 8, H.wood2); hull.rect(x, y, 9, 1, H.wood4); hull.rect(x + 4, y, 1, 8, H.wood1); }
     }
+    // chainwales with deadeyes where the shrouds meet the hull
+    for (const [xa, xb] of [[-102, -76], [42, 70]]) {
+      hull.rect(hx(xa), hy(12), xb - xa, 2, H.wood1); hull.rect(hx(xa), hy(12), xb - xa, 1, H.wood4);
+      for (let x = xa + 2; x < xb - 1; x += 8) {
+        hull.rect(hx(x), hy(9), 3, 3, H.wood3); hull.set(hx(x) + 1, hy(10), H.wood0); hull.set(hx(x) + 2, hy(9), H.woodHi);
+        hull.line(hx(x) + 1, hy(14), hx(x) + 1, hy(25), H.iron, 1); hull.set(hx(x) + 1, hy(25), hex('#5a6372'));
+      }
+    }
     // big torn hole near the broken end, ribs inside
     {
       const cx = 160, cy = 50;

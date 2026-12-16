@@ -787,13 +787,13 @@ const moves = {
     anim: 'nair', total: 33, landLag: 7, autocancel: [4, 28], sfx: { 6: 'whoosh', 14: 'swingS' },
     hitboxes: [
       { start: 7, end: 13, at: 'hip', r: 13, dmg: 5, angle: 60, bkb: 2.0, kbg: 0.8, group: 0, ...PLANT },
-      { start: 15, end: 22, at: 'hip', r: 14, dmg: 7, angle: 45, bkb: 2.8, kbg: 2.6, group: 1, dir: 'away', ...PLANT },
+      { start: 15, end: 22, at: 'hip', r: 14, dmg: 8, angle: 45, bkb: 2.9, kbg: 2.7, group: 1, dir: 'away', ...PLANT },
     ],
   },
   fair: {
     anim: 'fair', total: 32, landLag: 10, autocancel: [4, 24], sfx: { 7: 'swingM' }, trail: TRAIL(7, 14),
     hitboxes: [
-      { start: 9, end: 12, at: 'wTip', r: 7, dmg: 11, angle: 40, bkb: 2.9, kbg: 3.4, ...PLANT },
+      { start: 9, end: 12, at: 'wTip', r: 7, dmg: 12, angle: 40, bkb: 2.9, kbg: 3.5, ...PLANT },
       { start: 9, end: 12, at: 'wMid', r: 6, dmg: 9, angle: 45, bkb: 2.7, kbg: 2.5 },
     ],
   },

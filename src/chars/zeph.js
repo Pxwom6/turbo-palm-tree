@@ -1110,11 +1110,12 @@ function portrait(L) {
   L.line(-9, 33, -16, 35, 'G', 1);
   // --- head
   L.ellipse(0, 28, 9, 8, 'w');
-  L.ellipse(-4, 23, 5, 3, 'W');
+  L.ellipse(-4, 22, 5, 2, 'W');
   L.ellipse(5, 22, 3, 1, 'W');
   L.ellipse(-2, 34, 5, 1, 'h');
   // black eye stripe from the eye back into the plume
-  L.taper(4, 31, -8, 31, 'c', 2, 3);
+  L.taper(4, 30, -3, 31, 'c', 2, 2);
+  L.taper(-3, 31, -9, 33, 'c', 2, 3);
   // --- beak: long golden dagger, light on top
   L.poly([[6, 30], [23, 24], [23, 23], [6, 24]], 'b');
   L.poly([[6, 26], [23, 23], [6, 24]], 'B');

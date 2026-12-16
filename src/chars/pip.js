@@ -375,28 +375,28 @@ const anims = {
   },
   jump: {
     loop: true, dur: 16, step: 4, keys: [
-      { t: 0, ...AIR, sy: 1.08, sx: 0.94, armF: [150, -10], armB: [-150, 10], legF: [10, -10], legB: [-10, -5], extra: { ...AIR.extra, scarf: -165, sw: 0 } },
-      { t: 8, armF: [140, -20], armB: [-140, 20], extra: { sw: 0.5 } },
-      { t: 16, armF: [150, -10], armB: [-150, 10], extra: { sw: 1 } },
+      { t: 0, ...AIR, sy: 1.06, sx: 0.95, armF: [100, -10], armB: [-100, 10], legF: [10, -10], legB: [-10, -5], extra: { ...AIR.extra, scarf: -165, sw: 0 } },
+      { t: 8, armF: [112, -20], armB: [-112, 20], extra: { sw: 0.5 } },
+      { t: 16, armF: [100, -10], armB: [-100, 10], extra: { sw: 1 } },
     ],
   },
   fall: {
     loop: true, dur: 16, step: 4, keys: [
-      { t: 0, ...AIR, armF: [120, 10], armB: [-120, -10], legF: [25, -15], legB: [-20, -10], extra: { ...AIR.extra, scarf: 170, sw: 0 } },
-      { t: 8, armF: [128, 10], armB: [-128, -10], legF: [18, -10], legB: [-25, -15], extra: { sw: 0.5 } },
-      { t: 16, armF: [120, 10], armB: [-120, -10], legF: [25, -15], legB: [-20, -10], extra: { sw: 1 } },
+      { t: 0, ...AIR, armF: [196, 10], armB: [150, 10], legF: [25, -15], legB: [-20, -10], extra: { ...AIR.extra, scarf: 170, sw: 0 } },
+      { t: 8, armF: [204, 14], armB: [158, 14], legF: [18, -10], legB: [-25, -15], extra: { sw: 0.5 } },
+      { t: 16, armF: [196, 10], armB: [150, 10], legF: [25, -15], legB: [-20, -10], extra: { sw: 1 } },
     ],
   },
   // Double jump: frantic flapping — he really thinks he can fly.
   djump: {
     dur: 20, keys: [
-      { t: 0, ...AIR, headFrame: 'atk', armF: [160, 0], armB: [-160, 0], legF: [10, -30], legB: [-10, -30], sy: 1.1, sx: 0.92, extra: { ...AIR.extra, scarf: -170, sw: 0 } },
-      { t: 3, armF: [70, 0], armB: [-70, 0], sy: 1, sx: 1 },
-      { t: 6, armF: [160, 0], armB: [-160, 0], extra: { sw: 0.3 } },
-      { t: 9, armF: [70, 0], armB: [-70, 0] },
-      { t: 12, armF: [160, 0], armB: [-160, 0], extra: { sw: 0.6 } },
-      { t: 15, armF: [90, 0], armB: [-90, 0] },
-      { t: 20, ease: 'io', headFrame: 'idle', armF: [140, -20], armB: [-140, 20], extra: { sw: 1 } },
+      { t: 0, ...AIR, headFrame: 'atk', armF: [200, 0], armB: [150, 0], legF: [10, -30], legB: [-10, -30], sy: 1.1, sx: 0.92, extra: { ...AIR.extra, scarf: -170, sw: 0 } },
+      { t: 3, armF: [95, 0], armB: [-95, 0], sy: 1, sx: 1 },
+      { t: 6, armF: [200, 0], armB: [150, 0], extra: { sw: 0.3 } },
+      { t: 9, armF: [95, 0], armB: [-95, 0] },
+      { t: 12, armF: [200, 0], armB: [150, 0], extra: { sw: 0.6 } },
+      { t: 15, armF: [100, 0], armB: [-100, 0] },
+      { t: 20, ease: 'io', headFrame: 'idle', armF: [110, -15], armB: [-110, 15], extra: { sw: 1 } },
     ],
   },
   land: {
@@ -493,11 +493,11 @@ const anims = {
   },
   helpless: {
     loop: true, dur: 16, step: 4, keys: [
-      { t: 0, ...AIR, headFrame: 'hurt', armF: [160, 10], armB: [-160, -10], legF: [15, -10], legB: [-15, -10], extra: { ...AIR.extra, scarf: 175, sw: 0 } },
-      { t: 4, armF: [100, 10], armB: [-100, -10] },
-      { t: 8, armF: [160, 10], armB: [-160, -10], extra: { sw: 0.5 } },
-      { t: 12, armF: [100, 10], armB: [-100, -10] },
-      { t: 16, armF: [160, 10], armB: [-160, -10], extra: { sw: 1 } },
+      { t: 0, ...AIR, headFrame: 'hurt', armF: [200, 10], armB: [150, 10], legF: [15, -10], legB: [-15, -10], extra: { ...AIR.extra, scarf: 175, sw: 0 } },
+      { t: 4, armF: [105, 10], armB: [-105, -10] },
+      { t: 8, armF: [200, 10], armB: [150, 10], extra: { sw: 0.5 } },
+      { t: 12, armF: [105, 10], armB: [-105, -10] },
+      { t: 16, armF: [200, 10], armB: [150, 10], extra: { sw: 1 } },
     ],
   },
   dizzy: {
@@ -510,13 +510,13 @@ const anims = {
   // Victory: hop-hop-hop with both mittens punching the sky.
   win: {
     loop: true, dur: 40, step: 4, keys: [
-      { t: 0, ...STAND, headFrame: 'happy', hip: [0, 0], sy: 0.86, sx: 1.12, armF: [150, -20], armB: [-60, -30], extra: { scarf: -60, sw: 0 } },
-      { t: 8, ease: 'out', hip: [0, 6], sy: 1.08, sx: 0.94, armF: [175, 0], armB: [-90, -20], extra: { scarf: -150, sw: 0.25 } },
-      { t: 16, ease: 'in', hip: [0, 0], sy: 0.86, sx: 1.12, armF: [150, -20], extra: { scarf: -60, sw: 0.5 } },
+      { t: 0, ...STAND, headFrame: 'happy', hip: [0, 0], sy: 0.86, sx: 1.12, armF: [190, -10], armB: [-60, -30], extra: { scarf: -60, sw: 0 } },
+      { t: 8, ease: 'out', hip: [0, 6], sy: 1.08, sx: 0.94, armF: [200, 0], armB: [-90, -20], extra: { scarf: -150, sw: 0.25 } },
+      { t: 16, ease: 'in', hip: [0, 0], sy: 0.86, sx: 1.12, armF: [190, -10], extra: { scarf: -60, sw: 0.5 } },
       { t: 20, armB: [175, 0], armF: [-60, -30], sy: 1 },
       { t: 28, ease: 'out', hip: [0, 6], sy: 1.08, sx: 0.94, extra: { scarf: -150, sw: 0.75 } },
       { t: 36, ease: 'in', hip: [0, 0], sy: 0.86, sx: 1.12, extra: { scarf: -60, sw: 1 } },
-      { t: 40, armF: [150, -20], armB: [-60, -30], sy: 1, sx: 1 },
+      { t: 40, armF: [190, -10], armB: [-60, -30], sy: 1, sx: 1 },
     ],
   },
   lose: {
