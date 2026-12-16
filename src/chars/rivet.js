@@ -1444,8 +1444,8 @@ function portrait(L) {
   L.rect(-18, 13 + H, 14, 26 + H, 't');
   L.shade('t', 'T', 'u');
   // riveted patch plate on the dome
-  L.rect(-15, 29 + H, -9, 35 + H, 's'); L.shade('s', 'S', 'w');
-  for (const [x, y] of [[-15, 35], [-9, 35], [-15, 29], [-9, 29]]) L.px(x, y + H, 'G');
+  L.rect(-15, 30 + H, -11, 34 + H, 's'); L.shade('s', 'S', 'w');
+  for (const [x, y] of [[-15, 34], [-11, 34], [-15, 30], [-11, 30]]) L.px(x, y + H, 'B');
   // paint chips
   L.px(-4, 38 + H, 'c'); L.px(-3, 38 + H, 'C'); L.px(-17, 22 + H, 'c');
   // rivet line along the dome
@@ -1454,12 +1454,13 @@ function portrait(L) {
   // cream jaw with a grinning speaker grille
   L.rect(-17, 12 + H, 13, 19 + H, 'c');
   L.shade('c', 'C', 'W');
-  for (let x = -14; x <= 10; x += 3) {
-    const d = Math.abs(x + 2) / 12;
-    const lo = 14 + H + Math.round((1 - d * d) * -1) + Math.round(d * d * 2);
-    L.line(x, lo, x, 17 + H, 'C', 1);
-    L.px(x, lo, 'g');
+  // speaker-grille grin
+  for (let x = -12; x <= 8; x++) {
+    const u = (x + 2) / 10;
+    const y = 14 + H + Math.round(u * u * 2.4);
+    L.px(x, y, 'G'); L.px(x, y + 1, (x + 12) % 3 === 0 ? 'C' : 'g');
   }
+  L.px(-13, 17 + H, 'C'); L.px(9, 17 + H, 'C');
   // antenna with lit bulb
   L.line(-6, 40 + H, -7, 44 + H, 'S', 1); L.line(-7, 44 + H, -11, 45 + H, 'S', 1);
   L.disc(-13, 45 + H, 2, 'm'); L.px(-14, 46 + H, 'W'); L.px(-12, 44 + H, 'n');

@@ -1184,56 +1184,66 @@ function portrait(L) {
       P.disc(s * 17, 6, 2.2, 'T'); P.disc(s * 17, 6, 1.2, 't'); P.px(s * 17, 6, 'e');
     }
   });
-  // antennae
+  // feathery antennae
   part(L, (P) => {
-    for (const s of [-1, 1]) {
-      const pts = [[s * 3, 36], [s * 5, 40], [s * 8, 43], [s * 12, 45], [s * 15, 45]];
-      for (let k = 0; k < pts.length - 1; k++) P.line(pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1], 'G', 1);
-      for (let k = 1; k < pts.length; k++) { P.px(pts[k][0] - s, pts[k][1] + 1.5, 'g'); P.px(pts[k][0] + s * 0.5, pts[k][1] - 1.5, 'F'); }
-      P.px(s * 15, 45, 'g');
+    for (const sd of [-1, 1]) {
+      const pts = [];
+      for (let k = 0; k <= 12; k++) {
+        const u = k / 12;
+        pts.push([sd * (3 + u * 9 + u * u * 4), 33 + u * 12 - u * u * 2]);
+      }
+      for (let k = 2; k <= 12; k++) {
+        const [x, y] = pts[k], [qx, qy] = pts[k - 1];
+        const dx = x - qx, dy = y - qy, m = Math.hypot(dx, dy) || 1, nx = -dy / m, ny = dx / m;
+        const wd = 0.8 + Math.sin((k / 12) * Math.PI) * 2.6;
+        P.line(x - nx * wd, y - ny * wd, x + nx * wd, y + ny * wd, 'F', 1);
+        P.px(x + nx * wd * sd, y + ny * wd * sd, 'f');
+      }
+      for (let k = 1; k <= 12; k++) P.line(pts[k - 1][0], pts[k - 1][1], pts[k][0], pts[k][1], 'G', 1);
     }
   });
   // dress / shoulders
   part(L, (P) => {
     P.ellipse(0, 0, 14, 9, 'p');
     P.shade('p', 'P', 'q');
-    P.line(-3, 0, -6, 8, 'q', 1);
-    P.disc(0, 3, 2, 'g'); P.px(1, 4, 'W'); P.px(1, 2, 'G');
+    P.line(-4, 0, -7, 7, 'q', 1);
+    P.disc(0, 3, 2, 'g'); P.px(-1, 4, 'W'); P.px(1, 2, 'G');
   });
-  // head
+  // head: pale face under a fluffy cap
   part(L, (P) => {
-    P.ellipse(0, 24, 9, 10, 's');
-    P.shade('s', 'S', null);
-    // hood of fluff
-    P.ellipse(0, 31, 11, 6.5, 'f');
-    P.ellipse(-9, 24, 3.5, 7, 'f');
-    P.ellipse(9, 24, 3.5, 7, 'f');
-    for (const x of [-6, -2.5, 1, 4.5]) P.disc(x, 26.5, 2.2, 'f');
-    P.shade('f', 'F', 'W');
-    // blush & lower face shading (light from top-left)
-    for (let y = 15; y <= 18; y++) P.px(6 - (18 - y), y, 'S');
-    P.px(-6, 19, 'M'); P.px(-5, 19, 'M'); P.px(6, 19, 'M');
-  });
-  // eyes, mouth
-  part(L, (P) => {
-    for (const s of [-1, 1]) {
-      const cx = s * 4;
-      P.ellipse(cx, 22, 2.6, 3.6, 'e');
+    P.ellipse(0, 22, 8.5, 9, 's');
+    P.poly([[-5, 16], [5, 16], [1.5, 12.5], [-1.5, 12.5]], 's');
+    // light from the top-left: shade the right cheek and jaw
+    for (let y = 12; y <= 30; y++) for (let x = -9; x <= 9; x++) {
+      const dx = x / 8.5, dy = (y - 22) / 9;
+      if (dx * dx + dy * dy <= 1.05 && (dx * 0.8 - dy * 0.6) > 0.62) P.px(x, y, 'S');
     }
-  });
-  for (const s of [-1, 1]) {
-    const cx = s * 4;
-    L.px(cx - 1, 24, 'W'); L.px(cx - 2, 23, 'W'); L.px(cx - 1, 23, 'W');
-    L.px(cx + 1, 20, 'v'); L.px(cx, 19, 'v'); L.px(cx + 1, 19, 'v');
-    // heavy dreamy lids
-    L.line(cx - 2, 25, cx + 2, 25, 'S', 1);
-  }
-  L.px(-1, 16, 'S'); L.px(0, 16, 'o'); L.px(1, 16, 'S');
-  // ruff collar
-  part(L, (P) => {
-    P.ellipse(0, 10, 12, 3.5, 'f');
-    for (let k = -5; k <= 5; k++) P.disc(k * 2.2, 9 + Math.abs(k) * 0.2 + (k & 1 ? 1 : 0), 2.2, 'f');
+    P.ellipse(-9.5, 23, 2.6, 6, 'f');
+    P.ellipse(9.5, 23, 2.6, 6, 'f');
+    P.ellipse(0, 32, 10.5, 5.5, 'f');
+    for (const x of [-7, -3.5, 0, 3.5, 7]) P.disc(x, 28 - Math.abs(x) * 0.15, 2.1, 'f');
     P.shade('f', 'F', 'W');
+    // fur strands
+    P.line(-5, 35, -2, 33, 'F', 1); P.line(3, 35, 6, 32, 'F', 1); P.px(-6, 36, 'W'); P.px(-4, 36, 'W');
+  });
+  // big glossy eyes with heavy, dreamy lids
+  for (const sd of [-1, 1]) {
+    const cx = sd * 3.8;
+    L.ellipse(cx, 21, 2.7, 3.7, 'o');
+    L.ellipse(cx, 21, 2.2, 3.2, 'e');
+    L.line(cx - 2, 18, cx + 2, 18, 'v', 1); L.px(cx + 1, 19, 'v');
+    L.px(cx - 1, 23, 'W'); L.px(cx - 1, 22, 'W'); L.px(cx, 23, 'W'); L.px(cx + 1, 20, 'W');
+    L.line(cx - 3, 24.5, cx + 2, 25, 'o', 1);
+    L.px(sd * 6.5, 17, 'M');
+  }
+  // small sly smile
+  L.px(-1, 15, 'S'); L.px(0, 14, 'o'); L.px(1, 14, 'o'); L.px(2, 15, 'S');
+  // fluffy ruff collar: two rows of puffs
+  part(L, (P) => {
+    for (let k = -3; k <= 3; k++) P.disc(k * 4, 7 - Math.abs(k) * 0.3, 3.2, 'f');
+    for (let k = -3; k <= 3; k++) P.disc(k * 3.4 + 1.7, 11 - Math.abs(k) * 0.4, 2.6, 'f');
+    P.shade('f', 'F', 'W');
+    for (let k = -3; k <= 2; k++) P.px(k * 4 + 2, 6, 'F');
   });
   // wand crescent peeking from the right
   part(L, (P) => {

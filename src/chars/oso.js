@@ -60,22 +60,22 @@ const head = {
 const torso = {
   hip: [8, 14], neck: [9, 1], shF: [10, 3], shB: [4, 3], lgF: [11, 14], lgB: [5, 14],
   grid: [
-    '.....ffffff.......',
-    '...fffffffftt.....',
-    '..fhhhffffftttt...',
-    '.fhhhfffffttttttf.',
-    '.fhffffffttttttttf',
-    '.fffffffftttttttTf',
-    '.FffffffftttttttTf',
-    '.FFfffffftttttttTf',
-    '.FFffffffTtttttTTf',
-    '..FFfffffyyyyyyTf.',
-    '..bbbbbbYyyWWyyYb.',
-    '..bbbbbbYyynnyyYb.',
-    '..bbbbbbbYYYYYYbb.',
-    '..RRrrrrrrrrrrrrr.',
-    '..RRrrrrrrrrrrrr..',
-    '...RRrrrr..rrrr...',
+    '.....ffffff........',
+    '...fffffffftt......',
+    '..fhhhfffffttth....',
+    '.fhhhffffftttttth..',
+    '.fhffffffttttttttt.',
+    '.fffffffftttttttttT',
+    '.FffffffftttttttttT',
+    '.FFfffffftttttttttT',
+    '.FFffffffTttttttTT.',
+    '..FFfffffTTTTTTTf..',
+    '..bbbbbbbbYyyWWyYb.',
+    '..bbbbbbbbYyynnyYb.',
+    '..bbbbbbbbbYYYYYb..',
+    '..RRrrrrrrrrrrrrr..',
+    '..RRrrrrrrrrrrrr...',
+    '...RRrrrr..rrrr....',
   ],
 };
 
@@ -120,6 +120,8 @@ function drawLeg(L, j, s) {
 
 const rig = {
   hipH: 12,
+  // legs tuck under the trunks: drawn before the torso
+  order: ['x:cape', 'x:tail', 'armB', 'legB', 'legF', 'torso', 'head', 'armF'],
   torso, head,
   armF: { len: [7, 7], w: [6, 5], col: ['f', 'f'], sh: ['F', 'F'], hi: ['h', null], hand: { d: 5, col: 'f', sh: 'F' } },
   legF: { len: [5, 5], w: [7, 6], col: ['f', 'r'], sh: ['F', 'R'], foot: { len: 5, d: 4, col: 'r', sh: 'R' } },
@@ -165,7 +167,7 @@ const rig = {
   ],
   stand: {
     hip: [0, 0], lean: 4,
-    armF: [60, 70], armB: [50, 75],
+    armF: [72, 35], armB: [62, 40],
     legF: { to: [5, 0] }, legB: { to: [-5, 0] },
     extra: { cape: -28, flap: 0, tail: 0 },
   },
@@ -176,7 +178,7 @@ const rig = {
 
 const STAND = {
   hip: [0, 0], lean: 4, head: [0, 0], headFrame: 'idle', headFlip: false, rot: 0, sx: 1, sy: 1,
-  armF: [60, 70], armB: [50, 75], legF: { to: [5, 0] }, legB: { to: [-5, 0] },
+  armF: [72, 35], armB: [62, 40], legF: { to: [5, 0] }, legB: { to: [-5, 0] },
   extra: { cape: -28, flap: 0, tail: 0 },
 };
 const AIR = {
@@ -191,19 +193,19 @@ const anims = {
   idle: {
     loop: true, dur: 60, step: 6, keys: [
       { t: 0, ...STAND },
-      { t: 15, ease: 'io', hip: [0, -1], armF: [62, 74], armB: [52, 79], extra: { cape: -14, flap: 1, tail: 1 } },
-      { t: 30, ease: 'io', hip: [0, 0], lean: 6, armF: [58, 68], armB: [48, 72], extra: { cape: -20, flap: 0, tail: 0 } },
-      { t: 45, ease: 'io', hip: [0, -1], armF: [61, 73], armB: [51, 77], extra: { cape: -16, flap: -1, tail: 1 } },
+      { t: 15, ease: 'io', hip: [0, -1], armF: [74, 39], armB: [64, 44], extra: { cape: -14, flap: 1, tail: 1 } },
+      { t: 30, ease: 'io', hip: [0, 0], lean: 6, armF: [71, 33], armB: [61, 38], extra: { cape: -20, flap: 0, tail: 0 } },
+      { t: 45, ease: 'io', hip: [0, -1], armF: [73, 38], armB: [63, 42], extra: { cape: -16, flap: -1, tail: 1 } },
       { t: 60, ease: 'io', ...STAND },
     ],
   },
   walk: {
     loop: true, dur: 44, step: 4, keys: [
-      { t: 0, ...STAND, lean: 7, hip: [0, -1], legF: { to: [6, 0] }, legB: { to: [-6, 0] }, armF: [48, 70], armB: [60, 75], extra: { cape: -25, flap: 1, tail: 1 } },
-      { t: 11, hip: [0, 0], lean: 5, legF: { to: [0, 0] }, legB: { to: [0, 3] }, armF: [58, 70], armB: [50, 75], extra: { cape: -20, flap: 0, tail: 0 } },
-      { t: 22, hip: [0, -1], lean: 7, legF: { to: [-6, 0] }, legB: { to: [6, 0] }, armF: [68, 70], armB: [40, 75], extra: { cape: -25, flap: -1, tail: 1 } },
-      { t: 33, hip: [0, 0], lean: 5, legF: { to: [0, 3] }, legB: { to: [0, 0] }, armF: [58, 70], armB: [50, 75], extra: { cape: -20, flap: 0, tail: 0 } },
-      { t: 44, hip: [0, -1], lean: 7, legF: { to: [6, 0] }, legB: { to: [-6, 0] }, armF: [48, 70], armB: [60, 75], extra: { cape: -25, flap: 1, tail: 1 } },
+      { t: 0, ...STAND, lean: 7, hip: [0, -1], legF: { to: [6, 0] }, legB: { to: [-6, 0] }, armF: [64, 35], armB: [70, 40], extra: { cape: -25, flap: 1, tail: 1 } },
+      { t: 11, hip: [0, 0], lean: 5, legF: { to: [0, 0] }, legB: { to: [0, 3] }, armF: [72, 35], armB: [62, 40], extra: { cape: -20, flap: 0, tail: 0 } },
+      { t: 22, hip: [0, -1], lean: 7, legF: { to: [-6, 0] }, legB: { to: [6, 0] }, armF: [80, 35], armB: [54, 40], extra: { cape: -25, flap: -1, tail: 1 } },
+      { t: 33, hip: [0, 0], lean: 5, legF: { to: [0, 3] }, legB: { to: [0, 0] }, armF: [72, 35], armB: [62, 40], extra: { cape: -20, flap: 0, tail: 0 } },
+      { t: 44, hip: [0, -1], lean: 7, legF: { to: [6, 0] }, legB: { to: [-6, 0] }, armF: [64, 35], armB: [70, 40], extra: { cape: -25, flap: 1, tail: 1 } },
     ],
   },
   run: {

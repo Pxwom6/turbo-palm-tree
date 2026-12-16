@@ -455,7 +455,7 @@ const anims = {
     dur: 28, keys: [
       { t: 0, ...AIR },
       { t: 4, ease: 'out', headFrame: 'atk', headFlip: true, lean: 20, hip: [1, 2], legF: [60, -110], legB: [40, -100], armF: [100, 40], armB: [80, 40], extra: { tail: [-70, -20, 0], band: 20 } },
-      { t: 7, ease: 'in', lean: -24, legF: [-96, -4], legB: [-80, -10], footF: -90, footB: -90, armF: [60, 40], armB: [30, 60], extra: { tail: [120, -12, 10], band: 60 } },
+      { t: 7, ease: 'in', lean: -24, legF: [-96, -4], legB: [-80, -10], footF: -90, footB: -90, armF: [60, 40], armB: [30, 60], extra: { tail: [165, -10, 10], band: 60 } },
       { t: 12, legF: [-100, -2] },
       { t: 18, headFlip: false },
       { t: 28, ease: 'io', ...AIR, extra: { tail: [250, -14, 10], band: -110 } },
@@ -559,8 +559,8 @@ const anims = {
   throwb: {
     dur: 30, keys: [
       { t: 0, ...STAND, lean: 14, armF: [88, 8], armB: [76, 14] },
-      { t: 10, ease: 'in', lean: -24, hip: [-2, -3], armF: [210, 10], armB: [200, 10], headFlip: true, extra: { tail: [40, 10, 10], band: 40 } },
-      { t: 12, ease: 'in', extra: { tail: [80, 10, 10] } },
+      { t: 10, ease: 'in', lean: -24, hip: [-2, -3], armF: [210, 10], armB: [200, 10], headFlip: true, extra: { tail: [-150, 10, 10], band: 40 } },
+      { t: 12, ease: 'in', extra: { tail: [-200, 10, 10] } },
       { t: 20, lean: -20, headFlip: false },
       { t: 30, ease: 'io', ...STAND },
     ],
@@ -569,7 +569,7 @@ const anims = {
     dur: 28, keys: [
       { t: 0, ...STAND, lean: 10, hip: [0, -5], armF: [70, 40], armB: [60, 40] },
       { t: 6, ease: 'out', hip: [0, -8], lean: 30 },
-      { t: 10, ease: 'in', hip: [0, 2], lean: -10, armF: [176, 4], armB: [170, 6], legF: [40, -10], footF: 140, extra: { tail: [-20, 10, 10], band: -10 } },
+      { t: 10, ease: 'in', hip: [0, 2], lean: -10, armF: [176, 4], armB: [170, 6], legF: [40, -10], footF: 140, extra: { tail: [-150, 8, 10], band: -150 } },
       { t: 16, lean: -10 },
       { t: 28, ease: 'io', ...STAND },
     ],
@@ -720,8 +720,8 @@ const moves = {
     anim: 'fstrong', total: 44, charge: { frame: 7, max: 60, mult: 0.4 }, sfx: { 10: 'swingL' }, trail: TRAIL(10, 15),
     vel: [{ f: 11, vx: 2.6 }],
     hitboxes: [
-      { start: 11, end: 14, at: 'wTip', r: 6, dmg: 14, angle: 36, bkb: 3.4, kbg: 6.2, ...SLASH },
-      { start: 11, end: 14, at: 'wMid', r: 6, dmg: 13, angle: 36, bkb: 3.3, kbg: 5.8, ...SLASH },
+      { start: 11, end: 14, at: 'wTip', r: 6, dmg: 14, angle: 36, bkb: 3.4, kbg: 5.6, ...SLASH },
+      { start: 11, end: 14, at: 'wMid', r: 6, dmg: 13, angle: 36, bkb: 3.3, kbg: 5.3, ...SLASH },
       { start: 11, end: 13, at: 'handF', r: 5, dmg: 11, angle: 40, bkb: 3.2, kbg: 5.0 },
     ],
   },
@@ -729,16 +729,16 @@ const moves = {
     anim: 'ustrong', total: 42, charge: { frame: 5, max: 60, mult: 0.4 }, sfx: { 8: 'swingL' },
     trail: { tip: 'handF', base: 'elF', col: 'e', start: 9, end: 14 },
     hitboxes: [
-      { start: 9, end: 13, at: 'handF', r: 7, dmg: 12, angle: 88, bkb: 3.4, kbg: 6.0, ...SLASH },
-      { start: 9, end: 13, at: 'handB', r: 6, dmg: 11, angle: 88, bkb: 3.3, kbg: 5.6, ...SLASH },
+      { start: 9, end: 13, at: 'handF', r: 7, dmg: 12, angle: 88, bkb: 3.4, kbg: 5.5, ...SLASH },
+      { start: 9, end: 13, at: 'handB', r: 6, dmg: 11, angle: 88, bkb: 3.3, kbg: 5.2, ...SLASH },
       { start: 9, end: 11, at: 'head', r: 7, dmg: 10, angle: 86, bkb: 3.2, kbg: 5.0 },
     ],
   },
   dstrong: {
     anim: 'dstrong', total: 44, charge: { frame: 5, max: 60, mult: 0.4 }, sfx: { 7: 'swingM', 11: 'swingM' },
     hitboxes: [
-      { start: 8, end: 10, x: 16, y: 5, r: 8, dmg: 11, angle: 30, bkb: 3.3, kbg: 5.6, ...SLASH },
-      { start: 12, end: 14, x: -18, y: 5, r: 9, dmg: 12, angle: 150, bkb: 3.4, kbg: 5.8 },
+      { start: 8, end: 10, x: 16, y: 5, r: 8, dmg: 11, angle: 30, bkb: 3.3, kbg: 5.1, ...SLASH },
+      { start: 12, end: 14, x: -18, y: 5, r: 9, dmg: 12, angle: 150, bkb: 3.4, kbg: 5.3 },
     ],
   },
 
@@ -754,7 +754,7 @@ const moves = {
     gravity: (t) => (t >= 4 && t <= 16 ? 0.3 : 1),
     onFrame: (f, w, t) => { if (t >= 4 && t <= 15 && f.vy > 1.2) f.vy = 1.2; },
     hitboxes: [
-      { start: 5, end: 12, x: 13, y: 19, r: 9, dmg: 1.5, angle: 35, fixed: 1.4, rehit: 3, group: 0, hitlag: 0.5, selfLag: 1, ...SLASH },
+      { start: 5, end: 12, x: 13, y: 19, r: 9, dmg: 1.5, angle: 25, fixed: 1.4, rehit: 3, group: 0, hitlag: 0.5, selfLag: 1, ...SLASH },
       { start: 15, end: 17, at: 'handF', r: 7, dmg: 4, angle: 40, bkb: 3.0, kbg: 2.8, group: 1, ...SLASH },
       { start: 15, end: 17, x: 12, y: 20, r: 7, dmg: 4, angle: 40, bkb: 3.0, kbg: 2.8, group: 1 },
     ],
@@ -762,8 +762,8 @@ const moves = {
   bair: {
     anim: 'bair', total: 28, landLag: 10, autocancel: [3, 20], sfx: { 6: 'swingL' },
     hitboxes: [
-      { start: 7, end: 9, at: 'footF', r: 7, dmg: 11, angle: 140, bkb: 3.1, kbg: 5.2 },
-      { start: 7, end: 9, at: 'kneeF', r: 6, dmg: 10, angle: 140, bkb: 3.0, kbg: 4.8 },
+      { start: 7, end: 9, at: 'footF', r: 7, dmg: 11, angle: 140, bkb: 3.1, kbg: 4.7 },
+      { start: 7, end: 9, at: 'kneeF', r: 6, dmg: 10, angle: 140, bkb: 3.0, kbg: 4.3 },
       { start: 10, end: 14, at: 'footF', r: 6, dmg: 6, angle: 140, bkb: 2.6, kbg: 2.6 },
     ],
   },
