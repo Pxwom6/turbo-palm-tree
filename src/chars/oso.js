@@ -58,24 +58,27 @@ const head = {
 };
 
 const torso = {
-  hip: [8, 14], neck: [9, 1], shF: [10, 3], shB: [4, 3], lgF: [11, 14], lgB: [5, 14],
+  hip: [8, 17], neck: [9, 1], shF: [10, 3], shB: [4, 3], lgF: [11, 17], lgB: [5, 17],
   grid: [
-    '.....ffffff........',
-    '...fffffffftt......',
-    '..fhhhfffffttth....',
-    '.fhhhffffftttttth..',
-    '.fhffffffttttttttt.',
-    '.fffffffftttttttttT',
-    '.FffffffftttttttttT',
-    '.FFfffffftttttttttT',
-    '.FFffffffTttttttTT.',
-    '..FFfffffTTTTTTTf..',
-    '..bbbbbbbbYyyWWyYb.',
-    '..bbbbbbbbYyynnyYb.',
-    '..bbbbbbbbbYYYYYb..',
-    '..RRrrrrrrrrrrrrr..',
-    '..RRrrrrrrrrrrrr...',
-    '...RRrrrr..rrrr....',
+    '.....ffffff.........',
+    '...fffffffftt.......',
+    '..fhhhfffffttth.....',
+    '.fhhhffffftttttth...',
+    '.fhffffffTtttttttf..',
+    '.fhfffffftttttttttf.',
+    '.ffffffffTttttttttT.',
+    '.FfffffffTtttttttttT',
+    '.FffffffftttttttttWT',
+    '.FfffffffTttttttttTT',
+    '.FFffffffTtttttttTT.',
+    '.FFffffffTTtttttTT..',
+    '..FFfffffTTTTTTTf...',
+    '..bbbbbbbbYyyWWyYb..',
+    '..bbbbbbbbYyynnyYb..',
+    '..bbbbbbbbbYYYYYb...',
+    '..RRrrrrrrrrrrrrr...',
+    '..RRrrrrrrrrrrrr....',
+    '...RRrrrr..rrrr.....',
   ],
 };
 
@@ -93,7 +96,7 @@ function drawArm(L, j, s) {
   const front = s === 'F';
   const fur = front ? 'f' : 'F', tape = front ? 'w' : 'x';
   const sh = j['sh' + s], el = j['el' + s], hd = j['hand' + s];
-  seg(L, sh, el, fur, 6);
+  seg(L, sh, el, fur, 5);
   seg(L, el, hd, fur, 5);
   L.disc(hd[0], hd[1], 2.6, fur);
   if (front) L.shade('f', 'F', 'h'); else L.shade('F', 'd');
@@ -138,19 +141,20 @@ const rig = {
       name: 'cape', z: 'back',
       draw(L, j, p) {
         const e = p.extra || {};
-        const a = (e.cape === undefined ? -18 : e.cape) * D2R;
+        const a = (e.cape === undefined ? -28 : e.cape) * D2R;
         const fl = e.flap || 0;
-        const dx = Math.sin(a), dy = -Math.cos(a);
-        const t1 = [j.neck[0] + 1, j.neck[1] - 1];
-        const t2 = [j.shB[0] - 5, j.shB[1] + 1];
-        const len = 17;
-        const b1 = [t1[0] + dx * (len - 2) - 1, t1[1] + dy * (len - 2)];
-        const b2 = [t2[0] + dx * len - 3 - dy * 2, t2[1] + dy * len + dx * 2];
-        const bm = [(b1[0] + b2[0]) / 2 + fl * -dy, (b1[1] + b2[1]) / 2 + fl * dx - 1];
-        L.poly([t1, t2, b2, bm, b1], 'm');
+        const dx = Math.sin(a), dy = -Math.cos(a); // hang direction
+        const nx = Math.cos(a), ny = Math.sin(a);  // across the cape
+        const ax = (j.neck[0] + j.shB[0]) / 2 - 1, ay = (j.neck[1] + j.shB[1]) / 2;
+        const len = 18, top = 4, bot = 7;
+        const P = (along, across, wav = 0) => [ax + dx * along + nx * across + nx * wav, ay + dy * along + ny * across + ny * wav];
+        const t1 = P(0, top), t2 = P(0, -top);
+        const b1 = P(len - 1, bot), bm = P(len + 1, 0, fl), b2 = P(len, -bot, fl * 0.5);
+        const m1 = P(len * 0.55, (top + bot) / 2 + 0.5, -fl * 0.5);
+        L.poly([t1, m1, b1, bm, b2, t2], 'm');
         L.shade('m', 'M', 'n');
-        L.line(b2[0], b2[1], bm[0], bm[1], 'y', 2);
-        L.line(bm[0], bm[1], b1[0], b1[1], 'y', 2);
+        L.line(b1[0], b1[1], bm[0], bm[1], 'y', 2);
+        L.line(bm[0], bm[1], b2[0], b2[1], 'y', 2);
         L.shade('y', 'Y');
       },
     },
@@ -159,7 +163,7 @@ const rig = {
       draw(L, j, p) {
         const wag = (p.extra && p.extra.tail) || 0;
         const s = Math.sin((j.lean || 0) * D2R), c = Math.cos((j.lean || 0) * D2R);
-        const x = j.hip[0] - 8 + 3 * s, y = j.hip[1] + 3 * c + wag;
+        const x = j.hip[0] - 10 + 3 * s, y = j.hip[1] + 3 * c + wag;
         L.ellipse(x, y, 2.6, 2.2, 'f');
         L.shade('f', 'F', 'h');
       },
@@ -167,7 +171,7 @@ const rig = {
   ],
   stand: {
     hip: [0, 0], lean: 4,
-    armF: [72, 35], armB: [62, 40],
+    armF: [45, 65], armB: [35, 70],
     legF: { to: [5, 0] }, legB: { to: [-5, 0] },
     extra: { cape: -28, flap: 0, tail: 0 },
   },
@@ -178,7 +182,7 @@ const rig = {
 
 const STAND = {
   hip: [0, 0], lean: 4, head: [0, 0], headFrame: 'idle', headFlip: false, rot: 0, sx: 1, sy: 1,
-  armF: [72, 35], armB: [62, 40], legF: { to: [5, 0] }, legB: { to: [-5, 0] },
+  armF: [45, 65], armB: [35, 70], legF: { to: [5, 0] }, legB: { to: [-5, 0] },
   extra: { cape: -28, flap: 0, tail: 0 },
 };
 const AIR = {
@@ -193,19 +197,19 @@ const anims = {
   idle: {
     loop: true, dur: 60, step: 6, keys: [
       { t: 0, ...STAND },
-      { t: 15, ease: 'io', hip: [0, -1], armF: [74, 39], armB: [64, 44], extra: { cape: -14, flap: 1, tail: 1 } },
-      { t: 30, ease: 'io', hip: [0, 0], lean: 6, armF: [71, 33], armB: [61, 38], extra: { cape: -20, flap: 0, tail: 0 } },
-      { t: 45, ease: 'io', hip: [0, -1], armF: [73, 38], armB: [63, 42], extra: { cape: -16, flap: -1, tail: 1 } },
+      { t: 15, ease: 'io', hip: [0, -1], armF: [48, 68], armB: [38, 73], extra: { cape: -14, flap: 1, tail: 1 } },
+      { t: 30, ease: 'io', hip: [0, 0], lean: 6, armF: [44, 62], armB: [34, 67], extra: { cape: -20, flap: 0, tail: 0 } },
+      { t: 45, ease: 'io', hip: [0, -1], armF: [47, 67], armB: [37, 72], extra: { cape: -16, flap: -1, tail: 1 } },
       { t: 60, ease: 'io', ...STAND },
     ],
   },
   walk: {
     loop: true, dur: 44, step: 4, keys: [
-      { t: 0, ...STAND, lean: 7, hip: [0, -1], legF: { to: [6, 0] }, legB: { to: [-6, 0] }, armF: [64, 35], armB: [70, 40], extra: { cape: -25, flap: 1, tail: 1 } },
-      { t: 11, hip: [0, 0], lean: 5, legF: { to: [0, 0] }, legB: { to: [0, 3] }, armF: [72, 35], armB: [62, 40], extra: { cape: -20, flap: 0, tail: 0 } },
-      { t: 22, hip: [0, -1], lean: 7, legF: { to: [-6, 0] }, legB: { to: [6, 0] }, armF: [80, 35], armB: [54, 40], extra: { cape: -25, flap: -1, tail: 1 } },
-      { t: 33, hip: [0, 0], lean: 5, legF: { to: [0, 3] }, legB: { to: [0, 0] }, armF: [72, 35], armB: [62, 40], extra: { cape: -20, flap: 0, tail: 0 } },
-      { t: 44, hip: [0, -1], lean: 7, legF: { to: [6, 0] }, legB: { to: [-6, 0] }, armF: [64, 35], armB: [70, 40], extra: { cape: -25, flap: 1, tail: 1 } },
+      { t: 0, ...STAND, lean: 7, hip: [0, -1], legF: { to: [6, 0] }, legB: { to: [-6, 0] }, armF: [32, 65], armB: [48, 70], extra: { cape: -25, flap: 1, tail: 1 } },
+      { t: 11, hip: [0, 0], lean: 5, legF: { to: [0, 0] }, legB: { to: [0, 3] }, armF: [45, 65], armB: [35, 70], extra: { cape: -20, flap: 0, tail: 0 } },
+      { t: 22, hip: [0, -1], lean: 7, legF: { to: [-6, 0] }, legB: { to: [6, 0] }, armF: [58, 65], armB: [22, 70], extra: { cape: -25, flap: -1, tail: 1 } },
+      { t: 33, hip: [0, 0], lean: 5, legF: { to: [0, 3] }, legB: { to: [0, 0] }, armF: [45, 65], armB: [35, 70], extra: { cape: -20, flap: 0, tail: 0 } },
+      { t: 44, hip: [0, -1], lean: 7, legF: { to: [6, 0] }, legB: { to: [-6, 0] }, armF: [32, 65], armB: [48, 70], extra: { cape: -25, flap: 1, tail: 1 } },
     ],
   },
   run: {
@@ -219,23 +223,23 @@ const anims = {
   },
   jump: {
     loop: true, dur: 16, step: 8, keys: [
-      { t: 0, ...AIR, lean: 6, legF: [70, -100], legB: [30, -80], armF: [140, 30], armB: [-130, 30], extra: { cape: -20, flap: 1 } },
-      { t: 8, armF: [146, 28], armB: [-136, 28], extra: { cape: -26, flap: -1 } },
-      { t: 16, armF: [140, 30], armB: [-130, 30], extra: { cape: -20, flap: 1 } },
+      { t: 0, ...AIR, lean: 6, legF: [70, -100], legB: [30, -80], armF: [105, 40], armB: [-120, 40], extra: { cape: -20, flap: 1 } },
+      { t: 8, armF: [112, 36], armB: [-126, 36], extra: { cape: -26, flap: -1 } },
+      { t: 16, armF: [105, 40], armB: [-120, 40], extra: { cape: -20, flap: 1 } },
     ],
   },
   fall: {
     loop: true, dur: 16, step: 8, keys: [
-      { t: 0, ...AIR, lean: -2, legF: [25, -30], legB: [-15, -25], armF: [120, 40], armB: [-115, 40], extra: { cape: -150, flap: 2 } },
-      { t: 8, armF: [128, 36], armB: [-124, 36], extra: { cape: -158, flap: -2 } },
-      { t: 16, armF: [120, 40], armB: [-115, 40], extra: { cape: -150, flap: 2 } },
+      { t: 0, ...AIR, lean: -2, legF: [25, -30], legB: [-15, -25], armF: [120, 40], armB: [-115, 40], extra: { cape: -118, flap: 2 } },
+      { t: 8, armF: [128, 36], armB: [-124, 36], extra: { cape: -126, flap: -2 } },
+      { t: 16, armF: [120, 40], armB: [-115, 40], extra: { cape: -118, flap: 2 } },
     ],
   },
   djump: {
     dur: 22, keys: [
       { t: 0, ...AIR, lean: 10, legF: [90, -120], legB: [70, -110], armF: [60, 100], armB: [40, 100], rot: 0, extra: { cape: -60, flap: 1 } },
       { t: 18, rot: 360, extra: { cape: -30 } },
-      { t: 22, rot: 360, legF: [70, -100], legB: [30, -80], armF: [140, 30], armB: [-130, 30] },
+      { t: 22, rot: 360, legF: [70, -100], legB: [30, -80], armF: [105, 40], armB: [-120, 40] },
     ],
   },
   crouch: {
@@ -268,9 +272,23 @@ const anims = {
       { t: 4, ease: 'out', hip: [0, -3], lean: 10, armF: [110, 150], armB: [95, 150], head: [0, -1], headFrame: 'flex', extra: { cape: -25 } },
     ],
   },
+  roll: {
+    dur: 24, keys: [
+      { t: 0, ...STAND, hip: [0, -5], lean: 24, head: [1, -2], legF: [85, -125], legB: [70, -120], armF: [60, 110], armB: [50, 110], rot: 0, pivot: [0, 16], extra: { cape: -40, flap: 1 } },
+      { t: 18, rot: 360, extra: { cape: -60, flap: -1 } },
+      { t: 24, rot: 360, hip: [0, -2], head: [0, 0], lean: 10, legF: { to: [5, 0] }, legB: { to: [-5, 0] }, armF: [45, 65], armB: [35, 70], extra: { cape: -28, flap: 0 } },
+    ],
+  },
+  helpless: {
+    loop: true, dur: 16, step: 8, keys: [
+      { t: 0, ...AIR, headFrame: 'hurt', lean: 6, legF: [20, -30], legB: [-15, -25], armF: [118, -30], armB: [-125, 30], extra: { cape: -130, flap: 2 } },
+      { t: 8, armF: [126, -36], armB: [-133, 36], legF: [12, -20], extra: { cape: -138, flap: -2 } },
+      { t: 16, armF: [118, -30], armB: [-125, 30], legF: [20, -30], extra: { cape: -130, flap: 2 } },
+    ],
+  },
   ledge: {
     loop: true, dur: 48, step: 12, keys: [
-      { t: 0, ...STAND, lean: 2, hip: [0, 0], armF: [170, 8], armB: [162, 10], legF: [14, -24], legB: [-6, -16], head: [0, -1], extra: { cape: 6, flap: 0 } },
+      { t: 0, ...STAND, lean: 2, hip: [0, 0], armF: [166, 10], armB: [160, 12], legF: [14, -24], legB: [-6, -16], head: [-1, -2], headFrame: 'flex', extra: { cape: 6, flap: 0 } },
       { t: 24, ease: 'io', legF: [8, -16], legB: [-12, -10], extra: { cape: 2, flap: 1 } },
       { t: 48, ease: 'io', legF: [14, -24], legB: [-6, -16], extra: { cape: 6, flap: 0 } },
     ],
@@ -1067,7 +1085,7 @@ export default {
     weight: 124, walkSpeed: 0.95, runSpeed: 2.2, groundAccel: 0.6, friction: 0.34,
     airSpeed: 1.75, airAccel: 0.13, gravity: 0.38, fallSpeed: 5.2, fastFallSpeed: 7.6,
     jumpSpeed: 7.6, hopSpeed: 4.9, djumpSpeed: 6.9, jumps: 2, jumpSquat: 5,
-    w: 9, h: 40, bodyR: 8, shieldR: 25, landLag: 5, rollSpeed: 2.7, grabRange: 22, ledgeReach: [12, 32],
+    w: 9, h: 42, bodyR: 8, shieldR: 25, landLag: 5, rollSpeed: 2.7, grabRange: 22, ledgeReach: [12, 32],
   },
   hurt: [
     { at: 'head', r: 7 },

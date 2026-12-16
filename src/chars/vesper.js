@@ -552,7 +552,7 @@ const anims = {
   ustrong: {
     dur: 46, keys: [
       { t: 0, ...STAND },
-      { t: 6, ease: 'out', headFrame: 'atk', hip: [0, -6], lean: 14, armF: [-20, 40], weapon: -20, ...W(1, 60, 20, 1) },
+      { t: 6, ease: 'out', headFrame: 'atk', hip: [0, -6], lean: 14, armF: [-45, 25], weapon: -60, ...W(1, 60, 20, 1) },
       { t: 10, ease: 'in', hip: [0, 1], lean: -6, armF: [176, 4], weapon: 6, legF: { to: [2, 0] }, legB: { to: [-2, 0] }, ...W(1, -90, -24, -1) },
       { t: 13, ...W(1, -110, -24, -1) },
       { t: 22, armF: [180, 2] },
@@ -562,7 +562,7 @@ const anims = {
   dstrong: {
     dur: 48, keys: [
       { t: 0, ...STAND },
-      { t: 6, ease: 'out', headFrame: 'atk', hip: [0, -6], lean: 12, armF: [-30, 40], weapon: -10, legF: { to: [4, 0] }, legB: { to: [-5, 0] }, ...W(0.6, 50, 10, 1) },
+      { t: 6, ease: 'out', headFrame: 'atk', hip: [0, -6], lean: 12, armF: [-50, 30], weapon: -50, legF: { to: [4, 0] }, legB: { to: [-5, 0] }, ...W(0.6, 50, 10, 1) },
       { t: 10, ease: 'in', armF: [62, 4], weapon: 20, hip: [1, -8], lean: 22, legF: { to: [8, 0] }, ...W(0.6, 50, 10, 1) },
       { t: 13, armF: [70, 4] },
       { t: 16, ease: 'in', lean: 4, hip: [-1, -7], ...W(1, 110, -10, 3) },
@@ -739,7 +739,7 @@ function detonate(f, world) {
   const c = v.center();
   world.burst(f, {
     x: c[0], y: c[1], r: 15 + k * 8,
-    dmg: 4 + k * 12, angle: 62, bkb: 2.4 + k * 1.0, kbg: 2.0 + k * 4.4,
+    dmg: 4 + k * 12, angle: 48, bkb: 2.2 + k * 1.1, kbg: 2.0 + k * 4.0,
     element: 'dark', dir: v.x >= f.x ? 'right' : 'left', hitlag: 1.2,
   });
   f.fx('vesper:hexboom', { world: true, x: c[0], y: c[1] });
@@ -1184,22 +1184,31 @@ function portrait(L) {
       P.disc(s * 17, 6, 2.2, 'T'); P.disc(s * 17, 6, 1.2, 't'); P.px(s * 17, 6, 'e');
     }
   });
-  // feathery antennae
+  // feathery antennae: narrow plumes with chevron barbs, curling outward
   part(L, (P) => {
     for (const sd of [-1, 1]) {
-      const pts = [];
-      for (let k = 0; k <= 12; k++) {
-        const u = k / 12;
-        pts.push([sd * (3 + u * 9 + u * u * 4), 33 + u * 12 - u * u * 2]);
+      const N = 24, pts = [];
+      for (let k = 0; k <= N; k++) {
+        const u = k / N;
+        pts.push([sd * (2.5 + u * 4 + u * u * 9), 35 + u * 11.5 - u * u * 1.5]);
       }
-      for (let k = 2; k <= 12; k++) {
+      const nrm = (k) => {
         const [x, y] = pts[k], [qx, qy] = pts[k - 1];
-        const dx = x - qx, dy = y - qy, m = Math.hypot(dx, dy) || 1, nx = -dy / m, ny = dx / m;
-        const wd = 0.8 + Math.sin((k / 12) * Math.PI) * 2.6;
+        const dx = x - qx, dy = y - qy, m = Math.hypot(dx, dy) || 1;
+        return [dx / m, dy / m, -dy / m, dx / m];
+      };
+      const wid = (k) => 0.4 + Math.sin((k / N) * Math.PI * 0.92) * 2.3;
+      for (let k = 3; k <= N; k++) {
+        const [, , nx, ny] = nrm(k), [x, y] = pts[k], wd = wid(k);
         P.line(x - nx * wd, y - ny * wd, x + nx * wd, y + ny * wd, 'F', 1);
-        P.px(x + nx * wd * sd, y + ny * wd * sd, 'f');
       }
-      for (let k = 1; k <= 12; k++) P.line(pts[k - 1][0], pts[k - 1][1], pts[k][0], pts[k][1], 'G', 1);
+      for (let k = 5; k <= N - 2; k += 3) {
+        const [tx, ty, nx, ny] = nrm(k), [x, y] = pts[k], wd = wid(k);
+        for (const side of [-1, 1]) P.line(x, y, x + nx * wd * side + tx * 1.5, y + ny * wd * side + ty * 1.5, side === -sd ? 'F' : 'f', 1);
+        P.px(x + nx * wd * -sd, y + ny * wd * -sd, 'G');
+      }
+      for (let k = 1; k <= N; k++) P.line(pts[k - 1][0], pts[k - 1][1], pts[k][0], pts[k][1], 'G', 1);
+      P.px(pts[N][0], pts[N][1], 'g');
     }
   });
   // dress / shoulders
@@ -1211,7 +1220,7 @@ function portrait(L) {
   });
   // head: pale face under a fluffy cap
   part(L, (P) => {
-    P.ellipse(0, 22, 8.5, 9, 's');
+    P.ellipse(0, 22, 9, 9, 's');
     P.poly([[-5, 16], [5, 16], [1.5, 12.5], [-1.5, 12.5]], 's');
     // light from the top-left: shade the right cheek and jaw
     for (let y = 12; y <= 30; y++) for (let x = -9; x <= 9; x++) {
@@ -1221,9 +1230,14 @@ function portrait(L) {
     P.ellipse(-9.5, 23, 2.6, 6, 'f');
     P.ellipse(9.5, 23, 2.6, 6, 'f');
     P.ellipse(0, 32, 10.5, 5.5, 'f');
+    for (const [x, y] of [[-7, 35], [-3, 37], [1.5, 37.5], [6, 35.5]]) P.disc(x, y, 2.2, 'f');
     for (const x of [-7, -3.5, 0, 3.5, 7]) P.disc(x, 28 - Math.abs(x) * 0.15, 2.1, 'f');
     P.shade('f', 'F', 'W');
     // fur strands
+    P.px(-6, 27, 's'); P.px(-5, 26, 's');
+    // fur volume: shadowed right side, lit top-left clumps
+    P.line(9, 33, 10, 30, 'F', 1); P.line(7, 35, 9, 33, 'F', 1); P.line(10, 26, 10, 20, 'F', 1); P.line(9, 29, 9, 27, 'F', 1);
+    P.line(-8, 34, -5, 37, 'W', 1); P.px(-9, 31, 'W'); P.px(-10, 26, 'W'); P.px(-10, 25, 'W');
     P.line(-5, 35, -2, 33, 'F', 1); P.line(3, 35, 6, 32, 'F', 1); P.px(-6, 36, 'W'); P.px(-4, 36, 'W');
   });
   // big glossy eyes with heavy, dreamy lids
@@ -1238,12 +1252,22 @@ function portrait(L) {
   }
   // small sly smile
   L.px(-1, 15, 'S'); L.px(0, 14, 'o'); L.px(1, 14, 'o'); L.px(2, 15, 'S');
-  // fluffy ruff collar: two rows of puffs
+  // fluffy ruff collar: puffs along an arc around the chin, scalloped hem
   part(L, (P) => {
-    for (let k = -3; k <= 3; k++) P.disc(k * 4, 7 - Math.abs(k) * 0.3, 3.2, 'f');
-    for (let k = -3; k <= 3; k++) P.disc(k * 3.4 + 1.7, 11 - Math.abs(k) * 0.4, 2.6, 'f');
+    const C = [];
+    for (let k = -4; k <= 4; k++) { const a = k * 0.36; C.push([Math.sin(a) * 13, 9.5 - Math.cos(a) * 2.5 + Math.abs(k) * 0.9]); }
+    for (const [x, y] of C) P.disc(x, y, 3.3, 'f');
+    P.ellipse(0, 10.5, 11, 3, 'f');
+    // notches between the lower puffs so the hem scallops
+    for (let k = 0; k < C.length - 1; k++) {
+      const x = (C[k][0] + C[k + 1][0]) / 2, y = (C[k][1] + C[k + 1][1]) / 2 - 3.2;
+      P.erase(x, y); P.erase(x, y + 1);
+    }
     P.shade('f', 'F', 'W');
-    for (let k = -3; k <= 2; k++) P.px(k * 4 + 2, 6, 'F');
+    for (let k = 0; k < C.length - 1; k++) {
+      const x = (C[k][0] + C[k + 1][0]) / 2, y = (C[k][1] + C[k + 1][1]) / 2;
+      P.line(x, y - 1, x, y + 1, 'F', 1);
+    }
   });
   // wand crescent peeking from the right
   part(L, (P) => {
@@ -1287,6 +1311,20 @@ export default {
   fx,
   portrait,
   portraitBg: ['#4a3470', '#140c24'],
+  icon: [
+    '.G........G.',
+    '..G.ffff.G..',
+    '...fWWfff...',
+    '..fWffffff..',
+    '.ffssssssff.',
+    '.fsWessWesf.',
+    '.fseesseesf.',
+    '.fsevssevsf.',
+    '..ssssSsss..',
+    '..fWfffffF..',
+    '.fffffffffF.',
+    '..F.F.F.F...',
+  ],
 
   onSpawn(f) { f.data.mark = null; },
   onUpdate(f, world) {

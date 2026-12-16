@@ -1113,8 +1113,8 @@ export default {
     L.rect(-7, 6, 5, 15, 'f');
     L.poly([[-5, 0], [-6, 7], [-3, 5], [-1, 10], [1, 6], [4, 9], [6, 4], [6, 0]], 'm');
     // ears (back ear, then the notched front ear)
-    L.poly([[-14, 29], [-11, 46], [-3, 35]], 'f');
-    L.poly([[1, 35], [11, 47], [13, 30]], 'f');
+    L.poly([[-14, 29], [-11, 44], [-3, 35]], 'f');
+    L.poly([[1, 35], [11, 46], [13, 30]], 'f');
     // head and cheek ruff
     L.ellipse(-1, 25, 13, 11, 'f');
     L.poly([[6, 16], [14, 15], [12, 21]], 'f');
@@ -1122,14 +1122,14 @@ export default {
     // inner ears
     L.poly([[-12, 32], [-10, 42], [-6, 35]], 'p');
     L.poly([[4, 35], [10, 44], [11, 33]], 'p');
-    L.px(-10, 41, 'g'); L.px(10, 45, 'g');
+    L.px(-10, 40, 'g'); L.px(10, 44, 'g');
     // notch bitten out of the front ear
     L.erase(11, 41); L.erase(12, 41); L.erase(12, 40); L.erase(11, 40); L.erase(12, 42);
     // muzzle
-    L.ellipse(8, 19, 5, 4, 'm');
-    L.ellipse(11, 20, 3, 2, 'm');
-    L.ellipse(5, 17, 3, 2, 'm');
-    paintIf(0, 13, 14, 17, 'M', (x, y) => is(x, y, 'm') && (y < 16 || (x > 11 && y < 18)));
+    L.ellipse(8, 19, 5, 3, 'm');
+    L.ellipse(12, 20, 3, 2, 'm');
+    L.ellipse(6, 17, 3, 2, 'm');
+    paintIf(0, 13, 16, 17, 'M', (x, y) => is(x, y, 'm') && y < 17);
     // fur light (top-left) and shade (bottom-right) passes
     const cells = [];
     for (let y = 0; y < 48; y++) for (let x = -24; x < 24; x++) if (is(x, y, 'f')) cells.push([x, y]);
@@ -1155,23 +1155,24 @@ export default {
     // eyes: near eye large and bright, far eye half hidden
     L.ellipse(6, 28, 3, 2, 'e');
     L.px(10, 28, 'e'); L.px(9, 29, 'e'); L.px(2, 28, 'R');
-    L.line(3, 30, 8, 30, 'o'); L.px(9, 30, 'o');
+    L.line(3, 30, 8, 30, 'o'); L.px(9, 30, 'o'); L.px(10, 29, 'o');
+    L.px(8, 31, 'R'); L.px(9, 31, 'R'); L.px(10, 30, 'R');
     L.line(7, 26, 7, 30, 'o'); L.px(6, 29, 'E'); L.px(5, 29, 'x'); L.px(4, 28, 'E');
     L.ellipse(-5, 28, 2, 1, 'e'); L.px(-4, 28, 'o'); L.px(-4, 29, 'o'); L.px(-6, 29, 'E');
     // nose, smirk and a fang
-    L.px(12, 22, 'p'); L.px(13, 22, 'p'); L.px(13, 21, 'o'); L.px(12, 21, 'p');
-    L.px(12, 20, 'o'); L.px(12, 19, 'o'); L.px(11, 18, 'o'); L.px(10, 18, 'o'); L.px(9, 19, 'o'); L.px(13, 18, 'o');
-    L.px(10, 17, 'x'); L.px(11, 17, 'M');
+    L.px(14, 22, 'p'); L.px(15, 22, 'p'); L.px(15, 21, 'o'); L.px(14, 21, 'p'); L.px(13, 22, 'q');
+    L.px(14, 20, 'o'); L.px(14, 19, 'o'); L.px(13, 18, 'o'); L.px(12, 18, 'o'); L.px(11, 19, 'o');
+    L.px(12, 17, 'x');
     // whiskers
-    L.line(13, 19, 19, 21, 'M'); L.line(13, 18, 19, 17, 'M');
+    L.line(15, 19, 20, 21, 'M'); L.line(15, 18, 20, 17, 'M');
     // raised wrapped fist with the curved dagger in a reverse grip
-    L.taper(12, 0, 16, 9, 'w', 6, 5);
-    L.line(11, 2, 17, 3, 'W'); L.line(12, 5, 18, 6, 'W'); L.line(13, 8, 18, 9, 'W');
-    L.disc(16, 12, 3, 'g'); L.px(17, 11, 'f'); L.px(18, 12, 'f'); L.px(15, 14, 'g');
-    L.line(16, 14, 16, 16, 'r');
-    L.line(14, 17, 19, 17, 'S');
+    L.taper(14, 0, 18, 9, 'w', 6, 5);
+    L.line(13, 2, 19, 3, 'W'); L.line(14, 5, 20, 6, 'W'); L.line(15, 8, 20, 9, 'W');
+    L.disc(18, 12, 3, 'g'); L.px(19, 11, 'f'); L.px(20, 12, 'f'); L.px(17, 14, 'g');
+    L.line(18, 14, 18, 16, 'r');
+    L.line(16, 17, 21, 17, 'S');
     for (let i = 0; i < 14; i++) {
-      const y = 18 + i, x = 17 + Math.round((i / 13) ** 2 * 3);
+      const y = 18 + i, x = 19 + Math.round((i / 13) ** 2 * 2);
       L.px(x, y, i < 11 ? 's' : 'x');
       if (i < 10) L.px(x + 1, y, 'x');
       if (i < 9) L.px(x - 1, y, 'S');

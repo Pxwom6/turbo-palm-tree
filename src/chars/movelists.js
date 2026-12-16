@@ -12,4 +12,24 @@ export const MOVELISTS = {
       ['DOWN+SPECIAL', 'Kindle Guard', 'Parry stance. Get hit during it and Brann answers with a heavier cut.'],
     ],
   },
+  rivet: {
+    style: 'Zoner and builder. Controls space with gadgets, swats with a long wrench, struggles against rushdown.',
+    mechanic: 'SCRAP meter: gadgets cost scrap. It refills slowly, and every wrench hit refunds a chunk. Too little scrap and the gadget fizzles.',
+    specials: [
+      ['SPECIAL', 'Rivet Gun', 'Three fast rivets with light flinch. Cheap.'],
+      ['SIDE+SPECIAL', 'Buzz Drone', 'A hovering drone that zaps nearby foes. Press again to sic it on them.'],
+      ['UP+SPECIAL', 'Gyro Lift', 'Steady, steerable propeller climb with a rotor on top. Free.'],
+      ['DOWN+SPECIAL', 'Sentry', 'Builds a turret that fires along the ground. Press again beside it to kick it into an explosion. In the air: a mine.'],
+    ],
+  },
+  sable: {
+    style: 'Rushdown speedster. Tiny frame data, wall jumps, low damage per hit; wins with combos and edge-guards.',
+    mechanic: 'SHADOW DECOY: leave an after-image, then swap places with it. Foes who strike the decoy are slowed by its smoke.',
+    specials: [
+      ['SPECIAL', 'Bell Shuriken', 'A quick spinning star; angles downward in the air.'],
+      ['SIDE+SPECIAL', 'Pounce', 'A low leap. On hit she springs off the victim and can act at once.'],
+      ['UP+SPECIAL', 'Sky Scratch', 'An instant claw dash in any of eight directions.'],
+      ['DOWN+SPECIAL', 'Shadow Decoy', 'Place a decoy; press again to swap with it.'],
+    ],
+  },
 };

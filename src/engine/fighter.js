@@ -628,7 +628,8 @@ export class Fighter {
       this.move = null; this.startMove(mv);
       return;
     }
-    if (m.iasa && this.mf >= m.iasa) {
+    const iasa = (this.moveData && this.moveData.iasa) || m.iasa;
+    if (iasa && this.mf >= iasa) {
       if (this.ground ? this.groundActions() : this.airActions()) return;
     }
     if (m.ledgeSnap && !this.ground && this.mf >= (m.ledgeSnap === true ? 0 : m.ledgeSnap)) this.tryLedge(true);

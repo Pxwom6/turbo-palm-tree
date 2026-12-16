@@ -28,90 +28,95 @@ const palette = {
 
 const HEAD = {
   idle: [
-    '.....RRnnn......',
-    '...vvRRnnnnn....',
-    '..vnnRnnnnnnn...',
-    '.vnnIiiInnnnnn..',
-    '.vnIiiiiIcNNnn..',
-    'nnnIiiwiIccNNcn.',
-    'nnnIiiiiIccowcc.',
-    'NnnjIiiIjccoocyy',
-    'NnnnjjjjccccccbB',
-    '.NnnnnncccckkcB.',
-    '..NNnncccccccC..',
+    '.....RRvvn......',
+    '...vvvRvnnnn....',
+    '..vvnnRnnnnnn...',
+    '.vvnnnRnnNnnnn..',
+    '.vnnnRnnncNNNcn.',
+    'nnnnrqrnccowccc.',
+    'nnnrqqqrccooccc.',
+    'Nnnrqqqrccoocyyb',
+    'NnnRrqrRccccbbbB',
+    '.NnnRRRnckkccBB.',
+    '.NNnnncccccccC..',
+    '..NNNnccccccCC..',
     '....NNNCCCCC....',
   ],
   blink: [
-    '.....RRnnn......',
-    '...vvRRnnnnn....',
-    '..vnnRnnnnnnn...',
-    '.vnnIiiInnnnnn..',
-    '.vnIiiiiIcNNnn..',
-    'nnnIiiwiIccNNcn.',
-    'nnnIiiiiIcccccc.',
-    'NnnjIiiIjccoocyy',
-    'NnnnjjjjccccccbB',
-    '.NnnnnncccckkcB.',
-    '..NNnncccccccC..',
+    '.....RRvvn......',
+    '...vvvRvnnnn....',
+    '..vvnnRnnnnnn...',
+    '.vvnnnRnnNnnnn..',
+    '.vnnnRnnncNNNcn.',
+    'nnnnrqrnccccccc.',
+    'nnnrqqqrccccccc.',
+    'Nnnrqqqrccoocyyb',
+    'NnnRrqrRccccbbbB',
+    '.NnnRRRnckkccBB.',
+    '.NNnnncccccccC..',
+    '..NNNnccccccCC..',
     '....NNNCCCCC....',
   ],
   atk: [
-    '.....RRnnn......',
-    '...vvRRnnnnn....',
-    '..vnnRnnnnnnn...',
-    '.vnnIiiInnnnnn..',
-    '.vnIiiiiIcNnnn..',
-    'nnnIiiwiIccNNNn.',
-    'nnnIiiiiIccooNc.',
-    'NnnjIiiIjccoccyy',
-    'NnnnjjjjcccccoRR',
-    '.NnnnnncccckkcbB',
-    '..NNnncccccccC..',
+    '.....RRvvn......',
+    '...vvvRvnnnn....',
+    '..vvnnRnnnnnn...',
+    '.vvnnnRnnnnnnn..',
+    '.vnnnRnnnNNccnn.',
+    'nnnnrqrnccNNNcc.',
+    'nnnrqqqrccoowcc.',
+    'Nnnrqqqrccooccyb',
+    'NnnRrqrRcccccRRB',
+    '.NnnRRRnckkcRbbB',
+    '.NNnnncccccccBB.',
+    '..NNNnccccccCC..',
     '....NNNCCCCC....',
   ],
   hurt: [
-    '.....RRnnn......',
-    '...vvRRnnnnn....',
-    '..vnnRnnnnnnn...',
-    '.vnnIiiInnnNNn..',
-    '.vnIiiiiIcnnnn..',
-    'nnnIiiwiIccoccn.',
-    'nnnIiiiiIcccocc.',
-    'NnnjIiiIjccoccy.',
-    'NnnnjjjjcccccoRy',
-    '.NnnnnncccckkobB',
-    '..NNnncccccccC..',
+    '.....RRvvn......',
+    '...vvvRvnnnn....',
+    '..vvnnRnnnNNn...',
+    '.vvnnnRnnnnnNn..',
+    '.vnnnRnnnccccnn.',
+    'nnnnrqrnccocccc.',
+    'nnnrqqqrcccoccc.',
+    'Nnnrqqqrccocccyb',
+    'NnnRrqrRcccccRRB',
+    '.NnnRRRnckkcRRbB',
+    '.NNnnncccccccBB.',
+    '..NNNnccccccCC..',
     '....NNNCCCCC....',
   ],
   happy: [
-    '.....RRnnn......',
-    '...vvRRnnnnn....',
-    '..vnnRnnnnnnn...',
-    '.vnnIiiInnnnnn..',
-    '.vnIiiiiIcnnnn..',
-    'nnnIiiwiIcccccn.',
-    'nnnIiiiiIccoocc.',
-    'NnnjIiiIjcoccoyy',
-    'NnnnjjjjcccccoRR',
-    '.NnnnnncckkkcbbB',
-    '..NNnncccccccC..',
+    '.....RRvvn......',
+    '...vvvRvnnnn....',
+    '..vvnnRnnnnnn...',
+    '.vvnnnRnnnnnnn..',
+    '.vnnnRnnnccccnn.',
+    'nnnnrqrncccocc..',
+    'nnnrqqqrccoccoc.',
+    'Nnnrqqqrccccccyb',
+    'NnnRrqrRccccRRRB',
+    '.NnnRRRnkkkcRbbB',
+    '.NNnnncccccccBB.',
+    '..NNNnccccccCC..',
     '....NNNCCCCC....',
   ],
 };
 
 const torso = {
-  hip: [7, 10], neck: [8, 0], shF: [10, 3], shB: [5, 3], lgF: [9, 10], lgB: [5, 10],
+  hip: [7, 10], neck: [8, 0], shF: [7, 3], shB: [4, 3], lgF: [9, 10], lgB: [5, 10],
   grid: [
-    '....nnnnccc....',
-    '..vnnnnccccc...',
-    '.vnnnnncccccc..',
-    '.nnnnnccccccwc.',
-    'vnnnnncccccccc.',
-    'nnnnnncccccccc.',
-    'nnnnnnccccccccC',
-    'NnnnnnccccccCC.',
-    'NNnnnnCcccccC..',
-    '.NNNnnCCcCCC...',
+    '....nnnccccc...',
+    '..vnnnccccccc..',
+    '.vnnnccccccccc.',
+    '.nnnnccccccwcc.',
+    'vnnnccccccccccc',
+    'nnnnccccccccccc',
+    'nnnnccccccccccC',
+    'NnnnccccccccCC.',
+    'NNnnCcccccccC..',
+    '.NNNnCCcccCC...',
     '...NNNNCCCC....',
   ],
 };
@@ -160,38 +165,37 @@ function scarfAxis(j) {
 // angle, extra.sw = wave phase 0..1, extra.sl = length scale).
 function drawScarfTail(L, j, p) {
   const ex = p.extra || {};
-  const base = ex.scarf !== undefined ? ex.scarf : -75;
+  const base = ex.scarf !== undefined ? ex.scarf : -110;
   const ph = (ex.sw || 0) * Math.PI * 2;
   const amp = ex.amp !== undefined ? ex.amp : 9;
   const len = ex.sl !== undefined ? ex.sl : 1;
   const [ux, uy] = scarfAxis(j);
   // knot at the back of the neck
-  let x = j.neck[0] - uy * -4 - ux * 1 - 4 * 0, y = j.neck[1] - 1;
-  x = j.neck[0] - 4; y = j.neck[1] - 1;
-  void ux;
-  const n = Math.round(9 * len);
+  let x = j.neck[0] - uy * 4 - ux, y = j.neck[1] + ux * 4 - uy;
+  const n = Math.max(3, Math.round(8 * len));
   const pts = [[x, y]];
   for (let k = 0; k < n; k++) {
-    const a = base + Math.sin(ph - k * 0.75) * amp * (0.35 + k / n) + k * 2;
+    const a = base + Math.sin(ph - k * 0.8) * amp * (0.3 + k / n) + k * 3;
     const d = dirv(a);
-    x += d[0] * 2.2; y += d[1] * 2.2;
+    x += d[0] * 2.3; y += d[1] * 2.3;
     pts.push([x, y]);
   }
   for (let k = 0; k < n; k++) {
     const [x0, y0] = pts[k], [x1, y1] = pts[k + 1];
     const col = (Math.floor(k / 2) % 2) ? 'w' : 'r';
-    L.line(x0, y0, x1, y1, col, k < n - 3 ? 3 : 2);
+    L.line(x0, y0, x1, y1, col, k < n - 2 ? 3 : 2);
   }
-  L.shade('r', 'R', null);
+  L.shade('r', 'R', 'q');
   L.shade('w', 'g', null);
   // fringe
   const [lx, ly] = pts[n], [px, py] = pts[n - 1];
   const dx = lx - px, dy = ly - py, m = Math.hypot(dx, dy) || 1;
   const fx = dx / m, fy = dy / m;
-  for (const s of [-1, 0, 1]) {
-    L.px(lx + fx * 1.5 + fy * s, ly + fy * 1.5 - fx * s, s === 0 ? 'w' : 'r');
-    L.px(lx + fx * 2.5 + fy * s * 1.4, ly + fy * 2.5 - fx * s * 1.4, s === 0 ? 'g' : 'R');
+  for (const s of [-1, 1]) {
+    L.px(lx + fx * 1.5 + fy * s, ly + fy * 1.5 - fx * s, 'r');
+    L.px(lx + fx * 2.5 + fy * s * 1.3, ly + fy * 2.5 - fx * s * 1.3, 'R');
   }
+  L.px(lx + fx * 1.6, ly + fy * 1.6, 'w');
 }
 function drawScarfWrap(L, j) {
   const [ux, uy] = scarfAxis(j);
@@ -222,7 +226,7 @@ function drawBall(L, j, p) {
 const rig = {
   hipH: 4,
   torso,
-  head: { at: [6, 11], frames: HEAD },
+  head: { at: [6, 12], frames: HEAD },
   armF: { len: [4, 3], w: [4, 3], col: ['n', 'n'], sh: ['N', 'N'], hand: { d: 5, col: 'r', sh: 'R' } },
   legF: { len: [2, 2], w: [3, 2], col: ['N', 'b'], sh: ['N', 'B'], foot: { len: 5, d: 3, col: 'b', sh: 'B' } },
   // The "weapon" is Pip's big icicle — only drawn when pose.extra.ice is set
@@ -265,25 +269,27 @@ const rig = {
   },
   stand: {
     hip: [0, 0], lean: 0,
-    armF: [28, 30], armB: [-26, -20],
+    armF: [-8, 18], armB: [-34, 6],
     legF: { to: [3, 0] }, legB: { to: [-3, 0] },
     weapon: 0,
-    extra: { scarf: -75, sw: 0, amp: 9, sl: 1, ball: 0, ice: 0 },
+    extra: { scarf: -110, sw: 0, amp: 9, sl: 1, ball: 0, ice: 0 },
   },
 };
 
 // ---------------------------------------------------------------------------
 // Animations
 
-const EX = { scarf: -75, sw: 0, amp: 9, sl: 1, ball: 0, ice: 0 };
+const EX = { scarf: -110, sw: 0, amp: 9, sl: 1, ball: 0, ice: 0 };
 const STAND = {
   hip: [0, 0], lean: 0, head: [0, 0], headFrame: 'idle', headFlip: false, rot: 0, sx: 1, sy: 1,
-  armF: [28, 30], armB: [-26, -20], legF: { to: [3, 0] }, legB: { to: [-3, 0] }, weapon: 0,
+  armF: [-8, 18], armB: [-34, 6], legF: { to: [3, 0] }, legB: { to: [-3, 0] }, weapon: 0,
+  footF: undefined, footB: undefined, pivot: undefined,
   extra: { ...EX },
 };
 const AIR = {
   hip: [0, 1], lean: 0, head: [0, 0], headFrame: 'idle', headFlip: false, rot: 0, sx: 1, sy: 1,
   armF: [70, 20], armB: [-70, -20], legF: [20, -20], legB: [-15, -15], weapon: 0,
+  footF: undefined, footB: undefined, pivot: undefined,
   extra: { ...EX, scarf: -140, amp: 7 },
 };
 // Belly-slide pose (run, dash attack, belly rocket): flat on the belly, head first.
@@ -299,7 +305,7 @@ const anims = {
     loop: true, dur: 72, step: 6, keys: [
       { t: 0, ...STAND },
       { t: 18, ease: 'io', hip: [0, -1], sy: 0.96, sx: 1.04, armF: [32, 36], armB: [-30, -26], extra: { sw: 0.25 } },
-      { t: 36, ease: 'io', hip: [0, 0], sy: 1, sx: 1, armF: [28, 30], armB: [-26, -20], extra: { sw: 0.5 } },
+      { t: 36, ease: 'io', hip: [0, 0], sy: 1, sx: 1, armF: [-8, 18], armB: [-34, 6], extra: { sw: 0.5 } },
       { t: 48, headFrame: 'blink' },
       { t: 52, headFrame: 'idle' },
       { t: 54, ease: 'io', hip: [0, -1], sy: 0.96, sx: 1.04, extra: { sw: 0.75 } },
@@ -373,7 +379,7 @@ const anims = {
   land: {
     dur: 8, keys: [
       { t: 0, ...STAND, sy: 0.78, sx: 1.2, armF: [80, 10], armB: [-80, -10], extra: { scarf: -30 } },
-      { t: 8, ease: 'out', sy: 1, sx: 1, armF: [28, 30], armB: [-26, -20], extra: { scarf: -75 } },
+      { t: 8, ease: 'out', sy: 1, sx: 1, armF: [-8, 18], armB: [-34, 6], extra: { scarf: -110 } },
     ],
   },
   hurt: {
@@ -405,7 +411,7 @@ const anims = {
     dur: 24, keys: [
       { t: 0, ...STAND, hip: [0, -1], sy: 0.9, armF: [60, 80], armB: [40, 80], legF: [40, -60], legB: [20, -60], rot: 0, pivot: [0, 10], extra: { scarf: -60, sw: 0 } },
       { t: 18, rot: 360, extra: { sw: 1 } },
-      { t: 24, rot: 360, sy: 1, legF: { to: [3, 0] }, legB: { to: [-3, 0] }, armF: [28, 30], armB: [-26, -20] },
+      { t: 24, rot: 360, sy: 1, legF: { to: [3, 0] }, legB: { to: [-3, 0] }, armF: [-8, 18], armB: [-34, 6] },
     ],
   },
   spotdodge: {

@@ -566,7 +566,7 @@ export class Renderer {
         let fr = p.def.frame ? p.def.frame(p) : Math.floor((p.af * sp.fps) / 60);
         fr = sp.loop ? ((fr % sp.n) + sp.n) % sp.n : clamp(fr, 0, sp.n - 1);
         const blink = p.def.blinkOut && p.life - p.age < p.def.blinkOut && Math.floor(p.age / 3) % 2;
-        if (!blink) this.drawSprite(sp, fr, p.x, p.y, p.facing < 0);
+        if (!blink) this.drawSprite(sp, fr, p.x, p.y, p.facing < 0, p.def.alpha ? Math.max(0, Math.min(1, p.def.alpha(p))) : 1);
       } else {
         this.rect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2, '#ffffff');
       }

@@ -617,9 +617,9 @@ const attackAnims = {
     dur: 60, keys: [
       { t: 0, ...STAND },
       { t: 10, ease: 'out', headFrame: 'atk', lean: -16, hip: [-3, 1], armF: [176, 30], armB: [166, 36], legF: { to: [9, 0] }, legB: { to: [-8, 0] }, extra: { sway: 24 } },
-      { t: 16, lean: -12, armF: [168, 26], armB: [160, 30] },
-      { t: 19, ease: 'in', lean: 32, hip: [5, -5], armF: [78, 6], armB: [72, 10], legF: { to: [13, 0] }, sx: 1.06, sy: 0.94, extra: { sway: -30 } },
-      { t: 22, armF: [56, 6], armB: [52, 10], lean: 36, sx: 1, sy: 1 },
+      { t: 15, lean: -12, armF: [168, 26], armB: [160, 30] },
+      { t: 18, ease: 'in', lean: 32, hip: [5, -5], armF: [78, 6], armB: [72, 10], legF: { to: [13, 0] }, sx: 1.06, sy: 0.94, extra: { sway: -30 } },
+      { t: 21, armF: [56, 6], armB: [52, 10], lean: 36, sx: 1, sy: 1 },
       { t: 34, lean: 34 },
       { t: 60, ease: 'io', ...STAND },
     ],
@@ -692,7 +692,7 @@ const attackAnims = {
     dur: 50, keys: [
       { t: 0, ...AIR },
       { t: 9, ease: 'out', headFrame: 'atk', lean: -8, armF: [170, 30], armB: [164, 34], legF: [60, -90], legB: [40, -80], extra: { sway: 40 } },
-      { t: 15, ease: 'in', lean: 16, armF: [6, 0], armB: [0, 4], sy: 1.06, sx: 0.95 },
+      { t: 15, ease: 'in', lean: 16, hip: [0, -5], armF: [6, 0], armB: [0, 4], legF: [50, -70], legB: [30, -60], sy: 1.06, sx: 0.95 },
       { t: 18, sx: 1, sy: 1 },
       { t: 32, armF: [8, 0] },
       { t: 50, ease: 'io', ...AIR },
@@ -888,19 +888,20 @@ const moves = {
   },
 
   fstrong: strong({
-    anim: 'fstrong', total: 60, charge: { frame: 10, max: 60, mult: 0.4 }, sfx: { 17: 'swingL' },
-    armor: [{ start: 6, end: 18, heavy: 6 }],
+    anim: 'fstrong', total: 60, charge: { frame: 10, max: 60, mult: 0.4 }, sfx: { 16: 'swingL' },
+    armor: [{ start: 6, end: 17, heavy: 6 }],
     events: {
-      19: (f, w) => { erupt(f, w, 26, 10, 20); },
-      21: (f, w) => { f.fx('dustLand', { x: 28, y: 0 }); f.fx('rocks', { x: 26, y: 2 }); w.emit({ type: 'shake', amt: 3 }); },
+      18: (f, w) => { erupt(f, w, 26, 10, 20); },
+      20: (f, w) => { f.fx('dustLand', { x: 28, y: 0 }); f.fx('rocks', { x: 26, y: 2 }); w.emit({ type: 'shake', amt: 3 }); },
     },
     hitboxes: [
-      { start: 19, end: 22, at: 'handF', r: 10, dmg: 19, angle: 40, bkb: 3.4, kbg: 6.4, ...STONE },
-      { start: 19, end: 22, at: 'elF', r: 8, dmg: 16, angle: 40, bkb: 3.3, kbg: 5.6, ...STONE },
+      { start: 18, end: 21, at: 'handF', r: 10, dmg: 19, angle: 40, bkb: 3.4, kbg: 6.4, ...STONE },
+      { start: 18, end: 21, at: 'elF', r: 8, dmg: 16, angle: 40, bkb: 3.3, kbg: 5.6, ...STONE },
     ],
   }),
   ustrong: strong({
     anim: 'ustrong', total: 56, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 13: 'swingL' },
+    armor: [{ start: 9, end: 15, heavy: 5 }],
     events: { 15: (f, w) => { erupt(f, w, 10, 44, 20); } },
     hitboxes: [
       { start: 14, end: 16, at: 'handF', r: 11, dmg: 16, angle: 86, bkb: 3.2, kbg: 6.0, ...STONE },
@@ -961,9 +962,9 @@ const moves = {
   dair: {
     anim: 'dair', total: 50, landLag: 19, autocancel: [6, 40], sfx: { 13: 'swingL' },
     hitboxes: [
-      { start: 15, end: 18, at: 'handF', r: 10, dmg: 14, angle: 274, bkb: 2.4, kbg: 4.0, ...STONE },
-      { start: 15, end: 18, at: 'handB', r: 9, dmg: 13, angle: 274, bkb: 2.4, kbg: 4.0, ...STONE },
-      { start: 19, end: 26, at: 'handF', r: 8, dmg: 8, angle: 70, bkb: 2.4, kbg: 2.0, ...STONE },
+      { start: 15, end: 18, at: 'handF', off: [0, -3], r: 10, dmg: 14, angle: 274, bkb: 2.4, kbg: 4.0, ...STONE },
+      { start: 15, end: 18, at: 'handB', off: [0, -3], r: 9, dmg: 13, angle: 274, bkb: 2.4, kbg: 4.0, ...STONE },
+      { start: 19, end: 26, at: 'handF', off: [0, -3], r: 8, dmg: 8, angle: 70, bkb: 2.4, kbg: 2.0, ...STONE },
     ],
   },
 
@@ -972,9 +973,9 @@ const moves = {
     anim: 'nspecial', total: 58, air: 'nspecialAir', sfx: { 12: 'thud', 27: 'swingL' },
     events: {
       12: (f, w) => { f.fx('rocks', { x: 10, y: 2 }); f.fx('dustLand', { x: 10, y: 0 }); w.emit({ type: 'shake', amt: 2 }); },
-      30: (f) => { f.shoot('boulder', { x: 14, y: 40, vx: 3.3, vy: 4.6 }); },
+      30: (f) => { f.shoot('boulder', { x: 14, y: 34, vx: 4.4, vy: 1.6 }); },
     },
-    ai: { type: 'projectile', range: [60, 240] },
+    ai: { type: 'projectile', range: [50, 200] },
   },
   nspecialAir: {
     anim: 'nspecialAir', total: 46, special: true, gravity: (t) => (t < 18 ? 0.6 : 1), sfx: { 16: 'swingL' },
@@ -987,7 +988,7 @@ const moves = {
   // Landslide
   sspecial: {
     anim: 'sspecial', total: 76, limit: 1, noDrift: true, keepSpeed: true,
-    gravity: (t) => (t < 11 ? 0.4 : t <= 40 ? 0.16 : 0.9),
+    gravity: (t) => (t < 11 ? 0.4 : t <= 40 ? 0.12 : 0.8),
     armor: [{ start: 11, end: 40, heavy: 999 }],
     sfx: { 11: 'dash', 13: 'whoosh' },
     onStart: (f) => { f.moveData.air = !f.ground; if (!f.ground) f.vy = Math.min(f.vy, -1.2); },
@@ -995,11 +996,14 @@ const moves = {
       const md = f.moveData;
       if (t < 11) f.vx *= 0.8;
       else if (t <= 40 && !md.hit) {
-        f.vx = f.facing * (f.ground ? 4.3 : 3.2);
+        f.vx = f.facing * (f.ground ? 4.3 : 3.4);
         if (!f.ground && f.vy > 1.2) f.vy = 1.2;
         if (f.ground && t % 3 === 0) f.fx('dust', { x: -8, y: 0, dir: -f.facing });
         if (t % 6 === 0) w.emit({ type: 'shake', amt: 1 });
-      } else f.vx *= f.ground ? 0.84 : 0.95;
+      } else {
+        f.vx *= f.ground ? 0.84 : 0.95;
+        if (!f.ground && t >= 48) f.endMove(); // shorter endlag in the air (not helpless)
+      }
     },
     onHit: (f) => { f.moveData.hit = true; f.vx = f.facing * 0.6; },
     hitboxes: [
@@ -1011,14 +1015,24 @@ const moves = {
 
   // Upheaval
   uspecial: {
-    anim: 'uspecial', total: 52, limit: 1, helpless: true, ledgeSnap: 16, drift: 0.35,
-    gravity: (t) => (t < 9 ? 0.12 : t < 26 ? 0.5 : 1),
+    anim: 'uspecial', total: 52, limit: 1, helpless: true, ledgeSnap: 14, noDrift: true,
+    gravity: (t) => (t < 9 ? 0.12 : t < 26 ? 0.46 : 1),
+    armor: [{ start: 6, end: 22, heavy: 7 }],
     onStart: (f) => { f.vx *= 0.4; if (!f.ground && f.vy > 1) f.vy = 1; },
+    onFrame: (f, w, t) => {
+      const md = f.moveData;
+      if (t > 9 && t < 24 && md.tx !== undefined) {
+        // steer toward a point just outside the ledge rather than under the stage lip
+        f.vx = Math.max(-1.3, Math.min(1.3, (md.tx - f.x) / 10));
+      } else if (t >= 24 && !f.ground) f.airDrift(0.45);
+    },
     events: {
       9: (f, w) => {
         w.spawn(f, 'pillar', { x: f.x, y: f.y - 18, facing: f.facing });
         f.vx = f.vx * 0.5 + f.facing * 0.9;
-        f.setVel(null, 9.4);
+        const l = nearLedge(f, w);
+        if (l) f.moveData.tx = l.x + l.side * (f.stats.w + 3);
+        f.setVel(null, 10);
         f.sfx('thud'); f.sfx('explode', 0.5);
         if (f.ground) { f.fx('rocks', { x: 0, y: 2 }); f.fx('dustLand', { x: 0, y: 0 }); }
         w.emit({ type: 'shake', amt: 3 });
@@ -1082,6 +1096,18 @@ const moves = {
     throw: { release: 14, dmg: 8, angle: 76, bkb: 3.8, kbg: 1.8, ...STONE },
   },
 };
+
+// The ledge Mossback is recovering toward (below its lip and fairly close), if any.
+function nearLedge(f, w) {
+  const ls = (w && w.stage && w.stage.ledges) || [];
+  let best = null, bd = 70;
+  for (const l of ls) {
+    if (!l || f.y < l.y - 4) continue;
+    const d = Math.abs(f.x - l.x);
+    if (d < bd && (f.x - l.x) * l.side > -12) { bd = d; best = l; }
+  }
+  return best;
+}
 
 // Tremor: two shockwaves that slide along the floor in opposite directions.
 function tremor(f, w, speed, big) {
@@ -1209,7 +1235,7 @@ const projectiles = {
 
 const fx = {
   ember: {
-    size: [7, 9], frames: 5, fps: 14,
+    size: [7, 9], frames: 5, fps: 14, loop: false,
     draw(L, i) {
       const k = ['w', 'g', 'g', 'G', 'G'][i];
       L.px(0, i, k); if (i < 3) L.px(0, i + 1, 'G');
@@ -1218,7 +1244,7 @@ const fx = {
     outline: false,
   },
   flare: {
-    size: [40, 40], frames: 6, fps: 18,
+    size: [40, 40], frames: 6, fps: 18, loop: false,
     draw(L, i) {
       const r = [4, 8, 12, 15, 17, 18][i];
       L.ring(0, 0, r, i < 3 ? 'w' : 'g');
@@ -1232,7 +1258,7 @@ const fx = {
     outline: false,
   },
   erupt: {
-    size: [48, 48], frames: 7, fps: 16,
+    size: [48, 48], frames: 7, fps: 16, loop: false,
     draw(L, i) {
       const r = [6, 11, 15, 18, 19, 19, 18][i];
       if (i < 5) {

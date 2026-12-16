@@ -25,61 +25,63 @@ const dirv = (a) => [Math.sin(a * D2R), -Math.cos(a * D2R)];
 const ex = (p, k, d) => ((p && p.extra && p.extra[k] !== undefined) ? p.extra[k] : d);
 
 // ---------------------------------------------------------------------------
-// Head: skull in a barnacled tricorn. Faces right; 14 x 13.
+// Head: skull in a barnacled tricorn. Faces right; 15 x 14.
 const HAT = [
-  '.....jhhhh....',
-  '...jjhhhhhhh..',
-  'y.jhhWhhhhqh.y',
-  'yyhhBhhhhhhhyy',
-  '.YyyyyyyyyyyY.',
+  '......jhhh.....',
+  '....jjhhhhhh...',
+  '.y.jhhhWhhhhh.y',
+  'yh.hhhhBhhqhh.hy',
+  'yhhhhhhhhhhhhhy',
+  '.YHHHHHHHHHHHY.',
 ];
 const head = {
-  at: [5, 12],
+  at: [6, 13],
   frames: {
     idle: [
       ...HAT,
-      '..BBBbbbbbBB..',
-      '.Bbbbbbbbbbbb.',
-      '.BbbbbbHobbooo',
-      '.BbbbbbHHbbgGo',
-      '..Bbbbbbbbbob.',
-      '..BBbbbWbWbWb.',
-      '...BBbobobobo.',
-      '....BbbbBbb...',
+      '...BbbbbbbqbB..',
+      '..BbbbbbbbbBbW.',
+      '..BbbbbbHobGgo.',
+      '..BbbbbbHHbggo.',
+      '...BbbbbbbbHbb.',
+      '...BBbWbWbWbW..',
+      '....BoWoWoWo...',
+      '.....BBbbbb....',
     ],
     atk: [
       ...HAT,
-      '..BBBbbbbbBB..',
-      '.Bbbbbbbbbbbbg',
-      '.BbbbbbHobbgGG',
-      '.BbbbbbHHbbgGg',
-      '..Bbbbbbbbbob.',
-      '..BBbbbWbWbWb.',
-      '...BBoooooo...',
-      '....BbWbWbWb..',
+      '...BbbbbbbqbBg.',
+      '..BbbbbbbbbBgGg',
+      '..BbbbbbHobGGgg',
+      '..BbbbbbHHbggo.',
+      '...BbbbbbbbHbb.',
+      '...BBbWbWbWbW..',
+      '....BooooooooW.',
+      '.....BbWbWbWb..',
     ],
     hurt: [
       ...HAT,
-      '..BBBbbbbbBB..',
-      '.Bbbbbbbbbbbb.',
-      '.BbbbbbHobbobo',
-      '.BbbbbbHHbbqbo',
-      '..Bbbbbbbbbob.',
-      '..BBbbbWbWbW..',
-      '...BBoooooob..',
-      '....BBbbbbb...',
+      '...BbbbbbbbbB..',
+      '..BbbbbbbbbBbW.',
+      '..BbbbbbHobbqo.',
+      '..BbbbbbHHbooo.',
+      '...BbbbbbbbHbb.',
+      '...BBbWbWbWb...',
+      '....BooooooW...',
+      '....BoooooooW..',
+      '.....BBbbbbbb..',
     ],
     cackle: [
       ...HAT,
-      '..BBBbbbbbBB..',
-      '.Bbbbbbbbbbbb.',
-      '.BbbbbbHobbggo',
-      '.BbbbbbHHbbgGo',
-      '..Bbbbbbbbbob.',
-      '..BBbbbWbWbWb.',
-      '...Bbooooooo..',
-      '...BoooooooW..',
-      '....BbWbWbW...',
+      '...BbbbbbbqbB..',
+      '..BbbbbbbbbBbW.',
+      '..BbbbbbHobggo.',
+      '..BbbbbbHHbGgo.',
+      '...BbbbbbbbHbb.',
+      '...BBbWbWbWbW..',
+      '....Booooooooo.',
+      '....BoooooooW..',
+      '.....BbWbWbW...',
     ],
   },
 };
@@ -87,20 +89,20 @@ const SKULL = head.frames.idle;
 
 // Torso: open navy coat over a rib cage, brass buttons, rust belt. 11 x 12.
 const torso = {
-  hip: [5, 11], neck: [5, 0], shF: [7, 2], shB: [3, 2], lgF: [6, 11], lgB: [4, 11],
+  hip: [5, 11], neck: [6, 0], shF: [7, 2], shB: [3, 2], lgF: [6, 11], lgB: [4, 11],
   grid: [
     '..NNn.b....',
-    '.NmnnBbn...',
-    '.Nmnnbbbbny',
-    '.NmnnHHbbn.',
-    '.NnnnbbbBny',
-    '.NnnnHHbbn.',
-    '.NnnnbbbBny',
-    '.NnnnnHbnn.',
-    '.NnnnnBbnn.',
-    '.RrrrryYrR.',
-    '.NnnnnnnnN.',
-    '..NnnnnnN..',
+    '.NmnnNbbn..',
+    '.NmnNbbbbWn',
+    '.NmnNHHHHbn',
+    '.NnnNbbbbby',
+    '.NnnNHHHHbn',
+    '.NnnNbbbbby',
+    '.NnnnNHHbnn',
+    '.NnnnnNbBnn',
+    '.RrrrrryYrR',
+    '.NnnnnnnnnN',
+    '..NnnnnnnN.',
   ],
 };
 
@@ -113,10 +115,10 @@ function drawAnchor(L, x, y, a, k = 1) {
   const u = dirv(a), v = [u[1], -u[0]];
   const P = (lx, ly) => [x + v[0] * lx * k + u[0] * ly * k, y + v[1] * lx * k + u[1] * ly * k];
   const ln = (p, q, c, d) => { const A = P(p[0], p[1]), B = P(q[0], q[1]); L.line(A[0], A[1], B[0], B[1], c, d); };
-  // arms + flukes
-  ln([0, 0], [-3, 1], 'r', 2); ln([-3, 1], [-5, 4], 'r', 2);
-  ln([0, 0], [3, 1], 'r', 2); ln([3, 1], [5, 4], 'r', 2);
-  ln([-5, 3], [-6, 5], 'R', 1); ln([5, 3], [6, 5], 'u', 1);
+  // arms curling up into flukes
+  ln([0, 0], [-3, 0.5], 'r', 2); ln([-3, 0.5], [-5, 2.5], 'r', 2); ln([-5, 2.5], [-5.5, 4], 'r', 1);
+  ln([0, 0], [3, 0.5], 'r', 2); ln([3, 0.5], [5, 2.5], 'r', 2); ln([5, 2.5], [5.5, 4], 'r', 1);
+  ln([-6.5, 3], [-5, 5], 'R', 1); ln([6.5, 3], [5, 5], 'u', 1);
   // shank
   ln([0, 0], [0, 10], 'r', 2);
   ln([0.6, 1], [0.6, 9], 'u', 1);
@@ -136,33 +138,32 @@ function drawChain(L, x0, y0, x1, y1) {
   }
 }
 
-// Wide rusty cutlass with a brass shell guard.
+// Wide rusty cutlass with a brass shell guard. Edge faces "down" of the
+// blade direction, the blade sweeps back toward the spine near the tip.
 function drawCutlass(L, hx, hy, ang) {
-  const d = dirv(ang), nn = [-d[1], d[0]];
-  const n = [nn[0], nn[1]]; // edge side
+  const d = dirv(ang), n = [d[1], -d[0]]; // n = edge side
   const P = (a, b) => [hx + d[0] * a + n[0] * b, hy + d[1] * a + n[1] * b];
   const ln = (a0, b0, a1, b1, c, w = 1) => { const A = P(a0, b0), B = P(a1, b1); L.line(A[0], A[1], B[0], B[1], c, w); };
   // grip + pommel
   ln(-2, 0, 1, 0, 'R', 1);
+  // blade body
+  const tp = (a0, b0, a1, b1, w0, w1, c = 's') => { const A = P(a0, b0), B = P(a1, b1); L.taper(A[0], A[1], B[0], B[1], c, w0, w1); };
+  tp(2, 0.3, 11, 0.6, 2, 3);
+  tp(11, 0.6, 16, 0.4, 3, 4);
+  tp(16, 0.4, 19, -0.8, 4, 2);
+  // spine (dark, rust-flecked) and edge gleam
+  ln(2, -0.8, 18, -1.6, 'S', 1);
+  for (const a of [6, 12]) { const p = P(a, -0.9); L.px(p[0], p[1], 'r'); }
+  ln(5, 1.4, 16, 2.0, 'W', 1);
+  // brass shell guard + knuckle bow
+  ln(1, -1.5, 1, 2.4, 'y', 1);
+  ln(1, 2.4, -2, 2.4, 'Y', 1);
   const pm = P(-3, 0); L.px(pm[0], pm[1], 'y');
-  // blade: widening, curving toward the edge near the tip
-  const tp = (a0, a1, w0, w1, off0, off1) => { const A = P(a0, off0), B = P(a1, off1); L.taper(A[0], A[1], B[0], B[1], 's', w0, w1); };
-  tp(2, 12, 2, 3, 0, 0.4);
-  tp(12, 17, 3, 3, 0.4, 1.0);
-  tp(17, 20, 3, 1, 1.0, 1.9);
-  // spine shadow + rust
-  ln(3, -0.9, 16, -0.6, 'S', 1);
-  for (const a of [5, 9, 14]) { const p = P(a, -0.8); L.px(p[0], p[1], 'r'); }
-  // edge gleam
-  ln(4, 1.1, 15, 1.8, 'W', 1);
-  // shell guard
-  ln(1, -2, 1, 2, 'y', 1);
-  ln(1, 2, -2, 1.6, 'Y', 1);
 }
 
 // Skull + hat grid stamped at (x, y) = grid centre.
 function drawSkull(L, x, y, frame = SKULL, flip = false) {
-  L.stamp(frame, x, y, { ax: 7, ay: 6, flip });
+  L.stamp(frame, x, y, { ax: 7, ay: 7, flip });
 }
 
 // ---------------------------------------------------------------------------
@@ -171,10 +172,10 @@ function drawSkull(L, x, y, frame = SKULL, flip = false) {
 const rig = {
   hipH: 19,
   torso, head,
-  armF: { len: [7, 7], w: [3, 2], col: ['n', 'b'], sh: ['N', 'B'], hi: ['m', 'W'], hand: { d: 3, col: 'b', sh: 'B' } },
-  armB: { len: [7, 7], w: [3, 2], col: ['N', 'B'], sh: [null, null], hand: { d: 3, col: 'B' } },
+  armF: { len: [7, 7], w: [2, 2], col: ['n', 'b'], sh: ['N', 'B'], hi: ['m', 'W'], hand: { d: 3, col: 'b', sh: 'B' } },
+  armB: { len: [7, 7], w: [2, 2], col: ['N', 'B'], sh: [null, null], hi: [null, null], hand: { d: 3, col: 'B' } },
   legF: { len: [9, 9], w: [3, 2], col: ['h', 'r'], sh: ['H', 'R'], hi: ['j', 'u'], foot: { len: 1, d: 2, col: 'y', sh: 'Y' } },
-  legB: { len: [9, 9], w: [3, 2], col: ['H', 'B'], sh: [null, null], foot: { len: 4, d: 3, col: 'H' } },
+  legB: { len: [9, 9], w: [3, 2], col: ['H', 'B'], sh: [null, null], hi: [null, null], foot: { len: 4, d: 3, col: 'h' } },
   weapon: {
     hand: 'F', len: 20, rest: 60,
     draw(L, hx, hy, ang) { drawCutlass(L, hx, hy, ang); },
@@ -211,12 +212,12 @@ const rig = {
       draw(L, j, p) {
         if (ex(p, 'anchor', 1) < 0.5) return;
         const sw = ex(p, 'aswing', 0);
-        const lean = j.lean;
-        const cx = j.chest[0] - 5, cy = j.chest[1] - 7;
-        drawAnchor(L, cx, cy, 160 - lean + sw, 1);
-        // chain over the shoulder
-        const r = dirv(160 - lean + sw);
-        drawChain(L, cx + r[0] * 13, cy + r[1] * 13, j.shB[0] + 1, j.shB[1] + 1);
+        // flukes peek over the back shoulder, shank runs down the back
+        const a = 32 + j.lean + sw;
+        const cx = j.neck[0] - 8, cy = j.neck[1] + 1;
+        drawAnchor(L, cx, cy, a, 1.25);
+        const r = dirv(a);
+        drawChain(L, cx + r[0] * 16, cy + r[1] * 16, j.hip[0] + 2, j.hip[1] + 3);
       },
     },
     // The neck stump while headless: a flickering ghost-light wisp.
@@ -268,17 +269,17 @@ const rig = {
   ],
   stand: {
     hip: [0, -1], lean: 5,
-    armF: [28, 50], armB: [-18, 28],
+    armF: [50, 35], armB: [-18, 28],
     legF: { to: [5, 0] }, legB: { to: [-4, 0] },
-    weapon: 60,
+    weapon: 45,
     extra: { hem: -12, wave: 0, anchor: 1, stump: 0, held: 0, hatLift: 0, heldFace: 0, whip: 0, whipAng: 90, whipLen: 12, whipHand: 0, aswing: 0 },
   },
 };
 
 const STAND = {
   hip: [0, -1], lean: 5, head: [0, 0], headFrame: 'idle', headFlip: false, rot: 0, sx: 1, sy: 1,
-  armF: [28, 50], armB: [-18, 28], legF: { to: [5, 0] }, legB: { to: [-4, 0] },
-  weapon: 60, extra: { hem: -12, wave: 0, anchor: 1, held: 0, hatLift: 0, heldFace: 0, whip: 0, whipLen: 12, aswing: 0 },
+  armF: [50, 35], armB: [-18, 28], legF: { to: [5, 0] }, legB: { to: [-4, 0] },
+  weapon: 45, extra: { hem: -12, wave: 0, anchor: 1, held: 0, hatLift: 0, heldFace: 0, whip: 0, whipLen: 12, aswing: 0 },
 };
 const AIR = {
   hip: [0, 1], lean: 3, head: [0, 0], headFrame: 'idle', headFlip: false, rot: 0, sx: 1, sy: 1,
@@ -290,7 +291,7 @@ const myAnims = {
   idle: {
     loop: true, dur: 64, step: 8, keys: [
       { t: 0, ...STAND },
-      { t: 32, ease: 'io', hip: [0, -2], lean: 7, armF: [31, 54], armB: [-20, 32], extra: { hem: -8, wave: 3 } },
+      { t: 32, ease: 'io', hip: [0, -2], lean: 7, armF: [53, 38], armB: [-20, 32], extra: { hem: -8, wave: 3 } },
       { t: 64, ease: 'io', ...STAND, extra: { ...STAND.extra, wave: 6.28 } },
     ],
   },

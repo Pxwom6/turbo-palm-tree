@@ -152,11 +152,11 @@ const extras = [
       }
       L.shade('s', 'S', 'w');
       const gx = bx + 1, gy = by + g + 3;
-      L.ellipse(gx, gy, 4, 4.5, 'n');
-      L.ellipse(gx - 3.5, gy - 0.5, 1.6, 2.2, 'n'); // thumb
+      L.ellipse(gx, gy + 0.5, 5, 5, 'n');
+      L.ellipse(gx - 4.5, gy - 0.5, 1.8, 2.4, 'n'); // thumb
       L.shade('n', 'N', 'm');
-      L.line(gx - 3, gy - 4, gx + 3, gy - 4, 'c', 1); // cuff
-      L.px(gx + 1, gy + 2, 'W');
+      L.line(gx - 3, gy - 4, gx + 3, gy - 4, 'c', 2); // cuff
+      L.px(gx + 1, gy + 3, 'W'); L.px(gx + 2, gy + 3, 'W');
     },
   },
   {
@@ -910,9 +910,10 @@ const moves = {
   dair: wrench({
     anim: 'dair', total: 42, landLag: 14, autocancel: [5, 32], sfx: { 10: 'swingM' },
     hitboxes: [
-      { start: 11, end: 13, at: 'wTip', r: 6, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
-      { start: 14, end: 24, at: 'wTip', r: 5, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
-      { start: 11, end: 24, at: 'wMid', r: 5, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
+      { start: 11, end: 13, at: 'wTip', r: 7, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
+      { start: 14, end: 24, at: 'wTip', r: 6, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
+      { start: 9, end: 24, at: 'wMid', r: 6, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
+      { start: 9, end: 12, at: 'hip', off: [0, -6], r: 7, dmg: 6, angle: 70, bkb: 2.4, kbg: 1.6 },
     ],
   }),
 
@@ -996,9 +997,6 @@ const moves = {
         f.fx('hit', { x: 12, y: 6 });
       },
     },
-    hitboxes: [
-      { start: 9, end: 12, at: 'footF', r: 6, dmg: 6, angle: 40, bkb: 2.8, kbg: 2.2 },
-    ],
   },
   // Airborne: drop a proximity mine.
   dspecialAir: {
@@ -1025,7 +1023,7 @@ const moves = {
     onFrame: (f, w, t) => {
       if (t < 6) { f.vy = Math.min(f.vy, 0.5); f.vx *= 0.9; return; }
       if (t <= 41) {
-        f.setVel(null, t < 10 ? 2.2 + (t - 6) * 0.4 : 3.8);
+        f.setVel(null, t < 10 ? 2.2 + (t - 6) * 0.35 : 3.5);
         f.vx = approach(f.vx, (f.inp ? f.inp.x : 0) * 2.1, 0.22);
         if (t % 6 === 0) f.sfx('whoosh', 0.25);
         if (t % 5 === 0) f.fx('rivet:wash', { x: 0, y: -2 });

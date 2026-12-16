@@ -188,10 +188,18 @@ projectiles = { name: {
   onSpawn(p,w), onFrame(p,w), onGround(p,w,plat), onWall(p,w,plat), onHit(p,target,w,result),
   onExpire(p,w), onDeath(p,w,why),          // onGround/onWall: return false to fall back to `collide`
   sprite: { size:[w,h], frames, fps, loop?, draw(L, i, n), outline?: 'key'|false },   // origin = centre
-  frame(p) => spriteFrameIndex, blinkOut: frames, overlay(p, R), data: {...defaults},
+  frame(p) => spriteFrameIndex, alpha(p) => 0..1, blinkOut: frames, overlay(p, R), data: {...defaults},
+  // onDeath(p, w, why, attacker): why = 'terrain' | 'expire' | 'hit'; attacker = the fighter whose melee broke it
 } }
 fx = { name: { size, frames, fps, draw(L,i,n), outline } }      // played with f.fx('<id>:name', {x, y})
 ```
+
+Character fx sprites loop unless you set `loop: false` — set it for one-shot effects.
+A melee swing damages a given projectile at most once (`hp` counts swings).
+A `world.burst` interrupts whoever it hits even at 0 damage — use `effect`/hooks instead of a
+zero-damage burst for pure debuffs. `f.moveData.iasa = n` sets a cancel frame for this use of a
+move only (e.g. cancel on hit). A move that leaves the ground through `vel` should set
+`f.moveAir = true` if it wants aerial landing behaviour.
 
 Shared fx recipes usable by name (no prefix): `hit dust dustLand jumpRing spark shieldHit
 parry shieldBreak iceBreak charge flame poison heal smoke trail respawn star leaf splash bolt rocks`.

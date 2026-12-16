@@ -188,10 +188,13 @@ export class World {
           this.emit({ type: 'fx', name: 'parry', x: p.x, y: p.y, dir: a.facing });
           this.emit({ type: 'sfx', name: 'parry', x: p.x });
         } else if (p.def.hp !== Infinity && p.def.destructible !== false && (typeof hb.dmg === 'function' ? 99 : hb.dmg) >= (p.def.minBreak || 0)) {
+          // One swing (one move instance) damages a given projectile once.
+          if (a.hitMemo.has(p)) continue;
+          a.hitMemo.set(p, a.mf);
           p.hp -= 1;
           if (p.hp <= 0) {
             p.dead = true;
-            if (p.def.onDeath) p.def.onDeath(p, this, 'hit');
+            if (p.def.onDeath) p.def.onDeath(p, this, 'hit', a);
             this.emit({ type: 'fx', name: 'spark', x: p.x, y: p.y, dir: 1 });
           }
         }

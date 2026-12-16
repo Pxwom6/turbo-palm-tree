@@ -15,6 +15,7 @@ const GROUND_SLOTS = ['jab', 'ftilt', 'utilt', 'dtilt', 'fstrong', 'ustrong', 'd
 const AIR_SLOTS = ['nair', 'fair', 'bair', 'uair', 'dair', 'nspecial', 'sspecial', 'dspecial'];
 
 const moveInfoCache = new WeakMap();
+function safeCanUse(m, f, w) { try { return !!m.canUse(f, w); } catch (e) { return false; } }
 
 // Reach box (pose space, forward/up from the feet) of every move.
 function analyse(ch) {
@@ -286,6 +287,8 @@ export class CPU {
       const m = info[name];
       if (!m || m.type === 'none' || m.type === 'recovery' || m.type === 'counter' || m.type === 'buff') continue;
       if (m.limit && !f.ground && (f.usedMoves[name] || 0) >= m.limit) continue;
+      const mv = f.char.moves[name];
+      if (mv && mv.canUse && !safeCanUse(mv, f, world)) continue;
       if (!f.ground && name.endsWith('special') && !m.air && m.type !== 'attack') continue;
       const lead = Math.min(m.start, 14);
       // Predicted relative position of the target when the move becomes active.
