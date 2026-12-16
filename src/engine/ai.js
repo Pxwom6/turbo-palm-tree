@@ -305,6 +305,7 @@ export class CPU {
       if (m.limit && !f.ground && (f.usedMoves[name] || 0) >= m.limit) continue;
       const mv = f.char.moves[name];
       if (mv && mv.canUse && !safeCanUse(mv, f, world)) continue;
+      if (m.hint.want) { let ok = false; try { ok = !!m.hint.want(f, world); } catch (e) { ok = false; } if (!ok) continue; }
       if (!f.ground && name.endsWith('special') && !m.air && m.type !== 'attack') continue;
       const lead = Math.min(m.start, 14);
       // Predicted relative position of the target when the move becomes active.

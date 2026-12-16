@@ -895,7 +895,7 @@ const moves = {
       15: (f) => { const t = f.jointPos('wTip'); f.fx('lumen:burst', { world: true, x: t[0], y: t[1] + 4 }); f.sfx('explode', 0.5); },
     },
     hitboxes: [
-      { start: 13, end: 16, at: 'wTip', off: [0, -3], r: 9, dmg: 17, angle: 38, bkb: 3.4, kbg: 6.3, element: 'fire' },
+      { start: 13, end: 16, at: 'wTip', off: [0, -3], r: 9, dmg: 17, angle: 38, bkb: 3.5, kbg: 6.8, element: 'fire' },
       { start: 13, end: 16, at: 'wMid', r: 6, dmg: 12, angle: 40, bkb: 3.2, kbg: 5.0 },
       { start: 13, end: 16, at: 'handF', r: 6, dmg: 11, angle: 40, bkb: 3.2, kbg: 4.2 },
     ],
@@ -904,47 +904,47 @@ const moves = {
     anim: 'ustrong', total: 50, charge: { frame: 6, max: 60, mult: 0.4 }, sfx: { 10: 'whoosh', 11: 'hitFire' },
     hitboxes: [
       { start: 11, end: 13, at: 'head', r: 9, dmg: 13, angle: 85, bkb: 3.2, kbg: 5.4, element: 'fire' },
-      { start: 11, end: 17, at: 'head', off: [0, 16], r: 9, dmg: 15, angle: 88, bkb: 3.4, kbg: 5.8, element: 'fire' },
-      { start: 12, end: 18, at: 'head', off: [0, 30], r: 9, dmg: 14, angle: 88, bkb: 3.3, kbg: 5.6, element: 'fire' },
+      { start: 11, end: 17, at: 'head', off: [0, 16], r: 9, dmg: 15, angle: 88, bkb: 3.5, kbg: 6.2, element: 'fire' },
+      { start: 12, end: 18, at: 'head', off: [0, 30], r: 9, dmg: 14, angle: 88, bkb: 3.4, kbg: 6.0, element: 'fire' },
     ],
   },
   dstrong: {
     anim: 'dstrong', total: 50, charge: { frame: 6, max: 60, mult: 0.4 }, sfx: { 9: 'swingM', 17: 'swingL' }, trail: TRAIL(9, 22),
     hitboxes: [
-      { start: 10, end: 13, at: 'wTip', r: 7, dmg: 13, angle: 30, bkb: 3.2, kbg: 5.4, ...LIGHT },
+      { start: 10, end: 13, at: 'wTip', r: 7, dmg: 13, angle: 30, bkb: 3.3, kbg: 5.8, ...LIGHT },
       { start: 10, end: 13, at: 'wMid', r: 6, dmg: 11, angle: 30, bkb: 3.1, kbg: 4.4 },
       { start: 10, end: 13, at: 'handF', r: 6, dmg: 10, angle: 30, bkb: 3.1, kbg: 3.7 },
-      { start: 18, end: 21, at: 'wTip', r: 7, dmg: 14, angle: 150, bkb: 3.3, kbg: 5.6, group: 1, ...LIGHT },
+      { start: 18, end: 21, at: 'wTip', r: 7, dmg: 14, angle: 150, bkb: 3.4, kbg: 6.0, group: 1, ...LIGHT },
       { start: 18, end: 21, at: 'wMid', r: 6, dmg: 12, angle: 150, bkb: 3.2, kbg: 4.6, group: 1 },
       { start: 18, end: 21, at: 'handF', r: 6, dmg: 11, angle: 150, bkb: 3.2, kbg: 3.9, group: 1 },
     ],
   },
 
   nair: {
-    anim: 'nair', total: 36, landLag: 8, autocancel: [4, 28], sfx: { 5: 'whoosh', 14: 'swingS' },
+    anim: 'nair', total: 36, landLag: 7, autocancel: [4, 28], sfx: { 5: 'whoosh', 14: 'swingS' },
     hitboxes: [
       { start: 6, end: 9, at: 'chest', r: 14, dmg: 5, angle: 70, bkb: 2.2, kbg: 1.0, ...LIGHT },
       { start: 14, end: 19, at: 'chest', r: 15, dmg: 7, angle: 48, bkb: 2.8, kbg: 2.9, group: 1, ...LIGHT },
     ],
   },
   fair: {
-    anim: 'fair', total: 36, landLag: 10, autocancel: [4, 24], sfx: { 6: 'swingM' }, trail: TRAIL(6, 13),
+    anim: 'fair', total: 36, landLag: 8, autocancel: [4, 24], sfx: { 6: 'swingM' }, trail: TRAIL(6, 13),
     hitboxes: [
-      { start: 7, end: 10, at: 'wTip', r: 7, dmg: 12, angle: 45, bkb: 2.9, kbg: 3.6, ...LIGHT },
-      { start: 7, end: 10, at: 'wMid', r: 6, dmg: 8, angle: 50, bkb: 2.7, kbg: 2.6 },
+      { start: 7, end: 10, at: 'wTip', r: 7, dmg: 13, angle: 45, bkb: 2.9, kbg: 3.6, ...LIGHT },
+      { start: 7, end: 10, at: 'wMid', r: 6, dmg: 10, angle: 50, bkb: 2.7, kbg: 2.6 },
       { start: 7, end: 10, at: 'handF', r: 6, dmg: 7, angle: 50, bkb: 2.7, kbg: 2.2 },
     ],
   },
   bair: {
-    anim: 'bair', total: 32, landLag: 10, autocancel: [3, 22], sfx: { 5: 'swingM' }, trail: TRAIL(5, 12),
+    anim: 'bair', total: 32, landLag: 9, autocancel: [3, 22], sfx: { 5: 'swingM' }, trail: TRAIL(5, 12),
     hitboxes: [
       { start: 7, end: 11, at: 'wTip', r: 7, dmg: 12, angle: 145, bkb: 3.0, kbg: 4.3, ...LIGHT },
-      { start: 7, end: 11, at: 'wMid', r: 6, dmg: 9, angle: 145, bkb: 2.8, kbg: 3.0 },
+      { start: 7, end: 11, at: 'wMid', r: 6, dmg: 10, angle: 145, bkb: 2.8, kbg: 3.0 },
       { start: 7, end: 11, at: 'handF', r: 6, dmg: 8, angle: 145, bkb: 2.8, kbg: 2.5 },
     ],
   },
   uair: {
-    anim: 'uair', total: 32, landLag: 8, autocancel: [3, 22], sfx: { 5: 'swingM' }, trail: TRAIL(5, 12),
+    anim: 'uair', total: 32, landLag: 7, autocancel: [3, 22], sfx: { 5: 'swingM' }, trail: TRAIL(5, 12),
     hitboxes: [
       { start: 6, end: 10, at: 'wTip', r: 7, dmg: 10, angle: 85, bkb: 2.7, kbg: 3.0, ...LIGHT },
       { start: 6, end: 10, at: 'wMid', r: 6, dmg: 7, angle: 90, bkb: 2.6, kbg: 2.6 },
@@ -973,7 +973,7 @@ const moves = {
   nspecial: {
     anim: 'kindle', total: 30, sfx: { 5: 'charge' }, air: 'nspecialAir',
     events: { 12: (f, w) => kindle(f, w) },
-    ai: { type: 'projectile', range: [55, 320] },
+    ai: { type: 'projectile', range: [50, 320] },
   },
   nspecialAir: {
     anim: 'kindleAir', total: 30, special: true, sfx: { 5: 'charge' }, gravity: 0.6, grounded: 'nspecial',
@@ -1057,12 +1057,12 @@ const moves = {
 // ---------------------------------------------------------------------------
 // Projectiles
 
-const wispHit = { dmg: 4, angle: 60, bkb: 2.2, kbg: 0.9, element: 'light', dir: 'away', rehit: 40 };
+const wispHit = { dmg: 5, angle: 60, bkb: 2.3, kbg: 1.0, element: 'light', dir: 'away', rehit: 40 };
 
 const projectiles = {
   wisp: {
     r: 5, life: 840, collide: 'none', reflectable: false, minBreak: 7, blinkOut: 90, pierce: true,
-    hit: (p) => (p.age > 10 ? wispHit : null),
+    hit: (p) => (p.age > 10 && !p.data.shy ? wispHit : null),
     // A wisp spends itself on whatever it touches, but merely glances off a shield.
     onHit(p, t, w, res) { if (res !== 'shield') p.kill(); },
     onFrame(p, w) {
@@ -1076,6 +1076,25 @@ const projectiles = {
       const nx = p.x + (tx - p.x) * e, ny = p.y + (ty - p.y) * e;
       p.vx = nx - p.x; p.vy = ny - p.y;
       p.data.front = Math.sin(a) > 0;
+      // Wisps are timid: they will not strike into a foe's counter-guard.
+      p.data.shy = false;
+      for (const o of w.fighters) {
+        if (o === f || o.dead || o.team === p.team) continue;
+        if (o.state === 'attack' && o.move && o.move.counter && Math.abs(o.x - p.x) < 60 && Math.abs(o.y - p.y) < 70) { p.data.shy = true; break; }
+      }
+      // An orbiting wisp intercepts enemy projectiles that touch it; both are spent.
+      if (p.age > 10) {
+        for (const q of w.projectiles) {
+          if (q === p || q.dead || q.team === p.team || !q.def || !q.def.hit) continue;
+          if (q.def.hp === Infinity || q.def.destructible === false) continue;
+          if (Math.hypot(q.x - p.x, q.y - p.y) > p.r + (q.r || 4) + 2) continue;
+          q.hp = (q.hp || 1) - 1;
+          if (q.hp <= 0) { q.dead = true; if (q.def.onDeath) q.def.onDeath(q, w, 'hit', f); }
+          w.emit({ type: 'fx', name: 'spark', x: q.x, y: q.y, dir: 1 });
+          p.kill();
+          break;
+        }
+      }
     },
     onDeath(p, w) { if (!p.data.launched) popAt(w, p, p.owner); },
     sprite: {
@@ -1093,7 +1112,7 @@ const projectiles = {
   },
   bolt: {
     r: 5, life: 80, collide: 'die',
-    hit: { dmg: 6, angle: 45, bkb: 2.7, kbg: 2.4, element: 'light' },
+    hit: { dmg: 7, angle: 45, bkb: 2.8, kbg: 2.5, element: 'light' },
     onFrame(p, w) {
       p.facing = 1;
       const o = p.ownerFighter;
@@ -1330,8 +1349,8 @@ export default {
     { r: '#6b2fc2', f: '#a970ff', F: '#dcc2ff', W: '#fbf6ff', q: '#231a3a', v: '#e8e0c8', c: '#bfb497', C: '#857a62', t: '#4a4235', T: '#2e2920' },
   ],
   stats: {
-    weight: 90, walkSpeed: 1.1, runSpeed: 2.65, airSpeed: 1.95, airAccel: 0.15, gravity: 0.3, fallSpeed: 4.1,
-    fastFallSpeed: 6.4, jumpSpeed: 7.2, hopSpeed: 4.7, djumpSpeed: 8.4, jumps: 2, w: 6, h: 42, bodyR: 6,
+    weight: 90, walkSpeed: 1.15, runSpeed: 2.75, airSpeed: 2.0, airAccel: 0.16, gravity: 0.31, fallSpeed: 4.1,
+    fastFallSpeed: 6.4, jumpSpeed: 7.0, hopSpeed: 4.6, djumpSpeed: 7.8, jumps: 2, w: 6, h: 40, bodyR: 6,
     ledgeReach: [12, 32],
   },
   rig,

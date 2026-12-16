@@ -511,13 +511,13 @@ Object.assign(anims, {
     ],
   },
   utilt: {
-    dur: 36, keys: [
+    dur: 32, keys: [
       { t: 0, ...STAND },
       { t: 5, ease: 'out', headFrame: 'atk', lean: 10, hip: [0, -2], armF: [60, 10], weapon: 10, extra: { curl: 0.3, wave: 0 } },
       { t: 9, ease: 'in', lean: -2, hip: [0, 0], armF: [150, 4], weapon: 6, extra: { curl: 0, wave: 3, bloom: 10 } },
       { t: 12, armF: [200, 4], weapon: 10, lean: -10, extra: { wave: 5, bloom: 16 } },
       { t: 16, armF: [230, 6], weapon: 14, extra: { wave: 7 } },
-      { t: 36, ease: 'io', ...STAND },
+      { t: 32, ease: 'io', ...STAND },
     ],
   },
   dtilt: {
@@ -539,27 +539,27 @@ Object.assign(anims, {
     ],
   },
   fstrong: {
-    dur: 52, keys: [
+    dur: 48, keys: [
       { t: 0, ...STAND },
       { t: 9, ease: 'out', headFrame: 'atk', lean: -16, hip: [-3, -1], armF: [200, 20], weapon: -15, armB: [60, 40], extra: { curl: 0.15, wave: 0, bloom: 18, pad: -14, skirt: 0.3 } },
       { t: 12, armF: [215, 10], extra: { wave: 2 } },
       { t: 15, ease: 'in', lean: 22, hip: [5, -3], armF: [80, 2], weapon: 2, armB: [-60, 40], legF: { to: [10, 0] }, legB: { to: [-6, 0] }, extra: { curl: 0, wave: 5, bloom: -18, pad: 14, skirt: 0.6 } },
       { t: 18, armF: [92, 0], weapon: 2, extra: { wave: 8 } },
-      { t: 28, lean: 20, armF: [86, 6], extra: { wave: 10 } },
-      { t: 56, ease: 'io', ...STAND },
+      { t: 26, lean: 20, armF: [86, 6], extra: { wave: 10 } },
+      { t: 48, ease: 'io', ...STAND },
     ],
   },
   ustrong: {
-    dur: 50, keys: [
+    dur: 46, keys: [
       { t: 0, ...STAND },
       { t: 8, ease: 'out', headFrame: 'atk', hip: [0, -4], lean: 14, armF: [140, 30], armB: [-150, 20], weapon: 20, legF: [60, -60], extra: { curl: 1.4, bloom: 10, skirt: 0.4 } },
       { t: 13, ease: 'in', hip: [1, -6], lean: 20, armF: [40, 60], armB: [-40, 60], legF: { to: [8, 0] }, extra: { curl: 1.2, bloom: -14, skirt: 0.7 } },
       { t: 20, hip: [1, -5], lean: 18, extra: { skirt: 0.5 } },
-      { t: 50, ease: 'io', ...STAND },
+      { t: 46, ease: 'io', ...STAND },
     ],
   },
   dstrong: {
-    dur: 52, keys: [
+    dur: 48, keys: [
       { t: 0, ...STAND },
       { t: 8, ease: 'out', headFrame: 'atk', hip: [0, -5], lean: 6, armF: [160, 30], weapon: 10, extra: { curl: 0.4, wave: 0, skirt: 0.4 } },
       { t: 11, ease: 'in', hip: [1, -6], lean: 20, armF: [70, 4], weapon: 8, legF: { to: [8, 0] }, extra: { curl: 0, wave: 3, skirt: 0.7 } },
@@ -568,7 +568,7 @@ Object.assign(anims, {
       { t: 20, ease: 'in', headFlip: true, lean: -12, armF: [286, -2], weapon: -6, hip: [-1, -6], extra: { wave: 9, skirt: 0.9, bloom: 12, curl: 0 } },
       { t: 24, armF: [278, -2], extra: { wave: 11 } },
       { t: 36, headFlip: false, extra: { curl: 0.4 } },
-      { t: 52, ease: 'io', ...STAND },
+      { t: 48, ease: 'io', ...STAND },
     ],
   },
   nair: {
@@ -751,7 +751,7 @@ const moves = {
     ],
   },
   utilt: {
-    anim: 'utilt', total: 36, sfx: { 7: 'swingM' }, trail: TRAIL(7, 16),
+    anim: 'utilt', total: 32, sfx: { 7: 'swingM' }, trail: TRAIL(7, 16),
     hitboxes: [
       { start: 9, end: 15, at: 'wTip', r: 7, dmg: 9, angle: 84, bkb: 2.9, kbg: 2.2, ...PLANT },
       { start: 9, end: 15, at: 'wMid', r: 6, dmg: 7, angle: 88, bkb: 2.7, kbg: 1.9 },
@@ -773,7 +773,7 @@ const moves = {
     ],
   },
   fstrong: {
-    anim: 'fstrong', total: 52, charge: { frame: 9, max: 60, mult: 0.4 }, sfx: { 12: 'swingL' }, trail: TRAIL(13, 20),
+    anim: 'fstrong', total: 48, charge: { frame: 9, max: 60, mult: 0.4 }, sfx: { 12: 'swingL' }, trail: TRAIL(13, 20),
     events: { 16: (f) => { f.fx('thistle:crack', { x: 46, y: 18 }); f.sfx('zap', 0.4); } },
     hitboxes: [
       { start: 15, end: 18, at: 'wTip', r: 8, dmg: 17, angle: 38, bkb: 3.4, kbg: 6.3, ...PLANT, sfx: 'hitSlashL' },
@@ -782,7 +782,7 @@ const moves = {
     ],
   },
   ustrong: {
-    anim: 'ustrong', total: 50, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 12: 'thud' },
+    anim: 'ustrong', total: 46, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 12: 'thud' },
     events: { 13: (f) => { f.fx('thistle:spike', { x: 26, y: 0 }); f.fx('dust', { x: 26, y: 0 }); f.sfx('rocks', 0.7); } },
     hitboxes: [
       { start: 14, end: 16, x: 26, y: 8, r: 9, dmg: 16, angle: 86, bkb: 3.3, kbg: 5.8, ...PLANT },
@@ -790,7 +790,7 @@ const moves = {
     ],
   },
   dstrong: {
-    anim: 'dstrong', total: 52, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 10: 'swingM', 18: 'swingL' }, trail: TRAIL(10, 26),
+    anim: 'dstrong', total: 48, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 10: 'swingM', 18: 'swingL' }, trail: TRAIL(10, 26),
     hitboxes: [
       { start: 12, end: 15, at: 'wTip', r: 7, dmg: 14, angle: 28, bkb: 3.2, kbg: 5.2, ...PLANT },
       { start: 12, end: 15, at: 'wMid', r: 6, dmg: 13, angle: 30, bkb: 3.2, kbg: 5.3 },
@@ -1034,7 +1034,6 @@ const projectiles = {
       if (!p.data.quiet) w.emit({ type: 'sfx', name: 'ping', x: p.x, vol: 0.4 });
       return false;
     },
-    onWall(p) { p.x -= p.vx; p.vx = 0; return true; },
     onFrame(p, w) {
       if (p.data.planted) {
         const owner = p.ownerFighter;
@@ -1055,7 +1054,7 @@ const projectiles = {
     onDeath(p, w, why) {
       if (p.data.burst) return;
       if (p.data.planted) emitFx(w, p, 'wither');
-      else if (why === 'hit') w.emit({ type: 'fx', name: 'leaf', x: p.x, y: p.y, dir: 1 });
+      else w.emit({ type: 'fx', name: 'leaf', x: p.x, y: p.y, dir: 1 });
     },
     blinkOut: 60,
     // 0-1 flight, 2 sprout, 3 growing, 4-5 grown snapvine

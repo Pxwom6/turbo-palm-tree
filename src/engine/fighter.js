@@ -616,7 +616,7 @@ export class Fighter {
     if (this.ground) {
       if (!m.keepSpeed) this.groundFriction(m.friction === undefined ? 1 : m.friction);
     } else {
-      const g = m.gravity === undefined ? 1 : (typeof m.gravity === 'function' ? m.gravity(this.mf) : m.gravity);
+      const g = m.gravity === undefined ? 1 : (typeof m.gravity === 'function' ? m.gravity(this.mf, this) : m.gravity);
       if (g) this.gravity(g);
       if (!m.noDrift) this.airDrift(m.drift === undefined ? (this.isSpecial(m) ? 0.5 : 1) : m.drift);
       if (!this.isSpecial(m)) this.checkFastfall();

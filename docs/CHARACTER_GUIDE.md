@@ -138,7 +138,7 @@ move = {
   armor: [{ start, end, heavy? }],            // heavy: hits whose knockback K is below this are absorbed (omit = absorbs everything)
   invuln: [{ start, end }],
   landLag, autocancel: [a, b],                // aerials: landing lag, or none when landing outside [a,b]
-  gravity: 0..1 | (t) => mult, drift: 0..1, noDrift, friction, keepSpeed, edgeSlide,
+  gravity: 0..1 | (t, f) => mult, drift: 0..1, noDrift, friction, keepSpeed, edgeSlide,
   limit: 1, fallback: 'move',                 // uses per airtime; what to do instead when exhausted
   canUse(f, w), helpless: true, ledgeSnap: frame,
   air: 'moveName', grounded: 'moveName',      // swap to another move when used airborne / grounded
@@ -250,7 +250,8 @@ play differently — not Brann with different numbers.
 (x −24…23, y 0…47 up). Draw it by hand with real pixel-art care: 3–4 tone shading, a clear
 light direction (top-left), dark outline (`'o'`), eye highlights, personality. It is the
 character's avatar on the select screen, HUD and results — it must be *appealing* and far
-more detailed than the 12 px in-game head. Use palette keys so alternate costumes recolour
+more detailed than the 12 px in-game head. The portrait layer is not outlined automatically:
+finish with `L.buf.outline(L.c('o'))` if you want a keyline. Use palette keys so alternate costumes recolour
 it. `portraitBg: ['#top', '#bottom']` picks the backdrop. Check with `--portrait`.
 
 ## 9. CPU hints
@@ -261,6 +262,8 @@ The CPU derives reach from hitbox data; specials need a hint in `move.ai`:
 `{ type:'trap', range }`, `{ type:'buff', want: (f, world) => bool }` (set-up moves, used when the
 opponent is far away; `want` says when it is worth it, e.g. ammo is low), `{ type:'grab' }`,
 `{ type:'attack' }` (plain hitbox move); add `air: true` if the special is good in the air.
+Any hint may carry `want: (f, world) => bool` — the CPU only considers the move while it is true
+(e.g. plant a trap only while there is room for one).
 
 ## 10. Definition of done
 

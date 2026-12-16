@@ -589,7 +589,7 @@ const anims = {
   uspecial: {
     dur: 70, loop: false, keys: [
       { t: 0, ...STAND, headFrame: 'atk', hip: [0, -5], lean: 12, head: [5, 5], ...sa(30, 50, 170), armB: [-30, 40] },
-      { t: 5, ease: 'in', hip: [0, 1], lean: 0, head: [3, 8], ...sa(160, 10, 180), armB: [-160, -10], legF: [8, -6], legB: [-8, -8], extra: { sash: [170, 0], plume: -160 } },
+      { t: 5, ease: 'in', hip: [0, 1], lean: 0, head: [8, 5], ...sa(178, 4, 182), armB: [-150, -10], legF: [8, -6], legB: [-8, -8], extra: { sash: [170, 0], plume: -160 } },
       { t: 20, extra: { sash: [172, 6] }, legF: [4, -4], legB: [-12, -6] },
       { t: 35, extra: { sash: [168, 12] }, legF: [8, -6], legB: [-8, -8] },
       { t: 50, extra: { sash: [172, 18] }, legF: [4, -4], legB: [-12, -6] },
@@ -765,7 +765,7 @@ const moves = {
   },
   dair: {
     anim: 'dair', total: 40, landLag: 14, autocancel: [4, 30], sfx: { 7: 'swingM' },
-    vel: [{ f: 1, vy: 1.2 }, { f: 8, vy: -3.6 }],
+    vel: [{ f: 1, vy: 1.2 }, { f: 8, vy: -2.2 }],
     hitboxes: [
       { start: 8, end: 10, at: 'footF', r: 7, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
       { start: 8, end: 10, at: 'footB', r: 6, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
@@ -843,7 +843,7 @@ const moves = {
     sfx: { 4: 'whoosh' },
     onStart: (f) => {
       const n = spendPip(f, 3);
-      f.moveData.riseEnd = 5 + 15 + n * 8;
+      f.moveData.riseEnd = 5 + 19 + n * 7;
       f.moveData.n = n;
       if (n) f.flash = 6 + n * 3;
     },
@@ -856,6 +856,9 @@ const moves = {
       }
       if (t >= 5 && t <= md.riseEnd) {
         f.vy = -5.0; if (f.ground) f.leaveGround();
+        // The whirlwind hugs cliffs: if a solid floor overhangs him, it slides him out from under it.
+        const lip = underLip(f, w);
+        if (lip) f.vx = lip * 2.6;
         if ((t - 5) % 5 === 0) {
           const c = f.center();
           w.burst(f, { x: c[0], y: c[1] + 6, r: 15, dmg: 1.5, angle: 90, fixed: 3.2, element: 'wind', dir: 'away' });
@@ -923,6 +926,22 @@ const moves = {
     ],
   },
 };
+
+// Is a solid platform directly overhead (within 160 px)? Returns the direction
+// (-1 / +1) toward its nearest edge, or 0.
+function underLip(f, w) {
+  const st = w && w.stage;
+  if (!st || !st.platforms) return 0;
+  for (const p of st.platforms) {
+    if (p.type !== 'solid') continue;
+    const bottom = p.y + (p.h || 0);
+    if (f.x <= p.x - 2 || f.x >= p.x + p.w + 2) continue;
+    const top = f.y - (f.stats.h || 40); // head
+    if (top < bottom - 4 || top - bottom > 120) continue;
+    return (f.x - p.x) < (p.x + p.w - f.x) ? -1 : 1;
+  }
+  return 0;
+}
 
 function craneBurst(f, w) {
   f.moveData.burst = true;

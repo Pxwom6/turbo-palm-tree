@@ -870,7 +870,24 @@ const moves = {
     events: {
       12: (f, w) => {
         const hp = f.jointPos('handB');
-        f.moveData.anchor = w.spawn(f, 'anchor', { x: hp[0] + f.facing * 4, y: hp[1], vx: f.facing * 7.5, vy: 0, facing: f.facing, data: { phase: 'out', t: 0 } });
+        // Thrown flat on the ground. In the air it is aimed (within a cone)
+        // at a ledge in reach that faces him, else slightly upward.
+        let vx = 7.5, vy = 0;
+        if (!f.ground) {
+          vx = 7.1; vy = -2.0;
+          let best = null, bd = 1e9;
+          for (const l of w.stage.ledges) {
+            if (l.side !== -f.facing) continue;
+            const dx = (l.x - hp[0]) * f.facing, dy = l.y - hp[1];
+            if (dx < 10 || dx > 92 || dy < -60 || dy > 24) continue;
+            const ang = Math.atan2(-dy, dx);
+            if (ang < -0.35 || ang > 0.8) continue;
+            const d = Math.hypot(dx, dy);
+            if (d < bd) { bd = d; best = ang; }
+          }
+          if (best !== null) { vx = Math.cos(best) * 7.6; vy = -Math.sin(best) * 7.6; }
+        }
+        f.moveData.anchor = w.spawn(f, 'anchor', { x: hp[0] + f.facing * 4, y: hp[1], vx: f.facing * vx, vy, facing: f.facing, data: { phase: 'out', t: 0 } });
       },
     },
     onStart: (f) => { if (!f.ground) { f.vy = Math.min(f.vy, 0.5); f.vx *= 0.5; } },
@@ -1003,6 +1020,7 @@ const projectiles = {
       }
       if (d.mode === 'out') {
         p.vy = Math.min(p.vy + 0.28, 5);
+        if (!d.ground) p.vx *= 0.992;
         const nx = p.x + p.vx, ny = p.y + p.vy;
         let landed = false;
         for (const pl of w.stage.platforms) {
@@ -1046,7 +1064,7 @@ const projectiles = {
       if (typeof o.anim === 'string' && !o.anim.endsWith('~') && o.char.anims[o.anim + '~']) o.anim += '~';
     },
     onHit(p, t, w, res) {
-      if (p.data.mode === 'out') { p.vy = -3.2; p.vx = -p.vx * 0.4 - p.facing * 0.6; p.data.hop = 26; }
+      if (p.data.mode === 'out') { p.vy = -2.4; p.vx = -(sign(p.vx) || p.facing) * 0.8; p.data.hop = 24; }
       void t; void w; void res;
     },
     sprite: {
@@ -1090,7 +1108,7 @@ const projectiles = {
           for (const l of w.stage.ledges) {
             if (l.user && l.user !== o) continue;
             if (l.side !== -o.facing) continue;
-            if (Math.hypot(p.x - l.x, p.y - l.y) < 20) {
+            if (Math.hypot(p.x - l.x, p.y - l.y) < 22) {
               d.phase = 'latched'; p.x = l.x + l.side * 2; p.y = l.y + 2; p.vx = 0; p.vy = 0;
               o.moveData.reel = l;
               w.emit({ type: 'fx', name: 'spark', x: l.x, y: l.y, dir: -l.side });
@@ -1120,7 +1138,7 @@ const projectiles = {
     },
     sprite: {
       size: [20, 20], frames: 1, fps: 1,
-      draw(L) { drawAnchor(L, -6, 0, -90, 1.15); },
+      draw(L) { drawAnchor(L, 6, 0, -90, 1.15); },
       outline: 'o',
     },
   },
@@ -1292,13 +1310,14 @@ function portrait(L) {
   for (let y = 16; y <= 31; y++) for (let x = 30; x <= 36; x++) if (isK(x, y, 'b') && (x * 3 + y) % 4 === 0) px(x, y, 'B');
   // far socket: dark, cracked
   ell(17, 23, 3, 3, 'H'); ell(17, 23, 2, 2, 'o');
-  line(15, 20, 14, 17, 'o'); px(13, 16, 'o'); px(15, 21, 'B');
-  line(16, 26, 14, 29, 'B');
+  px(15, 26, 'o'); px(14, 27, 'o'); px(14, 28, 'B'); px(13, 29, 'B');
   // near socket with the ghost-light eye
   ell(28, 22, 4, 4, 'H'); ell(28, 22, 3, 3, 'o');
   ell(28, 22, 2, 2, 'g');
   hl(27, 29, 22, 'G'); hl(28, 28, 21, 'G'); px(28, 23, 'G'); px(27, 21, 'W');
-  px(32, 23, 'q'); px(32, 21, 'q'); px(30, 26, 'q'); px(31, 25, 'q'); px(25, 19, 'q');
+  px(32, 23, 'q'); px(30, 26, 'q'); px(31, 25, 'q'); px(24, 22, 'q'); px(24, 23, 'q');
+  // crack above the lit socket, ghost-light leaking through it
+  px(31, 18, 'o'); px(32, 17, 'o'); px(32, 16, 'o'); px(33, 15, 'o'); px(32, 18, 'q'); px(33, 16, 'g');
   // nose cavity
   hl(24, 25, 26, 'o'); hl(23, 26, 27, 'o'); hl(24, 25, 28, 'o'); px(23, 26, 'B'); px(26, 26, 'B');
   // cheekbone highlight
@@ -1328,10 +1347,11 @@ function portrait(L) {
   line(6, 13, 17, 18, 'H'); line(42, 13, 31, 18, 'o');
   // barnacles on the crown + weed hanging from the brim
   for (const [x, y, r] of [[15, 5, 1], [19, 7, 0], [30, 4, 1], [33, 6, 0]]) {
-    if (r) { px(x, y, 'W'); px(x - 1, y, 'b'); px(x + 1, y, 'B'); px(x, y + 1, 'B'); px(x, y - 1, 'b'); }
-    else { px(x, y, 'b'); px(x + 1, y + 1, 'B'); }
+    if (r) { hl(x - 1, x + 1, y, 'b'); px(x, y, 'o'); px(x - 1, y - 1, 'W'); px(x, y - 1, 'b'); hl(x - 1, x + 1, y + 1, 'B'); px(x + 2, y + 1, 'B'); }
+    else { px(x, y, 'W'); px(x + 1, y, 'B'); px(x, y + 1, 'B'); }
   }
-  line(40, 12, 41, 17, 'q'); px(42, 18, 'q'); px(41, 19, 'g');
+  ell(17, 23, 3, 3, 'H'); ell(17, 23, 2, 2, 'o'); hl(16, 18, 20, 'B');
+  line(40, 12, 41, 15, 'q'); line(41, 15, 40, 18, 'q'); px(41, 19, 'q'); px(41, 20, 'g');
 
   // brim shadow across the top of the skull
   for (let x = 11; x <= 37; x++) for (let y = 13; y <= 21; y++) {
@@ -1412,7 +1432,7 @@ export default {
     if (!a) return;
     const pal = f.char.palettes[f.pal] || palette;
     const h = f.jointPos('handB');
-    const ex0 = a.x - f.facing * 6, ey0 = a.y + 0;
+    const ex0 = a.x - a.facing * 9, ey0 = a.y;
     R.line(h[0], h[1], ex0, ey0, pal.o, 3);
     const n = Math.max(1, Math.round(Math.hypot(ex0 - h[0], ey0 - h[1]) / 2));
     for (let i = 0; i <= n; i++) {

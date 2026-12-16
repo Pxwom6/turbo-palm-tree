@@ -82,4 +82,14 @@ export const MOVELISTS = {
       ['DOWN+SPECIAL', 'Reload Roll', 'An evasive roll that refills all six chambers if it finishes.'],
     ],
   },
+  thistle: {
+    style: 'Trapper. Long, slow whip attacks with a sweet spot at the tip, and a garden that makes the ground dangerous.',
+    mechanic: 'THE GARDEN: planted seeds grow into snapvines that root and poison the first foe to touch them. Two at a time; Full Bloom detonates them all.',
+    specials: [
+      ['SPECIAL', 'Seed Spit', 'Lobs a seed that plants where it lands. Hold a direction to aim.'],
+      ['SIDE+SPECIAL', 'Vine Lash', 'A very long whip crack, strongest at the tip. In the air it tethers to ledges.'],
+      ['UP+SPECIAL', 'Dandelion Drift', 'A long, slow, steerable float. Hold down to drop out early.'],
+      ['DOWN+SPECIAL', 'Full Bloom', 'Every planted seed bursts into thorns. With none planted: a poison pollen puff.'],
+    ],
+  },
 };
