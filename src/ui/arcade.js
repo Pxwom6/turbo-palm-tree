@@ -89,7 +89,11 @@ export class ArcadeScene {
     const b = this.ladder[this.stage];
     const app = this.app, game = app.game;
     const players = [{ charId: this.player.charId, palette: this.player.palette, device: this.player.device || app.lastDevice, cpu: 0, slot: 0, team: 0, name: 'P1' }];
-    b.foes.forEach((ch, i) => players.push({ charId: ch.id, palette: b.pals[i], cpu: b.level, slot: i + 1, team: 1, name: 'CPU' }));
+    b.foes.forEach((ch, i) => players.push({
+      charId: ch.id, palette: b.pals[i], cpu: b.level, slot: i + 1, team: 1, name: 'CPU',
+      statMods: b.giant ? { weight: ch.stats.weight * 1.45, w: ch.stats.w * 1.5, h: ch.stats.h * 1.6, bodyR: ch.stats.bodyR * 1.5, shieldR: ch.stats.shieldR * 1.6 } : null,
+      dmgRatio: b.giant ? 1.15 : 1,
+    }));
     const rules = { stocks: b.giant ? 3 : 2, time: 0, hazards: game.settings.rules.hazards };
     const scales = b.giant ? [1, 1.6] : null;
     app.startMatch({ players, stageId: b.stage, rules, scales }, (result) => {

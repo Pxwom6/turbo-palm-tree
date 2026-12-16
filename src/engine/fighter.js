@@ -20,7 +20,8 @@ export class Fighter {
     this.world = world;
     this.id = id;
     this.char = opts.char;
-    this.stats = { ...opts.char.stats };
+    this.statMods = opts.statMods || null; // per-match stat overrides (arcade giant, handicaps)
+    this.stats = { ...opts.char.stats, ...(this.statMods || {}) };
     this.pal = opts.palette || 0;
     this.team = opts.team === undefined ? id : opts.team;
     this.name = opts.name || `P${id + 1}`;
@@ -38,7 +39,7 @@ export class Fighter {
   }
 
   reset(x, y, facing) {
-    this.stats = { ...this.char.stats };
+    this.stats = { ...this.char.stats, ...(this.statMods || {}) };
     this.data = {};
     this.invisible = false;
     this.x = x; this.y = y; this.px = x; this.py = y;

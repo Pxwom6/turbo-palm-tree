@@ -45,7 +45,7 @@ export class MatchScene {
     const p = this.p, game = this.game;
     this.world = new World({
       stage: this.stage,
-      players: p.players.map((pl, i) => ({ char: this.chars[i], palette: pl.palette || 0, cpu: pl.cpu || 0, slot: pl.slot === undefined ? i : pl.slot, team: pl.team, name: pl.name, dmgRatio: pl.dmgRatio })),
+      players: p.players.map((pl, i) => ({ char: this.chars[i], palette: pl.palette || 0, cpu: pl.cpu || 0, slot: pl.slot === undefined ? i : pl.slot, team: pl.team, name: pl.name, dmgRatio: pl.dmgRatio, statMods: pl.statMods })),
       rules: p.rules || game.settings.rules,
       seed: p.seed || ((Date.now() & 0xffff) + 1),
       startDelay: p.training ? 30 : COUNT * 3 + 20,
