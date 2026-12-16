@@ -1402,98 +1402,140 @@ function part(L, fn) {
   for (let i = 0; i < s.length; i++) if (s[i] >>> 24) d[i] = s[i];
 }
 
+// Lambert tone for a pixel on a sphere-ish blob (light from the top-left).
+function tone3(x, y, cx, cy, r, keys, bias = 0) {
+  const nx = (x - cx) / r, ny = (y - cy) / r;
+  const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+  const lit = -0.55 * nx + 0.55 * ny + 0.62 * nz + bias;
+  return lit > 0.78 ? keys[2] : lit > 0.3 ? keys[1] : keys[0];
+}
+function fillShaded(P, inside, x0, x1, y0, y1, cx, cy, r, keys, bias) {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (inside(x, y)) P.px(x, y, tone3(x, y, cx, cy, r, keys, bias));
+}
+
 function portrait(L) {
-  // shell behind the shoulder
+  // --- shell dome behind the shoulder, six bands
   part(L, (P) => {
-    P.ellipse(-12, 12, 12, 12, 'a');
-    for (let y = 0; y <= 24; y++) for (let x = -24; x <= 0; x++) {
-      const dx = x + 12, dy = y - 12;
-      if (dx * dx + dy * dy > 144) continue;
-      const lit = (-dx * 0.6 + dy * 0.7) / 12;
-      let k = lit > 0.45 ? 'i' : lit > -0.2 ? 'a' : 'A';
-      if (((dx + 30) % 4) === 0) k = k === 'i' ? 'a' : 'A';
+    const cx = -14, cy = 15, r = 15;
+    fillShaded(P, (x, y) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r, -30, 2, 0, 31, cx, cy, r, ['A', 'a', 'i']);
+    for (let k = -2; k <= 3; k++) {
+      const bx = cx + k * 4.2;
+      for (let y = 0; y <= 31; y++) {
+        const dy = y - cy;
+        if (Math.abs(dy) > r - 1) continue;
+        const half = Math.sqrt(r * r - dy * dy);
+        const x = Math.round(cx + (bx - cx) * half / r + 1.5 * (1 - half / r));
+        if ((x - cx) ** 2 + dy * dy < (r - 0.6) ** 2) P.px(x, y, tone3(x, y, cx, cy, r, ['L', 'A', 'a']));
+      }
+    }
+  });
+  // --- poncho shoulders
+  part(L, (P) => {
+    P.poly([[-21, 0], [24, 0], [22, 9], [14, 14], [-6, 15], [-17, 10]], 't');
+    for (let y = 0; y <= 15; y++) for (let x = -21; x <= 24; x++) {
+      if (!(P.buf.get(P.X(x), P.Y(y)) >>> 24)) continue;
+      let k = 't';
+      if (y === 3 || y === 4) k = 'c';
+      else if (y === 7) k = 'n';
+      else if (y === 10 || y === 11) k = 'c';
+      const shade = x > 12 - y * 0.3;
+      if (shade) k = k === 't' ? 'T' : k === 'c' ? 'C' : 'N';
+      if (y === 0 && x % 2 === 0) k = 'C';
       P.px(x, y, k);
     }
   });
-  // poncho shoulders
+  // --- neck and neckerchief
   part(L, (P) => {
-    P.poly([[-20, 0], [22, 0], [18, 10], [8, 15], [-8, 15], [-17, 9]], 'c');
-    P.rect(-19, 3, 21, 5, 't');
-    P.rect(-19, 4, 21, 4, 't');
-    P.rect(-19, 9, 19, 10, 'n');
-    P.rect(-19, 0, 21, 1, 'T');
-    for (let x = -20; x <= 22; x += 2) P.px(x, 0, 'C');
-    P.poly([[10, 0], [22, 0], [18, 10], [10, 14]], 'C');
-    P.rect(10, 3, 21, 5, 'T');
+    P.poly([[-8, 13], [9, 13], [7, 17], [-6, 17]], 'S');
+    P.poly([[-10, 15], [11, 15], [9, 11], [3, 4], [-3, 11]], 'n');
+    P.line(-9, 14, 10, 14, 'N', 1);
+    P.line(4, 6, 8, 11, 'N', 1);
+    P.line(-8, 13, -3, 9, 'c', 1);
+    P.px(1, 12, 'N'); P.px(2, 13, 'N');
   });
-  // neckerchief
+  // --- far ear, behind the crown
   part(L, (P) => {
-    P.poly([[-9, 15], [9, 15], [6, 11], [1, 5], [-5, 11]], 'n');
-    P.line(-8, 14, 8, 14, 'N', 1);
-    P.line(1, 6, 4, 11, 'N', 1);
-    P.px(-4, 13, 'c');
+    P.poly([[3, 36], [7, 47], [10, 47], [10, 36]], 's');
+    P.line(6, 38, 8, 45, 'S', 1);
+    P.line(9, 37, 9, 46, 'S', 1);
   });
-  // head: long snout in three-quarter view
+  // --- head: round cranium, long tapering snout pointing right
   part(L, (P) => {
-    P.ellipse(-2, 24, 10, 9, 's');   // cranium / cheeks
-    P.poly([[2, 28], [21, 21], [22, 18], [19, 16], [4, 17]], 's'); // snout
-    // shading: under-jaw and back of head
-    for (let y = 14; y <= 33; y++) for (let x = -13; x <= 23; x++) {
-      const i = P.buf.get(P.X(x), P.Y(y));
-      if (!(i >>> 24)) continue;
-      const below = P.buf.get(P.X(x), P.Y(y - 2)) >>> 24;
-      if (!below || x < -9 || (y < 19 && x < 4)) P.px(x, y, 'S');
+    const cx = -2, cy = 25, r = 10;
+    const inHead = (x, y) => ((x - cx) ** 2) / 100 + ((y - cy) ** 2) / 81 <= 1;
+    const inSnout = (x, y) => {
+      if (x < 2 || x > 22) return false;
+      const t = (x - 2) / 20;
+      const mid = 24 - t * 6.5, half = 5.2 - t * 3.4;
+      return Math.abs(y - mid) <= half;
+    };
+    fillShaded(P, inHead, -13, 9, 14, 35, cx, cy, r, ['S', 's', 'c'], 0.05);
+    for (let y = 12; y <= 31; y++) for (let x = 2; x <= 23; x++) {
+      if (!inSnout(x, y)) continue;
+      const t = (x - 2) / 20, mid = 24 - t * 6.5, half = 5.2 - t * 3.4;
+      const v = (y - mid) / half; // -1 bottom .. 1 top
+      P.px(x, y, v > 0.45 ? 'c' : v > -0.35 ? 's' : 'S');
     }
-    // top-lit highlight along the snout ridge
-    P.line(5, 25, 19, 21, 'c', 1);
-    P.line(6, 26, 12, 24, 'c', 1);
-    // nose
-    P.ellipse(21, 19, 2, 2, 'e');
-    P.px(21, 20, 'S');
-    // mouth line with a stalk of grass
-    P.line(7, 18, 17, 17, 'S', 1);
-    P.line(12, 17, 20, 12, 'h', 1);
-    P.px(20, 12, 'c'); P.px(21, 11, 'h');
-    // squinting eye under the brim
-    P.line(1, 26, 6, 26, 'e', 1);
-    P.line(2, 27, 5, 27, 'e', 1);
-    P.px(5, 27, 'w');
-    P.line(0, 28, 7, 28, 'S', 1);   // heavy lid
-    P.line(1, 24, 6, 24, 'S', 1);   // lower bag
-    // cheek scutes
-    P.px(-6, 22, 'S'); P.px(-4, 21, 'S'); P.px(-7, 25, 'S');
+    // nose bulb
+    P.ellipse(22, 18, 1.6, 1.6, 'e');
+    P.px(22, 19, 'S');
+    // cheek scutes and the little head-shield
+    for (const [x, y] of [[-8, 29], [-5, 31], [-9, 25], [-6, 27], [-2, 32], [-10, 21]]) P.px(x, y, 'S');
+    // wry mouth: a long line under the snout, the corner hitched up
+    P.line(6, 19, 15, 16, 'o', 1);
+    P.line(4, 20, 5, 20, 'o', 1);
+    P.px(3, 21, 'o');
+    P.line(7, 18, 13, 16, 'S', 1);
+    // stalk of grass in the corner of the mouth
+    P.line(4, 20, -4, 15, 'h', 1);
+    P.px(-5, 14, 'c'); P.px(-4, 14, 'H');
+    // the squint: heavy lid, a slice of eye, glint
+    P.line(-1, 26, 6, 27, 'o', 1);       // upper lid line
+    P.line(0, 27, 5, 28, 'S', 1);        // lid fold
+    P.line(0, 25, 5, 25, 'c', 1);        // eye white sliver
+    P.line(3, 25, 4, 25, 'e', 1);        // iris
+    P.px(2, 25, 'e');
+    P.px(4, 25, 'w');
+    P.line(0, 24, 5, 24, 'S', 1);        // lower lid
+    P.line(-2, 29, 6, 30, 'S', 1);       // furrowed brow
+    P.px(7, 29, 'S');
   });
-  // far ear (behind the crown)
+  // --- hat crown, tipped back on the head
   part(L, (P) => {
-    P.poly([[7, 33], [13, 46], [15, 45], [12, 32]], 's');
-    P.line(10, 35, 13, 43, 'S', 1);
+    P.poly([[-15, 33], [5, 37], [4, 43], [-1, 45], [-6, 43], [-11, 45], [-15, 41]], 'h');
+    for (let y = 33; y <= 46; y++) for (let x = -16; x <= 6; x++) {
+      if (!(P.buf.get(P.X(x), P.Y(y)) >>> 24)) continue;
+      if (x > -1 + (y - 38) * 0.2) P.px(x, y, 'H');
+      else if (x < -12) P.px(x, y, 'c');
+    }
+    P.line(-6, 38, -5, 43, 'H', 1);   // pinch dent
+    P.line(-15, 34, 5, 38, 'l', 2);   // leather band
+    P.px(-2, 36, 'y');
   });
-  // hat crown
+  // --- near ear poking through a hole in the crown
   part(L, (P) => {
-    P.poly([[-11, 31], [10, 31], [8, 41], [3, 43], [-3, 41], [-8, 43], [-10, 40]], 'h');
-    P.line(-11, 32, 10, 32, 'l', 2);
-    P.px(5, 32, 'y');
-    P.line(-1, 36, 1, 41, 'H', 1);       // pinch dent
-    P.line(-9, 34, -10, 40, 'H', 1);
-    P.line(-6, 38, -4, 41, 'c', 1);
-    P.line(6, 34, 7, 39, 'H', 1);
+    P.poly([[-11, 38], [-15, 47], [-11, 47], [-6, 39]], 's');
+    P.line(-11, 41, -13, 46, 'c', 1);
+    P.line(-9, 40, -11, 46, 'S', 1);
   });
-  // brim, seen from slightly above, with the bullet hole
+  // --- brim, tipped back: the front edge lifts, the bullet hole shows
   part(L, (P) => {
-    P.ellipse(0, 30, 22, 4, 'h');
-    P.ellipse(1, 29, 19, 2, 'H');
-    P.line(-21, 31, -8, 33, 'c', 1);
-    P.line(-21, 30, -21, 32, 'H', 1);
-    P.ellipse(-2, 31, 11, 2, 'h');
-    P.line(-11, 32, 8, 32, 'l', 1);
-    P.erase(14, 30); P.erase(15, 30);
-  });
-  // near ear, poking through the brim
-  part(L, (P) => {
-    P.poly([[-8, 33], [-11, 46], [-8, 47], [-3, 34]], 's');
-    P.line(-8, 36, -9, 44, 'c', 1);
-    P.line(-6, 36, -8, 44, 'S', 1);
-    P.px(-4, 35, 'S');
+    const cx = -4, cy = 34, rx = 18, ry = 3.6, rot = 0.2;
+    const cs = Math.cos(rot), sn = Math.sin(rot);
+    for (let y = 26; y <= 42; y++) for (let x = -24; x <= 16; x++) {
+      const dx = x - cx, dy = y - cy;
+      const u = dx * cs + dy * sn, v = -dx * sn + dy * cs;
+      const e = (u * u) / (rx * rx) + (v * v) / (ry * ry);
+      if (e > 1) continue;
+      let k = v > 0.8 ? 'c' : v > -1.2 ? 'h' : 'H';
+      if (e > 0.75 && v < 0) k = 'H';
+      P.px(x, y, k);
+    }
+    // crown seam on the brim
+    P.line(-14, 33, 4, 37, 'H', 1);
+    // bullet hole near the back edge
+    P.erase(-17, 31); P.erase(-16, 31);
+    P.px(-18, 31, 'H');
   });
 }
 

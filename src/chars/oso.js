@@ -808,7 +808,7 @@ const moves = {
   fair: { // air axe handle
     anim: 'fair', total: 40, landLag: 13, autocancel: [4, 26], sfx: { 8: 'swingL' },
     hitboxes: [
-      { start: 10, end: 13, at: 'handF', r: 8, dmg: 13, angle: 40, bkb: 3.2, kbg: 4.9 },
+      { start: 10, end: 13, at: 'handF', r: 8, dmg: 13, angle: 40, bkb: 3.2, kbg: 4.3 },
       { start: 10, end: 13, at: 'elF', r: 7, dmg: 11, angle: 40, bkb: 3.0, kbg: 4.0 },
     ],
   },
@@ -855,7 +855,7 @@ const moves = {
   bthrow: { // bridging suplex — the kill throw
     anim: 'throwb', total: 50, onStart: showStart, sfx: { 10: 'whoosh' },
     events: { 18: (f) => { f.fx('oso:quake', { x: -26, y: 0, dir: -f.facing }); f.fx('dustLand', { x: -28, y: 0 }); f.sfx('thud'); f.world.emit({ type: 'shake', amt: 5 }); } },
-    throw: { release: 18, dmg: 11, angle: 128, bkb: 4.4, kbg: 3.0, onRelease: throwHype(11, 16) },
+    throw: { release: 18, dmg: 11, angle: 128, bkb: 4.4, kbg: 3.5, onRelease: throwHype(11, 16) },
   },
   uthrow: { // military press
     anim: 'throwu', total: 52, onStart: showStart, sfx: { 33: 'swingL' },
@@ -1102,17 +1102,20 @@ function portrait(L) {
   L.line(-24, 12, -16, 18, 'm', 2); L.line(23, 11, 16, 18, 'm', 2);
   // --- shoulders & chest
   shadeEllipse(L, 0, 2, 20, 15, FUR);
-  shadeEllipse(L, 1, 2, 9, 10, TAN, (x, y) => y < 12);
+  shadeEllipse(L, 5, 3, 9, 9, TAN, (x, y) => y < 12);
+  L.line(5, 11, 5, 5, 'T', 1); // chest fur parting
   // gold cape clasps
   shadeEllipse(L, -13, 13, 2.5, 2.5, GOLD); shadeEllipse(L, 14, 13, 2.5, 2.5, GOLD);
   // --- championship belt slung over his shoulder
   L.line(-20, 15, 9, -1, 'e', 7);
   L.line(-20, 15, 9, -1, 'b', 5);
   L.line(-19, 13, 8, -2, 'Y', 1);
-  shadeEllipse(L, -7, 6, 7, 5, GOLD);
-  L.ring(-7, 6, 4.5, 'Y');
-  shadeEllipse(L, -7, 6, 2, 1.6, ['W', 'n', 'm', 'M']);
-  L.px(-11, 8, 'W'); L.px(-3, 4, 'Y'); L.px(-12, 7, 'W');
+  shadeEllipse(L, -13, 9, 3, 3.5, GOLD); shadeEllipse(L, -1, 3, 3, 3.5, GOLD);
+  shadeEllipse(L, -7, 6, 7.5, 5.5, GOLD);
+  L.ring(-7, 6, 4.6, 'Y');
+  shadeEllipse(L, -7, 6, 2.2, 1.8, ['W', 'n', 'm', 'M']);
+  L.px(-11, 8, 'W'); L.px(-12, 7, 'W');
+  L.line(-7, 9, -7, 10, 'Y', 1); L.line(-7, 2, -7, 3, 'Y', 1); L.px(-11, 6, 'Y'); L.px(-3, 6, 'Y');
   // --- head
   shadeEllipse(L, 0, 28, 15, 13, FUR);
   // ears
@@ -1137,15 +1140,20 @@ function portrait(L) {
   // forehead crest
   L.poly([[0, 39], [-2, 34], [0, 32], [2, 34]], 'y'); L.px(0, 37, 'W'); L.px(1, 33, 'Y');
   // eye holes ringed in gold, confident eyes
-  for (const [ex, wink] of [[-6, false], [6, false]]) {
+  for (const [ex, wink] of [[-6, false], [6, true]]) {
     shadeEllipse(L, ex, 27, 4.4, 3.6, GOLD);
-    shadeEllipse(L, ex, 27, 3.2, 2.5, ['W', 'W', 'x', 'x']);
-    L.ellipse(ex + (ex < 0 ? 1 : 1), 26.5, 1.4, 2, 'e');
-    L.px(ex + (ex < 0 ? 0 : 0), 28, 'W');
+    if (wink) {
+      // a showman's wink: closed lid arc on mask-dark
+      shadeEllipse(L, ex, 27, 3.2, 2.5, ['M', 'M', 'M', 'M']);
+      L.line(ex - 3, 26, ex - 1, 27.5, 'e', 1); L.line(ex - 1, 27.5, ex + 1, 27.5, 'e', 1); L.line(ex + 1, 27.5, ex + 3, 26, 'e', 1);
+    } else {
+      shadeEllipse(L, ex, 26.6, 3.1, 2.1, ['W', 'W', 'x', 'x']);
+      L.ellipse(ex + 1, 26.4, 1.2, 1.7, 'e');
+      L.px(ex + 1, 27, 'W');
+      L.line(ex - 3, 28.5, ex + 3, 28.5, 'M', 1); // heavy, confident upper lid
+    }
     // cocky brow: the mask dips over the inner corner
     L.line(ex - Math.sign(ex) * 3, 30, ex + Math.sign(ex) * 1, 31, 'M', 1);
-    L.line(ex - Math.sign(ex) * 4, 29, ex - Math.sign(ex) * 2, 30, 'M', 1);
-    void wink;
   }
   // muzzle
   shadeEllipse(L, 0.5, 18.5, 8.5, 6.5, ['t', 't', 'T', 'T']);
@@ -1154,7 +1162,7 @@ function portrait(L) {
   L.rect(-6, 17, 8, 21, 't');
   L.ellipse(1, 17.2, 6.2, 0.6, 'e');
   L.line(-4, 16, 6, 16, 'W', 1); L.line(-3, 15, 5, 15, 'W', 1);
-  L.ellipse(1.5, 13.6, 3, 1.3, 'r');
+  L.ellipse(1.5, 13.6, 3, 1.3, '#e0566a');
   L.px(-6, 18, 'e'); L.px(8, 18, 'e'); L.px(-7, 19, 'T'); L.px(9, 19, 'T');
   // nose
   L.ellipse(0.5, 22.5, 3.6, 2.4, 'e');

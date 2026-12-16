@@ -759,6 +759,7 @@ const moves = {
   },
   dair: {
     anim: 'dair', total: 40, landLag: 14, autocancel: [4, 30], sfx: { 7: 'swingM' },
+    vel: [{ f: 1, vy: 1.2 }, { f: 8, vy: -3.6 }],
     hitboxes: [
       { start: 8, end: 10, at: 'footF', r: 7, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
       { start: 8, end: 10, at: 'footB', r: 6, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },

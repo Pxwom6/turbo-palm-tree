@@ -633,14 +633,14 @@ Object.assign(anims, {
   },
   // Haymaker: winds the mitten all the way back, then everything goes into it.
   fstrong: {
-    dur: 46, keys: [
+    dur: 50, keys: [
       { t: 0, ...STAND },
       { t: 7, ease: 'out', headFrame: 'atk', lean: -18, hip: [-2, 0], armF: [-140, 50], armB: [60, 40], sx: 0.94, sy: 1.04, legF: { to: [4, 0] }, legB: { to: [-5, 0] }, extra: { scarf: -60 } },
       HOLD(10, { armF: [-146, 54], lean: -20 }),
       { t: 14, ease: 'in', lean: 24, hip: [4, 0], armF: [92, 0], armB: [-90, 0], sx: 1.08, sy: 0.95, legF: { to: [9, 0] }, legB: { to: [-4, 0] }, extra: { scarf: -170, sw: 0.4 } },
       HOLD(18, { armF: [95, 0] }),
-      HOLD(30, { lean: 20, sx: 1, sy: 1 }),
-      { t: 46, ease: 'io', ...STAND },
+      HOLD(32, { lean: 20, sx: 1, sy: 1 }),
+      { t: 50, ease: 'io', ...STAND },
     ],
   },
   // Snow geyser uppercut: squat, then rocket both mittens skyward.
@@ -960,10 +960,10 @@ const moves = {
     ],
   },
   fstrong: {
-    anim: 'fstrong', total: 46, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 12: 'swingL' },
+    anim: 'fstrong', total: 50, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 12: 'swingL' },
     events: { 14: (f) => { f.fx('pip:frostpunch', { x: 16, y: 12 }); f.sfx('freeze', 0.4); } },
     hitboxes: [
-      { start: 13, end: 16, at: 'handF', r: 7, dmg: 17, angle: 38, bkb: 3.4, kbg: 6.7, ...ICE },
+      { start: 13, end: 16, at: 'handF', r: 7, dmg: 17, angle: 38, bkb: 3.4, kbg: 6.4, ...ICE },
       { start: 13, end: 16, at: 'elF', r: 5, dmg: 14, angle: 40, bkb: 3.2, kbg: 5.6, ...ICE },
     ],
     onHit: chillOnHit(1),
@@ -997,7 +997,7 @@ const moves = {
   fair: {
     anim: 'fair', total: 30, landLag: 9, autocancel: [3, 22], sfx: { 5: 'swingM' },
     hitboxes: [
-      { start: 6, end: 9, at: 'handF', r: 6.5, dmg: 10, angle: 40, bkb: 2.8, kbg: 3.6 },
+      { start: 6, end: 9, at: 'handF', r: 6.5, dmg: 9, angle: 40, bkb: 2.8, kbg: 3.6 },
       { start: 6, end: 9, at: 'elF', r: 5, dmg: 9, angle: 40, bkb: 2.7, kbg: 3.2 },
     ],
   },
@@ -1019,9 +1019,10 @@ const moves = {
   dair: {
     anim: 'dair', total: 34, landLag: 13, autocancel: [4, 26], sfx: { 8: 'swingM' },
     hitboxes: [
-      { start: 9, end: 11, at: 'footF', r: 6, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8 },
-      { start: 9, end: 11, at: 'footB', r: 5, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8 },
-      { start: 12, end: 20, at: 'footF', r: 5, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
+      { start: 9, end: 11, at: 'footF', r: 7, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8 },
+      { start: 9, end: 11, at: 'footB', r: 6, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8 },
+      { start: 12, end: 20, at: 'footF', r: 6, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
+      { start: 9, end: 20, at: 'hip', r: 6, dmg: 6, angle: 70, bkb: 2.4, kbg: 1.6 },
     ],
   },
 
@@ -1152,7 +1153,9 @@ const moves = {
     },
     hitboxes: [
       { start: 12, end: 24, at: 'wTip', r: 6, dmg: 11, angle: 280, bkb: 2.4, kbg: 3.6, ...ICE },
+      { start: 12, end: 24, at: 'wMid', r: 6, dmg: 11, angle: 280, bkb: 2.4, kbg: 3.6, ...ICE },
       { start: 25, end: 71, at: 'wTip', r: 5.5, dmg: 7, angle: 65, bkb: 2.6, kbg: 2.0, ...ICE },
+      { start: 25, end: 71, at: 'hip', r: 6, dmg: 7, angle: 65, bkb: 2.6, kbg: 2.0, ...ICE },
     ],
     onHit: chillOnHit(1),
   },
