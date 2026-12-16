@@ -92,4 +92,14 @@ export const MOVELISTS = {
       ['DOWN+SPECIAL', 'Full Bloom', 'Every planted seed bursts into thorns. With none planted: a poison pollen puff.'],
     ],
   },
+  zeph: {
+    style: 'Spacing and aerial control. Tall, floaty, three jumps and a very long staff; light, and uncomfortable under pressure.',
+    mechanic: 'GALE: hold Still Water to gather up to three wind pips. Each special spends pips to become stronger. A hard launch blows one away.',
+    specials: [
+      ['SPECIAL', 'Gust Palm', 'A rolling gust that shoves foes back. With a pip: Thunderclap, a fast lightning bolt.'],
+      ['SIDE+SPECIAL', 'Crane Dive', 'A flying kick. With a pip it goes farther and ends in a wind burst.'],
+      ['UP+SPECIAL', 'Updraft', 'A whirlwind carries him up. Every pip spent adds height.'],
+      ['DOWN+SPECIAL', 'Still Water', 'Hold to meditate and gather pips. In the air: a plunging staff spike.'],
+    ],
+  },
 };

@@ -668,23 +668,23 @@ const anims = {
   // --- specials
   // Kindle: touches the hook to his own flame, then flicks a wisp free.
   kindle: {
-    dur: 30, keys: [
+    dur: 26, keys: [
       { t: 0, ...STAND },
-      { t: 6, ease: 'io', headFrame: 'calm', lean: -4, head: [-1, 0], ...pole(150, 40, 250), armB: [-20, 40], extra: { ...X0, cape: -20 } },
-      { t: 9, headFrame: 'atk', extra: { ...X0, cape: -20, wick: 1, flick: 1 } },
-      { t: 12, ease: 'in', lean: 12, head: [1, 0], ...pole(95, 10, 115), extra: { ...X0, cape: -70, wick: 1 } },
-      { t: 16, ...pole(100, 10, 118) },
-      { t: 30, ease: 'io', ...STAND },
+      { t: 5, ease: 'io', headFrame: 'calm', lean: -4, head: [-1, 0], ...pole(150, 40, 250), armB: [-20, 40], extra: { ...X0, cape: -20 } },
+      { t: 8, headFrame: 'atk', extra: { ...X0, cape: -20, wick: 1, flick: 1 } },
+      { t: 10, ease: 'in', lean: 12, head: [1, 0], ...pole(95, 10, 115), extra: { ...X0, cape: -70, wick: 1 } },
+      { t: 14, ...pole(100, 10, 118) },
+      { t: 26, ease: 'io', ...STAND },
     ],
   },
   kindleAir: {
-    dur: 30, keys: [
+    dur: 26, keys: [
       { t: 0, ...AIR },
-      { t: 6, ease: 'io', headFrame: 'calm', lean: -4, ...pole(150, 40, 250), extra: { ...AIR.extra, cape: -20 } },
-      { t: 9, headFrame: 'atk', extra: { ...AIR.extra, wick: 1, flick: 1 } },
-      { t: 12, ease: 'in', lean: 12, ...pole(95, 10, 115), extra: { ...AIR.extra, cape: -70, wick: 1 } },
-      { t: 16, ...pole(100, 10, 118) },
-      { t: 30, ease: 'io', ...AIR },
+      { t: 5, ease: 'io', headFrame: 'calm', lean: -4, ...pole(150, 40, 250), extra: { ...AIR.extra, cape: -20 } },
+      { t: 8, headFrame: 'atk', extra: { ...AIR.extra, wick: 1, flick: 1 } },
+      { t: 10, ease: 'in', lean: 12, ...pole(95, 10, 115), extra: { ...AIR.extra, cape: -70, wick: 1 } },
+      { t: 14, ...pole(100, 10, 118) },
+      { t: 26, ease: 'io', ...AIR },
     ],
   },
   // Flare: points the pole and sends wisps off one by one.
@@ -971,13 +971,13 @@ const moves = {
 
   // KINDLE — light a wisp from his own flame (or flare a full set).
   nspecial: {
-    anim: 'kindle', total: 30, sfx: { 5: 'charge' }, air: 'nspecialAir',
-    events: { 12: (f, w) => kindle(f, w) },
-    ai: { type: 'projectile', range: [50, 320] },
+    anim: 'kindle', total: 26, sfx: { 4: 'charge' }, air: 'nspecialAir',
+    events: { 10: (f, w) => kindle(f, w) },
+    ai: { type: 'projectile', range: [40, 340] },
   },
   nspecialAir: {
-    anim: 'kindleAir', total: 30, special: true, sfx: { 5: 'charge' }, gravity: 0.6, grounded: 'nspecial',
-    events: { 12: (f, w) => kindle(f, w) },
+    anim: 'kindleAir', total: 26, special: true, sfx: { 4: 'charge' }, gravity: 0.6, grounded: 'nspecial',
+    events: { 10: (f, w) => kindle(f, w) },
   },
   // FLARE — every orbiting wisp leaves, one after another, as a homing bolt.
   sspecial: {
@@ -1061,7 +1061,7 @@ const wispHit = { dmg: 5, angle: 60, bkb: 2.3, kbg: 1.0, element: 'light', dir: 
 
 const projectiles = {
   wisp: {
-    r: 5, life: 840, collide: 'none', reflectable: false, minBreak: 7, blinkOut: 90, pierce: true,
+    r: 5, life: 840, collide: 'none', reflectable: false, minBreak: 10, blinkOut: 90, pierce: true,
     hit: (p) => (p.age > 10 && !p.data.shy ? wispHit : null),
     // A wisp spends itself on whatever it touches, but merely glances off a shield.
     onHit(p, t, w, res) { if (res !== 'shield') p.kill(); },

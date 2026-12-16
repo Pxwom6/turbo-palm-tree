@@ -256,9 +256,11 @@ export class CPU {
     }
     if (!best) return null;
     const dir = sign(best.x - f.x) || 1;
-    const inward = best.x - best.side * 14;        // a point just inside the stage
-    out.x = sign(inward - f.x) || dir;
     const dy = f.y - best.y;                        // positive = below the ledge
+    // Above the ledge: aim just inside the stage. Below it: aim just outside,
+    // so the fighter rises past the lip instead of drifting under the floor.
+    const aimX = dy > 6 ? best.x + best.side * 5 : best.x - best.side * 14;
+    out.x = sign(aimX - f.x) || dir;
     const dist = Math.abs(best.x - f.x);
     // Keep steering upward through a direction-steered up special.
     if (f.state === 'attack' && f.move && f.move.name === 'uspecial' && dy > 0) out.y = -1;

@@ -279,7 +279,8 @@ export class World {
     // Wind boxes just push.
     if (hb.wind) {
       const d = hb.dir === 'away' ? (sign(t.x - cx) || 1) : hb.dir === 'toward' ? -(sign(t.x - cx) || 1) : (proj ? (sign(proj.vx) || proj.facing) : a ? a.facing : 1);
-      t.vx += hb.wind[0] * d; if (hb.wind[1]) { t.vy -= hb.wind[1]; if (t.vy < 0) t.leaveGround(); }
+      // Shielding fighters are pushed sideways only (an updraft must not pop a shield).
+      t.vx += hb.wind[0] * d; if (hb.wind[1] && t.state !== 'shield') { t.vy -= hb.wind[1]; if (t.vy < 0) t.leaveGround(); }
       return 'wind';
     }
 

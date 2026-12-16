@@ -551,8 +551,8 @@ const myAnims = {
   dair: {
     dur: 44, keys: [
       { t: 0, ...AIR },
-      { t: 7, ease: 'out', headFrame: 'atk', hip: [0, 4], legF: [100, -130], legB: [-30, -60], armF: [150, 20], weapon: 30, armB: [-150, 20], lean: -4, ...X({ hem: -150 }) },
-      { t: 12, ease: 'in', hip: [0, -3], legF: [2, 0], footF: 10, legB: [-40, -50], lean: 2, armF: [120, 30], armB: [-120, 30], ...X({ hem: -170 }) },
+      { t: 5, ease: 'out', headFrame: 'atk', hip: [0, 4], legF: [100, -130], legB: [-30, -60], armF: [150, 20], weapon: 30, armB: [-150, 20], lean: -4, ...X({ hem: -150 }) },
+      { t: 9, ease: 'in', hip: [0, -3], legF: [2, 0], footF: 10, legB: [-40, -50], lean: 2, armF: [120, 30], armB: [-120, 30], ...X({ hem: -170 }) },
       { t: 22, legF: [4, 0] },
       { t: 44, ease: 'io', ...AIR },
     ],
@@ -830,12 +830,12 @@ const moves = {
     ],
   },
   dair: {
-    anim: 'dair', total: 44, landLag: 15, autocancel: [5, 32], sfx: { 10: 'swingM' },
-    vel: [{ f: 11, vy: -2.5 }],
+    anim: 'dair', total: 42, landLag: 15, autocancel: [5, 30], sfx: { 7: 'swingM' },
+    vel: [{ f: 8, vy: -2.5 }],
     hitboxes: [
-      { start: 12, end: 14, at: 'footF', off: [0, -3], r: 7, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
-      { start: 15, end: 22, at: 'footF', off: [0, -2], r: 6, dmg: 8, angle: 70, bkb: 2.5, kbg: 2.0 },
-      { start: 12, end: 22, at: 'kneeF', r: 4, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
+      { start: 9, end: 11, at: 'footF', off: [0, -3], r: 7, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
+      { start: 12, end: 20, at: 'footF', off: [0, -2], r: 6, dmg: 8, angle: 70, bkb: 2.5, kbg: 2.0 },
+      { start: 9, end: 20, at: 'kneeF', r: 5, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
     ],
   },
 
