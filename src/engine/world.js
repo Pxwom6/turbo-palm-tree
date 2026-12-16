@@ -236,7 +236,8 @@ export class World {
         if (hz.memo) hz.memo.add(t.id);
         if (hz.burst) {
           const o = this.fighters[hz.owner] || null;
-          this.applyHit(o, t, hz, { x: hz.x, y: hz.y }, { dmgMult: o ? o.dmgRatio : 1, facing: o ? o.facing : 1, vx: 0 });
+          const res = this.applyHit(o, t, hz, { x: hz.x, y: hz.y }, { dmgMult: o ? o.dmgRatio : 1, facing: o ? o.facing : 1, vx: 0 });
+          if (hz.onHit) hz.onHit(o, t, res, this);
         } else this.applyHit(null, t, hz, { x: hz.x, y: hz.y });
       }
     }

@@ -270,7 +270,7 @@ const anims = {
   idle: {
     loop: true, dur: 80, step: 8, keys: [
       { t: 0, ...STAND },
-      { t: 40, ease: 'io', hip: [0, -2], head: [3, 7], armF: [12, 80], armB: [-13, 44], extra: { sash: [-28, 2.4], plume: -96 } },
+      { t: 40, ease: 'io', hip: [0, -2], head: [3, 7], armB: [-13, 44], extra: { sash: [-28, 2.4], plume: -96 } },
       { t: 80, ease: 'io', ...STAND, extra: { sash: [-35, 6.28], plume: -100, grip: 11 } },
     ],
   },
@@ -381,7 +381,7 @@ const anims = {
   },
   win: {
     loop: true, dur: 96, step: 8, keys: [
-      { t: 0, ...STAND, headFrame: 'calm', head: [2, 9], legF: { to: [1, 0] }, legB: [88, -150], ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-60, 0], plume: -105, grip: 11 } },
+      { t: 0, ...STAND, headFrame: 'calm', head: [2, 9], legF: [95, -115], legB: { to: [0, 0] }, ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-60, 0], plume: -105, grip: 11 } },
       { t: 48, ease: 'io', hip: [0, 0], head: [2, 10], extra: { sash: [-52, 3.1], plume: -98 } },
       { t: 96, ease: 'io', hip: [0, -1], head: [2, 9], extra: { sash: [-60, 6.28], plume: -105 } },
     ],
@@ -599,7 +599,7 @@ const anims = {
   // Still Water: one-legged meditation with the staff upright.
   meditate: {
     loop: true, dur: 96, step: 8, keys: [
-      { t: 0, ...STAND, headFrame: 'calm', lean: 2, head: [2, 9], legF: { to: [1, 0] }, legB: [88, -150], ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-40, 0], plume: -80, grip: 11 } },
+      { t: 0, ...STAND, headFrame: 'calm', lean: 2, head: [2, 9], legF: [95, -115], legB: { to: [0, 0] }, ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-40, 0], plume: -80, grip: 11 } },
       { t: 48, ease: 'io', hip: [0, 0], head: [2, 10], extra: { sash: [-30, 3.1], plume: -70 } },
       { t: 96, ease: 'io', hip: [0, -1], head: [2, 9], extra: { sash: [-40, 6.28], plume: -80 } },
     ],
@@ -607,13 +607,13 @@ const anims = {
   meditateIn: {
     dur: 10, keys: [
       { t: 0, ...STAND },
-      { t: 10, ease: 'io', headFrame: 'calm', lean: 2, head: [2, 9], legF: { to: [1, 0] }, legB: [88, -150], ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-40, 0], plume: -80, grip: 11 } },
+      { t: 10, ease: 'io', headFrame: 'calm', lean: 2, head: [2, 9], legF: [95, -115], legB: { to: [0, 0] }, ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-40, 0], plume: -80, grip: 11 } },
     ],
   },
   meditateOut: {
     dur: 14, keys: [
-      { t: 0, ...STAND, headFrame: 'calm', lean: 2, head: [2, 9], legF: { to: [1, 0] }, legB: [88, -150], ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-40, 0], plume: -80, grip: 11 } },
-      { t: 6, ease: 'out', headFrame: 'idle', legB: { to: [-4, 0] } },
+      { t: 0, ...STAND, headFrame: 'calm', lean: 2, head: [2, 9], legF: [95, -115], legB: { to: [0, 0] }, ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-40, 0], plume: -80, grip: 11 } },
+      { t: 6, ease: 'out', headFrame: 'idle', legF: { to: [4, 0] }, legB: { to: [-3, 0] } },
       { t: 14, ease: 'io', ...STAND },
     ],
   },

@@ -762,8 +762,8 @@ const moves = {
     anim: 'fstrong', total: 52, charge: { frame: 9, max: 60, mult: 0.4 }, sfx: { 12: 'swingL' }, trail: TRAIL(13, 20),
     events: { 16: (f) => { f.fx('thistle:crack', { x: 46, y: 18 }); f.sfx('zap', 0.4); } },
     hitboxes: [
-      { start: 15, end: 17, at: 'wTip', r: 8, dmg: 17, angle: 38, bkb: 3.4, kbg: 6.3, ...PLANT, sfx: 'hitSlashL' },
-      { start: 15, end: 17, at: 'wMid', r: 7, dmg: 15, angle: 40, bkb: 3.3, kbg: 6.0 },
+      { start: 15, end: 18, at: 'wTip', r: 8, dmg: 17, angle: 38, bkb: 3.4, kbg: 6.3, ...PLANT, sfx: 'hitSlashL' },
+      { start: 15, end: 18, at: 'wMid', r: 7, dmg: 15, angle: 40, bkb: 3.3, kbg: 6.0 },
       { start: 15, end: 17, at: 'handF', r: 6, dmg: 13, angle: 42, bkb: 3.2, kbg: 5.5 },
     ],
   },
@@ -771,7 +771,7 @@ const moves = {
     anim: 'ustrong', total: 50, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 12: 'thud' },
     events: { 13: (f) => { f.fx('thistle:spike', { x: 26, y: 0 }); f.fx('dust', { x: 26, y: 0 }); f.sfx('rocks', 0.7); } },
     hitboxes: [
-      { start: 14, end: 16, x: 26, y: 8, r: 9, dmg: 15, angle: 86, bkb: 3.3, kbg: 5.7, ...PLANT },
+      { start: 14, end: 16, x: 26, y: 8, r: 9, dmg: 16, angle: 86, bkb: 3.3, kbg: 5.8, ...PLANT },
       { start: 16, end: 21, x: 26, y: 26, r: 8, dmg: 13, angle: 88, bkb: 3.2, kbg: 5.2, ...PLANT },
     ],
   },
@@ -802,7 +802,7 @@ const moves = {
   bair: {
     anim: 'bair', total: 32, landLag: 10, autocancel: [4, 22], sfx: { 7: 'swingL' }, trail: TRAIL(7, 15),
     hitboxes: [
-      { start: 9, end: 13, at: 'wTip', r: 7, dmg: 12, angle: 145, bkb: 3.1, kbg: 4.8, ...PLANT },
+      { start: 9, end: 13, at: 'wTip', r: 7, dmg: 12, angle: 145, bkb: 3.0, kbg: 4.5, ...PLANT },
       { start: 9, end: 13, at: 'wMid', r: 6, dmg: 10, angle: 145, bkb: 2.9, kbg: 3.8 },
     ],
   },
@@ -990,7 +990,7 @@ function reel(f, w, md) {
 // Projectiles
 
 const SEED_HIT = { dmg: 3, angle: 60, bkb: 1.6, kbg: 0.5, element: 'plant', r: 5 };
-const VINE_HIT = { dmg: 3, angle: 90, bkb: 0, kbg: 0, element: 'plant', effect: { type: 'root', dur: 50 }, r: 10, sfx: 'hitSlash' };
+const VINE_HIT = { dmg: 5, angle: 90, bkb: 0, kbg: 0, element: 'plant', effect: { type: 'root', dur: 50 }, r: 10, sfx: 'hitSlash' };
 
 const projectiles = {
   seed: {

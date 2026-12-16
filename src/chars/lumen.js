@@ -712,14 +712,14 @@ const anims = {
   },
   // Beamstep: gather, become a streak of light, re-form.
   beamstep: {
-    dur: 44, keys: [
+    dur: 46, keys: [
       { t: 0, ...STAND, headFrame: 'atk', hip: [0, -5], lean: 10, ...pole(60, 60, 160), extra: { ...X0, wick: 1, cape: -30 } },
       { t: 7, hip: [0, -6], lean: 14, sx: 0.85, sy: 1.12, extra: { ...X0, wick: 1, cape: -40, flick: 1 } },
       { t: 8, ease: 'step', sx: 1, sy: 1, hide: ['armF', 'armB', 'legF', 'legB', 'torso', 'head', 'weapon', 'cape', 'tail'], extra: { ...X0, orb: 1 } },
-      { t: 22, ease: 'step', hide: [], ...AIR, headFrame: 'atk', sx: 1.1, sy: 0.9, extra: { ...AIR.extra, wick: 1, cape: 40, tail: 30 } },
-      { t: 26, sx: 1, sy: 1 },
-      { t: 30, headFrame: 'hurt' },
-      { t: 44, ease: 'io', ...AIR, headFrame: 'hurt' },
+      { t: 24, ease: 'step', hide: [], ...AIR, headFrame: 'atk', sx: 1.1, sy: 0.9, extra: { ...AIR.extra, wick: 1, cape: 40, tail: 30 } },
+      { t: 28, sx: 1, sy: 1 },
+      { t: 32, headFrame: 'hurt' },
+      { t: 46, ease: 'io', ...AIR, headFrame: 'hurt' },
     ],
   },
   // Dazzle: draws the light in, then blazes.
@@ -739,6 +739,7 @@ const anims = {
 // Wisp bookkeeping
 
 const MAX_WISPS = 3;
+const BEAM_SPEED = 7.4, BEAM_FRAMES = 16, BEAM_DIST = BEAM_SPEED * BEAM_FRAMES;
 const ORBIT_RX = 26, ORBIT_RY = 15, ORBIT_SPEED = 0.055;
 
 function myWisps(f, w) {
@@ -797,10 +798,18 @@ function beamDir(f, w) {
     if (!below && w.stage.ledges && w.stage.ledges.length) {
       let best = null, bd = Infinity;
       for (const l of w.stage.ledges) { const d = Math.abs(l.x - f.x) + Math.abs(l.y - f.y); if (d < bd) { bd = d; best = l; } }
-      const tx = best.x - best.side * 8, ty = best.y - 4;
-      const a = Math.atan2(ty - f.y, tx - f.x);
-      const s = Math.round(a / (Math.PI / 4)) * (Math.PI / 4);
-      return [Math.cos(s), Math.sin(s)];
+      // Of the eight directions, take the one whose end point lands nearest the ledge
+      // (slightly below and outside it, where the hands catch it).
+      const tx = best.x + best.side * 6, ty = best.y + 14;
+      let bestD = null, bs = Infinity;
+      for (let k = 0; k < 8; k++) {
+        const a = k * Math.PI / 4, d = [Math.cos(a), Math.sin(a)];
+        if (d[1] > 0.1) continue; // never zip downward off-stage
+        const ex = f.x + d[0] * BEAM_DIST, ey = f.y + d[1] * BEAM_DIST;
+        const sc = Math.hypot(ex - tx, ey - ty);
+        if (sc < bs) { bs = sc; bestD = d; }
+      }
+      return bestD || [0, -1];
     }
     return [0, -1];
   }
@@ -830,6 +839,7 @@ const moves = {
     hitboxes: [
       { start: 7, end: 10, at: 'wTip', r: 6, dmg: 5, angle: 45, bkb: 2.6, kbg: 1.6, ...LIGHT },
       { start: 7, end: 10, at: 'wMid', r: 5, dmg: 4, angle: 45, bkb: 2.6, kbg: 1.5 },
+      { start: 7, end: 10, at: 'handF', r: 6, dmg: 3, angle: 45, bkb: 2.6, kbg: 1.3 },
     ],
   },
   ftilt: {
@@ -837,6 +847,7 @@ const moves = {
     hitboxes: [
       { start: 8, end: 10, at: 'wTip', r: 7, dmg: 10, angle: 38, bkb: 2.8, kbg: 2.5, ...LIGHT },
       { start: 8, end: 10, at: 'wMid', r: 6, dmg: 7, angle: 38, bkb: 2.6, kbg: 2.1 },
+      { start: 8, end: 10, at: 'handF', r: 6, dmg: 6, angle: 38, bkb: 2.6, kbg: 1.8 },
     ],
   },
   utilt: {
@@ -844,6 +855,7 @@ const moves = {
     hitboxes: [
       { start: 8, end: 12, at: 'wTip', r: 7, dmg: 9, angle: 88, bkb: 2.9, kbg: 2.2, ...LIGHT },
       { start: 8, end: 12, at: 'wMid', r: 6, dmg: 7, angle: 95, bkb: 2.7, kbg: 2.0 },
+      { start: 8, end: 12, at: 'handF', r: 6, dmg: 6, angle: 95, bkb: 2.7, kbg: 1.7 },
     ],
   },
   dtilt: {
@@ -851,6 +863,7 @@ const moves = {
     hitboxes: [
       { start: 7, end: 10, at: 'wTip', r: 6, dmg: 8, angle: 25, bkb: 2.6, kbg: 1.7, ...LIGHT },
       { start: 7, end: 10, at: 'wMid', r: 6, dmg: 6, angle: 30, bkb: 2.6, kbg: 1.5 },
+      { start: 7, end: 10, at: 'handF', r: 6, dmg: 5, angle: 30, bkb: 2.6, kbg: 1.3 },
     ],
   },
   dash: {
@@ -859,6 +872,7 @@ const moves = {
     hitboxes: [
       { start: 8, end: 14, at: 'wTip', r: 7, dmg: 10, angle: 40, bkb: 3.0, kbg: 2.2, ...LIGHT },
       { start: 8, end: 14, at: 'wMid', r: 6, dmg: 8, angle: 45, bkb: 2.9, kbg: 2.0 },
+      { start: 8, end: 14, at: 'handF', r: 6, dmg: 7, angle: 45, bkb: 2.9, kbg: 1.7 },
     ],
   },
 
@@ -870,6 +884,7 @@ const moves = {
     hitboxes: [
       { start: 13, end: 16, at: 'wTip', off: [0, -3], r: 9, dmg: 17, angle: 38, bkb: 3.4, kbg: 6.3, element: 'fire' },
       { start: 13, end: 16, at: 'wMid', r: 6, dmg: 12, angle: 40, bkb: 3.2, kbg: 5.0 },
+      { start: 13, end: 16, at: 'handF', r: 6, dmg: 11, angle: 40, bkb: 3.2, kbg: 4.2 },
     ],
   },
   ustrong: {
@@ -885,8 +900,10 @@ const moves = {
     hitboxes: [
       { start: 10, end: 13, at: 'wTip', r: 7, dmg: 13, angle: 30, bkb: 3.2, kbg: 5.4, ...LIGHT },
       { start: 10, end: 13, at: 'wMid', r: 6, dmg: 11, angle: 30, bkb: 3.1, kbg: 4.4 },
+      { start: 10, end: 13, at: 'handF', r: 6, dmg: 10, angle: 30, bkb: 3.1, kbg: 3.7 },
       { start: 18, end: 21, at: 'wTip', r: 7, dmg: 14, angle: 150, bkb: 3.3, kbg: 5.6, group: 1, ...LIGHT },
       { start: 18, end: 21, at: 'wMid', r: 6, dmg: 12, angle: 150, bkb: 3.2, kbg: 4.6, group: 1 },
+      { start: 18, end: 21, at: 'handF', r: 6, dmg: 11, angle: 150, bkb: 3.2, kbg: 3.9, group: 1 },
     ],
   },
 
@@ -902,6 +919,7 @@ const moves = {
     hitboxes: [
       { start: 7, end: 10, at: 'wTip', r: 7, dmg: 12, angle: 45, bkb: 2.9, kbg: 3.6, ...LIGHT },
       { start: 7, end: 10, at: 'wMid', r: 6, dmg: 8, angle: 50, bkb: 2.7, kbg: 2.6 },
+      { start: 7, end: 10, at: 'handF', r: 6, dmg: 7, angle: 50, bkb: 2.7, kbg: 2.2 },
     ],
   },
   bair: {
@@ -909,6 +927,7 @@ const moves = {
     hitboxes: [
       { start: 7, end: 11, at: 'wTip', r: 7, dmg: 12, angle: 145, bkb: 3.0, kbg: 4.3, ...LIGHT },
       { start: 7, end: 11, at: 'wMid', r: 6, dmg: 9, angle: 145, bkb: 2.8, kbg: 3.0 },
+      { start: 7, end: 11, at: 'handF', r: 6, dmg: 8, angle: 145, bkb: 2.8, kbg: 2.5 },
     ],
   },
   uair: {
@@ -916,6 +935,7 @@ const moves = {
     hitboxes: [
       { start: 6, end: 10, at: 'wTip', r: 7, dmg: 10, angle: 85, bkb: 2.7, kbg: 3.0, ...LIGHT },
       { start: 6, end: 10, at: 'wMid', r: 6, dmg: 7, angle: 90, bkb: 2.6, kbg: 2.6 },
+      { start: 6, end: 10, at: 'handF', r: 6, dmg: 6, angle: 90, bkb: 2.6, kbg: 2.2 },
     ],
   },
   dair: {
@@ -959,8 +979,8 @@ const moves = {
   },
   // BEAMSTEP — a straight 8-way zip as a streak of light.
   uspecial: {
-    anim: 'beamstep', total: 44, limit: 1, helpless: true, ledgeSnap: 9, noDrift: true, edgeSlide: true,
-    gravity: (t) => (t < 8 ? 0.1 : t < 22 ? 0 : 0.7),
+    anim: 'beamstep', total: 46, limit: 1, helpless: true, ledgeSnap: 9, noDrift: true, edgeSlide: true,
+    gravity: (t) => (t < 8 ? 0.1 : t < 24 ? 0 : 0.7),
     sfx: { 1: 'charge', 8: 'whoosh' },
     onStart(f) { f.vx *= 0.4; f.vy = Math.min(f.vy, 0) * 0.3; f.moveData.trail = []; },
     onFrame(f, w, t) {
@@ -975,18 +995,18 @@ const moves = {
       if (t === 8) {
         md.d = beamDir(f, w);
         if (Math.abs(md.d[0]) > 0.3) f.facing = sgn(md.d[0]);
-        f.intang = Math.max(f.intang, 14);
+        f.intang = Math.max(f.intang, 16);
         if (md.d[1] < -0.1) { f.leaveGround(); f.moveAir = true; }
         f.fx('lumen:burst', { x: 0, y: 20 });
       }
-      if (t >= 8 && t <= 21 && md.d) {
-        const sp = 7.2;
+      if (t >= 8 && t <= 23 && md.d) {
+        const sp = BEAM_SPEED;
         f.vx = md.d[0] * sp; f.vy = md.d[1] * sp;
         if (f.ground && f.vy > 0) f.vy = 0;
         md.trail.push([f.x, f.y - 20]);
         if (md.trail.length > 7) md.trail.shift();
       }
-      if (t === 22 && md.d) {
+      if (t === 24 && md.d) {
         f.vx = md.d[0] * 1.6; f.vy = Math.max(-2, md.d[1] * 1.6);
         md.trail = [];
         w.burst(f, { x: f.x, y: f.y - 20, r: 18, dmg: 5, angle: 80, bkb: 3.0, kbg: 2.0, element: 'light' });
@@ -1341,7 +1361,7 @@ export default {
     const m = f.move;
     if (!m || f.state !== 'attack' || m.name !== 'uspecial' || !f.moveData || !f.moveData.trail) return;
     const tr = f.moveData.trail;
-    if (tr.length < 1 || f.mf < 8 || f.mf > 22) return;
+    if (tr.length < 1 || f.mf < 8 || f.mf > 24) return;
     const pts = [...tr, [f.x, f.y - 20]];
     const c1 = flameHex(f, 'f'), c2 = flameHex(f, 'F'), c3 = flameHex(f, 'W');
     for (let i = 1; i < pts.length; i++) {

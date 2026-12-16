@@ -534,6 +534,7 @@ export class Fighter {
   startMove(name, opts = {}) {
     let m = this.char.moves[name];
     if (!m) { m = this.char.moves.jab; if (!m) return false; }
+    const slot = name; // the slot that was pressed (variants below may rename the move)
     // Optional airborne / grounded variants of a move.
     if (!this.ground && m.air && this.char.moves[m.air]) { name = m.air; m = this.char.moves[name]; }
     else if (this.ground && m.grounded && this.char.moves[m.grounded]) { name = m.grounded; m = this.char.moves[name]; }
@@ -548,6 +549,7 @@ export class Fighter {
         return false;
       }
       this.usedMoves[name] = (this.usedMoves[name] || 0) + 1;
+      if (slot !== name) this.usedMoves[slot] = Math.max(this.usedMoves[slot] || 0, this.usedMoves[name]);
     }
     this.move = m; this.mf = 0; this.charge = 0; this.chargeMult = 1;
     this.hitMemo = new Map(); this.hbPrev = new Map();

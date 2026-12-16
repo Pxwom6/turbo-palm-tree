@@ -62,4 +62,14 @@ export const MOVELISTS = {
       ['DOWN+SPECIAL', 'Flex', 'A pose that shrugs off weaker hits and builds Hype, ending in a double-biceps burst.'],
     ],
   },
+  pip: {
+    style: 'Small, slippery brawler. Slides everywhere, hits hard for his size, and has to get inside longer weapons.',
+    mechanic: 'CHILL: every ice hit adds a stack to that foe. At three stacks the next ice hit freezes them solid. Stacks melt after six seconds.',
+    specials: [
+      ['SPECIAL', 'Snowball', 'Hold to pack it bigger, release to lob it. Three sizes.'],
+      ['SIDE+SPECIAL', 'Belly Rocket', 'A long belly slide that can be cancelled into a jump or attack.'],
+      ['UP+SPECIAL', 'Ice Rocket', 'Rides a steerable icicle upward; it shatters at the top.'],
+      ['DOWN+SPECIAL', 'Cold Snap', 'A frosty burst worth two chill stacks. In the air: Icicle Drop, a plunging spike.'],
+    ],
+  },
 };
