@@ -52,7 +52,7 @@ const charCache = new Map();
 // caller can spread the work across frames (yielding progress 0..1).
 export function* bakeCharacterSteps(ch, palIdx = 0) {
   const key = ch.id + ':' + palIdx;
-  if (charCache.has(key)) { yield 1; return charCache.get(key); }
+  if (charCache.has(key)) { const hit = charCache.get(key); charCache.delete(key); charCache.set(key, hit); yield 1; return hit; }
   const palSrc = ch.palettes[palIdx] || ch.palettes[0];
   const pal = resolvedPalette({ ...palSrc });
   const R = prepRig(ch.rig);
@@ -83,6 +83,8 @@ export function* bakeCharacterSteps(ch, palIdx = 0) {
     icon: toCanvas(renderIcon(ch, palIdx)),
   };
   charCache.set(key, out);
+  // Keep only the most recently used bakes (each atlas is a few megabytes).
+  while (charCache.size > 8) charCache.delete(charCache.keys().next().value);
   yield 1;
   return out;
 }

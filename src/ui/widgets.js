@@ -157,7 +157,7 @@ export function drawWrapped(ctx, text, x, y, maxW, o = {}) {
 
 // ---------------------------------------------------------------------------
 // Stage art outside a match: a panning backdrop and cached thumbnails.
-import { getStageArt } from '../gfx/renderer.js';
+import { getStageArt, buildStageArt, disposeStageArt } from '../gfx/renderer.js';
 import { layerPlacement } from '../gfx/stagelayers.js';
 import { finalizeStage } from '../engine/stage.js';
 
@@ -166,8 +166,8 @@ function finalStage(def) { let s = stageCache.get(def.id); if (!s) { s = finaliz
 
 // Draw a stage's layers onto ctx (already scaled to logical pixels) with a
 // camera { x, y, zoom }. `frame` drives drift/bob.
-export function drawStageLayers(ctx, def, cam, frame, z = 'back', world = null) {
-  const art = getStageArt(def);
+export function drawStageLayers(ctx, def, cam, frame, z = 'back', world = null, artIn = null) {
+  const art = artIn || getStageArt(def);
   const st = finalStage(def);
   for (const L of art.layers) {
     if ((L.z || 'back') !== z) continue;
@@ -201,11 +201,18 @@ export function stageThumb(def) {
   const st = finalStage(def);
   const c = st.camera;
   const zoom = Math.max(VW / (c.r - c.l), VH / (c.b - c.t), 0.8);
-  drawStageBackdrop(bctx, def, { x: (c.l + c.r) / 2, y: Math.max(c.t + VH / 2 / zoom, Math.min(c.b - VH / 2 / zoom, -60)), zoom }, 0);
+  // Build the art just for this picture and release it straight away.
+  const art = buildStageArt(def);
+  const cam = { x: (c.l + c.r) / 2, y: Math.max(c.t + VH / 2 / zoom, Math.min(c.b - VH / 2 / zoom, -60)), zoom };
+  bctx.fillStyle = art.bg || '#101018'; bctx.fillRect(0, 0, VW, VH);
+  drawStageLayers(bctx, def, cam, 0, 'back', null, art);
+  drawStageLayers(bctx, def, cam, 0, 'front', null, art);
+  disposeStageArt(art);
   t = document.createElement('canvas'); t.width = 160; t.height = 90;
   const tctx = t.getContext('2d');
   tctx.imageSmoothingEnabled = true; tctx.imageSmoothingQuality = 'high';
   tctx.drawImage(big, 0, 0, 160, 90);
+  big.width = 0; big.height = 0;
   thumbs.set(def.id, t);
   return t;
 }

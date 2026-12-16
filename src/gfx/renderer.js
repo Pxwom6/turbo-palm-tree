@@ -15,23 +15,47 @@ export const VW = 640, VH = 360;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 
+// Stage art is big (several megapixels of canvases per stage), so only the
+// two most recently used stages stay in memory.
 const stageArtCache = new Map();
+const STAGE_ART_KEEP = 2;
+
+// Build a stage's art: run its art() and turn every pixel buffer into a canvas.
+// The pixel buffers themselves are dropped afterwards to halve the memory.
+export function buildStageArt(def) {
+  const art = def.art ? def.art(makeArtKit(def.seed || 7)) : { bg: '#182038', layers: [] };
+  for (const L of art.layers) {
+    if (L.frames) { L.canvases = L.frames.map(toCanvas); L.frames = null; }
+    else { L.canvas = toCanvas(L.buf); L.buf = null; }
+  }
+  // Named sprites the stage's draw() hook can place freely.
+  art.spriteCanvases = {};
+  for (const [name, sp] of Object.entries(art.sprites || {})) {
+    const frames = sp.frames || [sp];
+    art.spriteCanvases[name] = { canvases: frames.map(toCanvas), fps: sp.fps || 8, w: frames[0].w, h: frames[0].h };
+  }
+  art.sprites = null;
+  return art;
+}
+
+// Release the canvases of a stage's art right away (don't wait for the GC).
+export function disposeStageArt(art) {
+  if (!art) return;
+  const kill = (c) => { if (c) { c.width = 0; c.height = 0; } };
+  for (const L of art.layers) { kill(L.canvas); (L.canvases || []).forEach(kill); L.canvas = null; L.canvases = null; }
+  for (const sp of Object.values(art.spriteCanvases || {})) sp.canvases.forEach(kill);
+  art.layers = []; art.spriteCanvases = {};
+}
+
 export function getStageArt(def) {
   let a = stageArtCache.get(def.id);
-  if (!a) {
-    const art = def.art ? def.art(makeArtKit(def.seed || 7)) : { bg: '#182038', layers: [] };
-    for (const L of art.layers) {
-      if (L.frames) L.canvases = L.frames.map(toCanvas);
-      else L.canvas = toCanvas(L.buf);
-    }
-    // Named sprites the stage's draw() hook can place freely.
-    art.spriteCanvases = {};
-    for (const [name, sp] of Object.entries(art.sprites || {})) {
-      const frames = sp.frames || [sp];
-      art.spriteCanvases[name] = { canvases: frames.map(toCanvas), fps: sp.fps || 8, w: frames[0].w, h: frames[0].h };
-    }
-    a = art;
-    stageArtCache.set(def.id, a);
+  if (a) { stageArtCache.delete(def.id); stageArtCache.set(def.id, a); return a; }
+  a = buildStageArt(def);
+  stageArtCache.set(def.id, a);
+  while (stageArtCache.size > STAGE_ART_KEEP) {
+    const oldest = stageArtCache.keys().next().value;
+    disposeStageArt(stageArtCache.get(oldest));
+    stageArtCache.delete(oldest);
   }
   return a;
 }
