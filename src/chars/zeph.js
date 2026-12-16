@@ -950,20 +950,21 @@ const projectiles = {
       }
     },
     sprite: {
-      size: [24, 20], frames: 4, fps: 14,
+      size: [28, 22], frames: 4, fps: 14,
+      // A rolling wind scroll: a thick spiral that turns as it travels.
       draw(L, i) {
-        const ph = i * Math.PI / 2;
-        for (let k = 0; k < 3; k++) {
-          const r = 8 - k * 2.5;
-          for (let s = 0; s < 14; s++) {
-            const a = ph + k * 1.4 + s * 0.38;
-            const x = Math.cos(a) * r * 1.1, y = Math.sin(a) * r * 0.8;
-            L.px(x, y, s > 9 ? 'w' : k === 0 ? 'A' : 'a');
-          }
+        const ph = -i * Math.PI / 2;
+        let px = null, py = null;
+        for (let s = 0; s <= 30; s++) {
+          const a = ph + s * 0.36, r = 9 - s * 0.26;
+          const x = Math.cos(a) * r, y = Math.sin(a) * r * 0.8;
+          if (px !== null) L.line(px, py, x, y, s < 12 ? 'a' : s < 24 ? 'w' : 'a', s < 8 ? 2 : 1);
+          px = x; py = y;
         }
-        L.line(-10, 1, -5, 1, 'a', 1); L.line(-11, -3, -7, -3, 'A', 1);
+        L.line(-13, 3, -6, 3, 'a', 1); L.line(-12, -4, -7, -4, 'a', 1); L.line(-9, 7, -4, 7, 'w', 1);
+        L.px(4 - i, 9, 'w');
       },
-      outline: false,
+      outline: 'A',
     },
     onDeath: (p, w) => w.emit({ type: 'fx', name: 'zeph:puff', x: p.x, y: p.y, dir: p.facing, char: 'zeph', pal: p.pal }),
   },
@@ -1020,16 +1021,18 @@ const projectiles = {
 
 const fx = {
   swirl: {
-    size: [24, 24], frames: 6, fps: 15,
+    size: [26, 26], frames: 6, fps: 15, loop: false,
     draw(L, i) {
-      const r = 3 + i * 1.6;
-      for (let s = 0; s < 12; s++) {
-        const a = i * 0.6 + s * 0.42;
-        const rr = r - s * 0.25;
-        L.px(Math.cos(a) * rr, Math.sin(a) * rr, s < 4 ? 'w' : i < 4 ? 'a' : 'A');
+      const r0 = 3 + i * 1.7;
+      let px = null, py = null;
+      for (let s = 0; s <= 14; s++) {
+        const a = i * 0.7 + s * 0.42, r = r0 - s * 0.22;
+        const x = Math.cos(a) * r, y = Math.sin(a) * r;
+        if (px !== null && s > i) L.line(px, py, x, y, s < 5 ? 'w' : i < 4 ? 'a' : 'A', 1);
+        px = x; py = y;
       }
     },
-    outline: false, loop: false,
+    outline: false,
   },
   puff: {
     size: [26, 18], frames: 5, fps: 15,
@@ -1044,16 +1047,22 @@ const fx = {
     outline: false, loop: false,
   },
   burst: {
-    size: [46, 34], frames: 6, fps: 16,
+    size: [50, 36], frames: 6, fps: 16, loop: false,
     draw(L, i) {
-      const r = 5 + i * 3.4;
-      for (let s = 0; s < 22; s++) {
-        const a = s * (Math.PI * 2 / 22) + i * 0.25;
-        L.px(Math.cos(a) * r, Math.sin(a) * r * 0.7, i < 3 ? 'w' : 'a');
-        if (i < 4) L.px(Math.cos(a + 0.12) * (r - 2), Math.sin(a + 0.12) * (r - 2) * 0.7, 'A');
+      const r = 5 + i * 3.6;
+      for (let k = 0; k < 4; k++) {
+        const a0 = k * Math.PI / 2 + i * 0.3;
+        let px = null, py = null;
+        for (let s = 0; s <= 6; s++) {
+          const a = a0 + s * 0.2, rr = r - s * 0.35;
+          const x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.7;
+          if (px !== null) L.line(px, py, x, y, s < 3 && i < 4 ? 'w' : i < 4 ? 'a' : 'A', 1);
+          px = x; py = y;
+        }
       }
+      if (i < 2) L.disc(0, 0, 3 - i, 'w');
     },
-    outline: false, loop: false,
+    outline: false,
   },
   streak: {
     size: [16, 8], frames: 4, fps: 15,

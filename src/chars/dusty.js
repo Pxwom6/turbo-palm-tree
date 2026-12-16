@@ -1132,6 +1132,8 @@ const moves = {
   },
   click: {
     anim: 'click', total: 36, special: true,
+    // CPUs know to reload instead of dry-firing.
+    canUse: (f) => !f.cpu, fallback: 'reloadback',
     events: {
       6: (f) => { const m = muzzle(f); f.fx('dusty:click', { x: m[0] - 6, y: m[1] + 4 }); f.sfx('ping', 0.35); f.data.pipT = 90; },
     },
