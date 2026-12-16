@@ -258,7 +258,8 @@ it. `portraitBg: ['#top', '#bottom']` picks the backdrop. Check with `--portrait
 The CPU derives reach from hitbox data; specials need a hint in `move.ai`:
 `{ type:'projectile', range:[50,230] }`, `{ type:'rush', range:[30,110], recovery:'side' }`
 (also used to recover horizontally), `{ type:'recovery' }` (uspecial), `{ type:'counter' }`,
-`{ type:'trap', range }`, `{ type:'buff' }` (used when safe), `{ type:'grab' }`,
+`{ type:'trap', range }`, `{ type:'buff', want: (f, world) => bool }` (set-up moves, used when the
+opponent is far away; `want` says when it is worth it, e.g. ammo is low), `{ type:'grab' }`,
 `{ type:'attack' }` (plain hitbox move); add `air: true` if the special is good in the air.
 
 ## 10. Definition of done

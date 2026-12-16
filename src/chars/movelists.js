@@ -72,4 +72,14 @@ export const MOVELISTS = {
       ['DOWN+SPECIAL', 'Cold Snap', 'A frosty burst worth two chill stacks. In the air: Icicle Drop, a plunging spike.'],
     ],
   },
+  dusty: {
+    style: 'Mid-range gunslinger. Strong pokes, an armoured ball form, and a revolver that must be managed.',
+    mechanic: 'SIX CHAMBERS: every shot spends a round, and the sixth is a Deadeye slug that can end a stock. Only Reload Roll refills the cylinder.',
+    specials: [
+      ['SPECIAL', 'Quickdraw', 'A quick cork shot. Press again to fan the hammer. The last round is the Deadeye.'],
+      ['SIDE+SPECIAL', 'Tumble', 'Curls into an armoured ball and rolls through foes; bounces off shields.'],
+      ['UP+SPECIAL', 'Blast Hop', 'Drops dynamite and rides the bang upward inside his shell.'],
+      ['DOWN+SPECIAL', 'Reload Roll', 'An evasive roll that refills all six chambers if it finishes.'],
+    ],
+  },
 };

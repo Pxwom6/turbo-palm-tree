@@ -798,15 +798,28 @@ function beamDir(f, w) {
     if (!below && w.stage.ledges && w.stage.ledges.length) {
       let best = null, bd = Infinity;
       for (const l of w.stage.ledges) { const d = Math.abs(l.x - f.x) + Math.abs(l.y - f.y); if (d < bd) { bd = d; best = l; } }
-      // Of the eight directions, take the one whose end point lands nearest the ledge
-      // (slightly below and outside it, where the hands catch it).
+      // Of the eight directions, take the one whose (collision-clipped) end point lands
+      // nearest the spot just outside and below the ledge where the hands catch it.
       const tx = best.x + best.side * 6, ty = best.y + 14;
+      const hw = f.stats.w, hh = f.stats.h;
+      const blocked = (x, y) => {
+        for (const p of w.stage.platforms) {
+          if (p.type !== 'solid') continue;
+          if (x + hw > p.x && x - hw < p.x + p.w && y > p.y + 2 && y - hh < p.y + (p.h || 0)) return true;
+        }
+        return false;
+      };
       let bestD = null, bs = Infinity;
       for (let k = 0; k < 8; k++) {
         const a = k * Math.PI / 4, d = [Math.cos(a), Math.sin(a)];
         if (d[1] > 0.1) continue; // never zip downward off-stage
-        const ex = f.x + d[0] * BEAM_DIST, ey = f.y + d[1] * BEAM_DIST;
-        const sc = Math.hypot(ex - tx, ey - ty);
+        let ex = f.x, ey = f.y, sc = Infinity;
+        for (let s2 = 4; s2 <= BEAM_DIST; s2 += 4) {
+          const nx = f.x + d[0] * s2, ny = f.y + d[1] * s2;
+          if (blocked(nx, ny)) break;
+          ex = nx; ey = ny;
+          sc = Math.min(sc, Math.hypot(ex - tx, ey - ty)); // the ledge snap can catch it en route
+        }
         if (sc < bs) { bs = sc; bestD = d; }
       }
       return bestD || [0, -1];

@@ -877,7 +877,6 @@ const moves = {
   // STILL WATER (grounded) — held meditation that gathers Gale.
   dspecial: {
     anim: 'meditateIn', total: 10, air: 'plunge',
-    onEnd: (f) => { if (f.ground && f.state === 'attack') return; },
     events: { 9: (f) => { f.move = null; f.startMove('stillwater'); } },
   },
   stillwater: {
@@ -899,7 +898,7 @@ const moves = {
       } else if (t % 24 === 0) f.fx('zeph:mote', { x: 0, y: 46 });
     },
     hitboxes: [
-      { start: 0, end: 599, at: 'chest', r: 26, wind: [0.75, 0], dir: 'away', rehit: 2 },
+      { start: 0, end: 599, at: 'chest', r: 30, wind: [1.1, 0], dir: 'away', rehit: 2 },
     ],
   },
   stillout: { anim: 'meditateOut', total: 14, special: true },
@@ -937,8 +936,8 @@ function craneBurst(f, w) {
 // ---------------------------------------------------------------------------
 // Projectiles
 
-const GUST_CORE = { dmg: 3, angle: 45, bkb: 2.0, kbg: 0.8, element: 'wind', group: 1, r: 7 };
-const GUST_WIND = { wind: [1.15, 0.3], r: 15, group: 0, rehit: 3 };
+const GUST_CORE = { dmg: 3, angle: 45, bkb: 2.0, kbg: 0.8, element: 'wind', group: 1, r: 11 };
+const GUST_WIND = { wind: [0.95, 0], r: 15, group: 0, rehit: 3 };
 
 const projectiles = {
   gust: {
@@ -952,7 +951,7 @@ const projectiles = {
         if (t.dead || t.team === p.team) continue;
         if (p.hitMemo.has(t.id * 100 + 1)) continue;
         const c = t.center();
-        if (Math.abs(c[0] - p.x) < 14 && Math.abs(c[1] - p.y) < 22) { p.data.core = true; break; }
+        if (Math.abs(c[0] - p.x) < 30 && Math.abs(c[1] - p.y) < 24) { p.data.core = true; break; }
       }
     },
     sprite: {

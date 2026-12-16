@@ -1068,7 +1068,7 @@ const projectiles = {
       return 4 + (Math.floor(a / 20) % 2);
     },
     sprite: {
-      size: [22, 26], frames: 6, fps: 8, origin: [11, 21], outline: 'o',
+      size: [22, 30], frames: 6, fps: 8, origin: [11, 25], outline: 'o',
       draw(L, i) {
         if (i < 2) {
           // thistle seed: brown kernel with a white pappus tuft
@@ -1227,7 +1227,7 @@ const fx = {
     draw(L, i) {
       const r = [8, 12, 14, 15][i];
       for (let k = 0; k < 9; k++) {
-        const a = 100 + k * 20, d = dirv(a);
+        const a = -80 + k * 20, d = dirv(a);
         L.line(d[0] * (r - 4), d[1] * (r - 4), d[0] * r, d[1] * r, i < 3 ? 'u' : 'T', 1);
       }
     },

@@ -397,6 +397,9 @@ export function rotated(src, deg, cx, cy) {
 
 // Scale a buffer non-uniformly about an anchor (squash & stretch).
 export function squashed(src, sx, sy, ax, ay) {
+  // A scale of exactly 0 (e.g. midway through a flip from 1 to -1) would divide by zero.
+  if (Math.abs(sx) < 0.2) sx = sx < 0 ? -0.2 : 0.2;
+  if (Math.abs(sy) < 0.2) sy = sy < 0 ? -0.2 : 0.2;
   const out = new PixBuf(src.w, src.h);
   for (let y = 0; y < out.h; y++) for (let x = 0; x < out.w; x++) {
     const ux = Math.round(ax + (x - ax) / sx), uy = Math.round(ay + (y - ay) / sy);

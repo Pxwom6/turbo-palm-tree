@@ -1250,12 +1250,13 @@ function portrait(L) {
     for (const [x, y] of hit) px(x, y, k);
   };
 
-  // --- anchor behind the left shoulder
-  line(9, 25, 9, 39, 'r', 3);
-  line(4, 28, 14, 28, 'R', 2);
-  L.ring(9 - 24, 47 - 23, 2, 'Y');
-  line(10, 26, 10, 38, 'u', 1);
-
+  // --- anchor flukes peeking up behind the left shoulder
+  const arc = [[1, 26], [2, 29], [4, 31], [7, 32], [10, 31], [12, 29], [13, 26]];
+  for (let i = 0; i < arc.length - 1; i++) line(arc[i][0], arc[i][1], arc[i + 1][0], arc[i + 1][1], 'r', 2);
+  for (let i = 1; i < arc.length - 2; i++) line(arc[i][0], arc[i][1] - 1, arc[i + 1][0], arc[i + 1][1] - 1, 'u', 1);
+  poly([[0, 27], [1, 22], [4, 27]], 'r'); px(1, 23, 'u');
+  poly([[10, 27], [13, 22], [15, 27]], 'R');
+  line(7, 33, 7, 37, 'r', 3); px(6, 34, 'u');
   // --- coat & shoulders
   poly([[0, 47], [1, 41], [7, 37], [15, 35], [33, 35], [41, 37], [47, 41], [47, 47]], 'n');
   rim('n', 'm', 0, -1, 0, 24, 30, 47);
@@ -1299,7 +1300,7 @@ function portrait(L) {
   hl(27, 29, 22, 'G'); hl(28, 28, 21, 'G'); px(28, 23, 'G'); px(27, 21, 'W');
   px(32, 23, 'q'); px(32, 21, 'q'); px(30, 26, 'q'); px(31, 25, 'q'); px(25, 19, 'q');
   // nose cavity
-  px(24, 26, 'o'); px(25, 26, 'o'); px(23, 27, 'o'); px(24, 27, 'H'); px(25, 27, 'o'); px(26, 27, 'o'); px(24, 28, 'o'); px(25, 28, 'o');
+  hl(24, 25, 26, 'o'); hl(23, 26, 27, 'o'); hl(24, 25, 28, 'o'); px(23, 26, 'B'); px(26, 26, 'B');
   // cheekbone highlight
   hl(19, 21, 27, 'W'); px(30, 27, 'W');
   // teeth: upper row, gap, lower row
@@ -1310,26 +1311,33 @@ function portrait(L) {
   hl(20, 29, 34, 'B');
   px(17, 31, 'B'); px(32, 31, 'B');
 
-  // --- tricorn hat
-  ell(24, 10, 12, 7, 'h');
-  poly([[2, 7], [6, 12], [14, 15], [24, 16], [34, 15], [42, 12], [46, 6], [45, 14], [38, 18], [24, 19], [10, 18], [3, 14]], 'h');
-  rim('h', 'j', 0, -1, 0, 30, 0, 12);
-  rim('h', 'j', -1, 0, 0, 30, 0, 12);
-  rim('h', 'H', 0, 1);
-  // shadow band where the brim folds up
-  for (let x = 6; x <= 42; x++) { const y = 15 + Math.round(Math.sin((x - 6) / 36 * Math.PI) * 1.4); px(x, y, 'H'); }
-  // brass trim along the brim edge
-  line(2, 7, 6, 12, 'y'); line(46, 6, 42, 12, 'Y');
-  for (let x = 3; x <= 45; x++) { const y = 15 + Math.round(Math.sin((x - 3) / 42 * Math.PI) * 4) - (x < 8 ? (8 - x) : x > 40 ? (x - 40) : 0); px(x, y, x < 24 ? 'y' : 'Y'); }
-  // barnacles + weed
-  for (const [x, y, r] of [[16, 7, 1], [20, 9, 0], [31, 5, 1], [34, 8, 0]]) {
+  // --- tricorn hat: crown behind, two upturned brim panels meeting in a front point
+  ell(24, 8, 13, 6, 'h');
+  rim('h', 'j', 0, -1, 0, 30, 0, 14);
+  rim('h', 'j', -1, 0, 0, 30, 0, 14);
+  rim('h', 'H', 1, 0, 24, 47, 0, 14);
+  poly([[1, 4], [24, 12], [24, 20], [17, 18], [6, 13]], 'h');
+  poly([[47, 4], [24, 12], [24, 20], [31, 18], [42, 13]], 'H');
+  // light on the left panel, folds and seam
+  for (let x = 3; x <= 22; x++) { const y = Math.round(4 + (x - 1) * 8 / 23) + 1; px(x, y, 'j'); if (x > 8) px(x, y + 1, 'j'); }
+  line(24, 12, 24, 20, 'o');
+  for (let x = 30; x <= 44; x++) { const y = Math.round(4 + (47 - x) * 8 / 23) + 2; if ((x & 1) === 0) px(x, y, 'h'); }
+  // brass edging along the turned-up brim
+  line(1, 4, 24, 12, 'y'); line(24, 12, 47, 4, 'Y');
+  px(1, 4, 'W'); px(12, 8, 'W');
+  line(6, 13, 17, 18, 'H'); line(42, 13, 31, 18, 'o');
+  // barnacles on the crown + weed hanging from the brim
+  for (const [x, y, r] of [[15, 5, 1], [19, 7, 0], [30, 4, 1], [33, 6, 0]]) {
     if (r) { px(x, y, 'W'); px(x - 1, y, 'b'); px(x + 1, y, 'B'); px(x, y + 1, 'B'); px(x, y - 1, 'b'); }
     else { px(x, y, 'b'); px(x + 1, y + 1, 'B'); }
   }
-  line(40, 14, 41, 19, 'q'); px(42, 20, 'q'); px(39, 12, 'q');
+  line(40, 12, 41, 17, 'q'); px(42, 18, 'q'); px(41, 19, 'g');
 
   // brim shadow across the top of the skull
-  for (let x = 13; x <= 35; x++) for (let y = 19; y <= 20; y++) if (isK(x, y, 'b') || isK(x, y, 'W')) px(x, y, 'B');
+  for (let x = 11; x <= 37; x++) for (let y = 13; y <= 21; y++) {
+    const edge = 20 - Math.abs(x - 24) * 0.55;
+    if ((isK(x, y, 'b') || isK(x, y, 'W')) && y <= edge + 1) px(x, y, 'B');
+  }
 
   L.buf.outline(L.c('o'));
 }

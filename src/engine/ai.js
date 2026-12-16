@@ -173,6 +173,20 @@ export class CPU {
       return this.queue.length ? this.queue.shift() : out;
     }
 
+    // --- set-up moves (ai: { type: 'buff' }) -------------------------------
+    // Used when the opponent is far enough away to be safe. A move can say when
+    // it is worth using with ai.want(f, world); otherwise it is used sparingly.
+    if (f.ground && Math.abs(tgt.x - f.x) > 110) {
+      for (const k of ['dspecial', 'nspecial', 'sspecial']) {
+        const inf = this.info[k], mv = f.char.moves[k];
+        if (!inf || inf.type !== 'buff' || !mv) continue;
+        if (mv.canUse && !safeCanUse(mv, f, world)) continue;
+        let want = 0.12;
+        if (inf.hint.want) { try { want = inf.hint.want(f, world) ? 0.6 : 0; } catch (e) { want = 0; } }
+        if (this.rng.chance(want)) return this.useMove(k, sign(tgt.x - f.x) || f.facing);
+      }
+    }
+
     // --- offence ----------------------------------------------------------
     const pick = this.chooseAttack(world, tgt);
     if (pick && this.rng.chance(this.aggro + (pick.ko ? 0.3 : 0))) return this.useMove(pick.name, pick.dir, pick);
