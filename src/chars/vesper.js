@@ -1021,7 +1021,7 @@ const moves = {
       { start: 9, end: 12, at: 'wTip', r: 9, dmg: 2, angle: 70, bkb: 0, kbg: 0, noFlinch: true, hitlag: 0.6, ...DARK },
       { start: 9, end: 12, at: 'wMid', r: 6, dmg: 2, angle: 70, bkb: 0, kbg: 0, noFlinch: true, hitlag: 0.6, ...DARK },
     ],
-    ai: { type: 'attack', air: true },
+    ai: { type: 'attack', air: true, trigger: (f, w) => { const m = f.data && f.data.mark; return !!(m && markVictim(f, w) && (m.dealt >= 26 || (m.dealt >= 12 && m.t < 90))); } },
   },
   // ...and the detonation, used automatically while a mark is active.
   hexburst: {
@@ -1300,7 +1300,7 @@ export default {
     { w: '#55536a', m: '#2e2c3c', M: '#9a98ae', p: '#2a2838', P: '#17151f', q: '#4a475e', t: '#e8505e', T: '#8a1f30', f: '#dcdae6', F: '#9a98aa', g: '#cdd6ea', G: '#7d88a3', s: '#c9c3d6', S: '#8f88a3' },
   ],
   stats: {
-    weight: 78, walkSpeed: 1.0, runSpeed: 2.25, groundAccel: 0.36, airSpeed: 2.4, airAccel: 0.2,
+    weight: 86, walkSpeed: 1.0, runSpeed: 2.25, groundAccel: 0.36, airSpeed: 2.4, airAccel: 0.2,
     gravity: 0.24, fallSpeed: 3.4, fastFallSpeed: 5.4,
     jumpSpeed: 6.4, hopSpeed: 4.2, djumpSpeed: 4.7, jumps: 5,
     w: 6, h: 34, bodyR: 5.5, shieldR: 18, ledgeReach: [14, 36],

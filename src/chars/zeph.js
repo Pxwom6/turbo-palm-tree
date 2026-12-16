@@ -1193,7 +1193,7 @@ export default {
     { g: '#b48a9c', G: '#7c5a6e', h: '#e2bccb', c: '#4a2a3e', s: '#e3c34a', S: '#a0842a', y: '#fff08a', i: '#3e7a4a', I: '#285234', j: '#5fa86a', a: '#ffe7a8', A: '#e8b04a' },
   ],
   stats: {
-    weight: 92, walkSpeed: 1.0, runSpeed: 2.45, groundAccel: 0.36,
+    weight: 89, walkSpeed: 1.0, runSpeed: 2.45, groundAccel: 0.36,
     airSpeed: 2.45, airAccel: 0.2, gravity: 0.3, fallSpeed: 4.0, fastFallSpeed: 6.4,
     jumpSpeed: 7.0, hopSpeed: 4.6, djumpSpeed: 6.1, jumps: 3,
     w: 7, h: 46, bodyR: 6, shieldR: 23, grabRange: 18, ledgeReach: [12, 34],

@@ -265,6 +265,8 @@ The CPU derives reach from hitbox data; specials need a hint in `move.ai`:
 `{ type:'trap', range }`, `{ type:'buff', want: (f, world) => bool }` (set-up moves, used when the
 opponent is far away; `want` says when it is worth it, e.g. ammo is low), `{ type:'grab' }`,
 `{ type:'attack' }` (plain hitbox move); add `air: true` if the special is good in the air.
+A hint may carry `trigger: (f, world) => bool` — while true the CPU presses that special at once,
+whatever the range (detonate a mark, recall a projectile).
 Any hint may carry `want: (f, world) => bool` — the CPU only considers the move while it is true
 (e.g. plant a trap only while there is room for one).
 

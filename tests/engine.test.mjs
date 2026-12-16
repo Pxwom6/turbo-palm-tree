@@ -10,6 +10,7 @@ import { groundBelow } from '../src/engine/stage.js';
 import { makeArtKit } from '../src/gfx/stageart.js';
 import { renderPortrait } from '../src/gfx/portrait.js';
 import { jointsAt } from '../src/gfx/rig.js';
+import { MOVELISTS } from '../src/chars/movelists.js';
 
 const silence = console.warn; console.warn = () => {};
 const roster = await loadRoster(ROSTER_IDS);
@@ -30,12 +31,12 @@ function runCpuMatch(a, b, stage, seed, maxFrames, level = 7) {
   return w;
 }
 
-test('roster: at least 10 fighters load', () => {
-  assert.ok(roster.length >= 10, `only ${roster.length} fighters loaded: ${roster.map((c) => c.id)}`);
+test('roster: all twelve fighters load', () => {
+  assert.equal(roster.length, 12, `only ${roster.length} fighters loaded: ${roster.map((c) => c.id)}`);
 });
 
-test('stages: at least 8 stages load', () => {
-  assert.ok(stages.length >= 8, `only ${stages.length} stages loaded`);
+test('stages: all twelve stages load', () => {
+  assert.equal(stages.length, 12, `only ${stages.length} stages loaded`);
 });
 
 for (const ch of roster) {
@@ -43,6 +44,7 @@ for (const ch of roster) {
     for (const k of ['id', 'name', 'title', 'blurb']) assert.ok(ch[k], `missing ${k}`);
     assert.ok(ch.palettes.length >= 4, 'needs at least 3 alternate colours');
     assert.ok(ch.portrait, 'needs a hand-made portrait');
+    assert.ok(MOVELISTS[ch.id] && MOVELISTS[ch.id].specials.length === 4, 'needs a how-to-play move list');
     for (const slot of MOVE_SLOTS) {
       const m = ch.moves[slot];
       assert.ok(m, `missing move ${slot}`);

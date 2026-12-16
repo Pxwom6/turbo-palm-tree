@@ -173,6 +173,16 @@ export class CPU {
       return this.queue.length ? this.queue.shift() : out;
     }
 
+    // --- triggers: specials that want to be pressed right now ---------------
+    // ai.trigger(f, world) → true (detonate a mark, recall something, ...).
+    for (const k of ['dspecial', 'nspecial', 'sspecial']) {
+      const inf = this.info[k];
+      if (!inf || !inf.hint.trigger) continue;
+      let go = false;
+      try { go = !!inf.hint.trigger(f, world); } catch (e) { go = false; }
+      if (go && this.rng.chance(0.5)) return this.useMove(k, sign(tgt.x - f.x) || f.facing);
+    }
+
     // --- set-up moves (ai: { type: 'buff' }) -------------------------------
     // Used when the opponent is far enough away to be safe. A move can say when
     // it is worth using with ai.want(f, world); otherwise it is used sparingly.

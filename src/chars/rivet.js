@@ -726,8 +726,8 @@ const anims = {
 // SCRAP — the gadget resource.
 
 const SCRAP_MAX = 100;
-const COST = { rivet: 10, drone: 30, sic: 6, sentry: 40, mine: 20 };
-const REFUND = 9;
+const COST = { rivet: 10, drone: 36, sic: 6, sentry: 50, mine: 20 };
+const REFUND = 7;
 const scrapOf = (f) => (f && f.data && typeof f.data.scrap === 'number' ? f.data.scrap : 0);
 const has = (n) => (f) => scrapOf(f) >= n;
 function spend(f, n) {
@@ -1098,7 +1098,7 @@ const projectiles = {
   },
 
   drone: {
-    r: 6, life: 420, hp: GHP, collide: 'none', reflectable: false, blinkOut: 50,
+    r: 6, life: 330, hp: GHP, collide: 'none', reflectable: false, blinkOut: 50,
     data: { cd: 46, charge: 0, hits: 0, sic: 0 },
     onFrame(p, w) {
       const o = p.ownerFighter;
@@ -1174,7 +1174,7 @@ const projectiles = {
 
   zap: {
     r: 4, life: 36, collide: 'die',
-    hit: { dmg: 4, angle: 65, bkb: 2.3, kbg: 1.2, element: 'elec', hitlag: 0.8 },
+    hit: { dmg: 3, angle: 65, bkb: 2.1, kbg: 1.0, element: 'elec', hitlag: 0.8 },
     sprite: {
       size: [12, 12], frames: 3, fps: 20,
       draw(L, i) {
@@ -1191,7 +1191,7 @@ const projectiles = {
   },
 
   sentry: {
-    r: 7, life: 600, hp: GHP, gravity: 0.35, maxFall: 5, collide: 'stick', reflectable: false, blinkOut: 60,
+    r: 7, life: 480, hp: GHP, gravity: 0.35, maxFall: 5, collide: 'stick', reflectable: false, blinkOut: 60,
     data: { cd: 50, charge: 0, hits: 0, kicked: 0 },
     hit: null,
     onGround(p, w) {
@@ -1288,7 +1288,7 @@ const projectiles = {
 
   bolt: {
     r: 4, life: 96, collide: 'none',
-    hit: { dmg: 5, angle: 40, bkb: 2.6, kbg: 1.6, element: 'elec', hitlag: 0.8 },
+    hit: { dmg: 4, angle: 40, bkb: 2.4, kbg: 1.3, element: 'elec', hitlag: 0.8 },
     sprite: {
       size: [16, 8], frames: 2, fps: 12,
       draw(L, i) {
@@ -1499,7 +1499,7 @@ export default {
     { t: '#6c8f3c', T: '#43602a', u: '#a9c977', n: '#d9a441', N: '#94661e', m: '#ffd77e', e: '#ffffff', E: '#7dbbd6' },
   ],
   stats: {
-    weight: 104, walkSpeed: 1.05, runSpeed: 2.5, airSpeed: 1.9, airAccel: 0.15, gravity: 0.3, fallSpeed: 4.1,
+    weight: 100, walkSpeed: 1.05, runSpeed: 2.5, airSpeed: 1.9, airAccel: 0.15, gravity: 0.3, fallSpeed: 4.1,
     fastFallSpeed: 6.4, jumpSpeed: 7.1, hopSpeed: 4.7, djumpSpeed: 6.8, jumps: 2, w: 8, h: 30, bodyR: 7, shieldR: 19,
     grabRange: 14,
   },
@@ -1517,7 +1517,7 @@ export default {
   },
   onUpdate(f) {
     if (typeof f.data.scrap !== 'number') f.data.scrap = 60;
-    if (f.data.scrap < SCRAP_MAX) f.data.scrap = Math.min(SCRAP_MAX, f.data.scrap + 0.06);
+    if (f.data.scrap < SCRAP_MAX) f.data.scrap = Math.min(SCRAP_MAX, f.data.scrap + 0.04);
     if (f.data.gainT > 0) f.data.gainT--;
     if (f.data.spentT > 0) f.data.spentT--;
   },

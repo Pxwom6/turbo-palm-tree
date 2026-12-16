@@ -783,9 +783,9 @@ Object.assign(anims, attackAnims);
 // ---------------------------------------------------------------------------
 // Core Heat
 
-const HEAT_PER_PCT = 2.2;    // gauge gained per % taken (≈ 45 % to fill)
+const HEAT_PER_PCT = 1.6;    // gauge gained per % taken (≈ 62 % to fill)
 const STRONG_HEAT = 10;      // gauge gained when a strong attack lands
-const ERUPT_MULT = 1.3;
+const ERUPT_MULT = 1.25;
 
 function addHeat(f, w, n) {
   const d = f.data;
@@ -1392,7 +1392,7 @@ export default {
     { s: '#7f776b', S: '#56514a', D: '#36322f', i: '#aca392', m: '#c8642c', M: '#8a3a22', l: '#f0a040', p: '#ffd35a', y: '#e84a3a', g: '#ffc85a', G: '#e07a1a' },
   ],
   stats: {
-    weight: 130, walkSpeed: 0.85, runSpeed: 2.0, groundAccel: 0.3, friction: 0.34,
+    weight: 124, walkSpeed: 0.85, runSpeed: 2.0, groundAccel: 0.3, friction: 0.34,
     airSpeed: 1.6, airAccel: 0.11, airFriction: 0.035, gravity: 0.42, fallSpeed: 5.4, fastFallSpeed: 7.8,
     jumpSpeed: 7.9, hopSpeed: 5.0, djumpSpeed: 7.4, jumps: 2, jumpSquat: 6,
     w: 10, h: 40, bodyR: 9, shieldR: 27, landLag: 6, rollSpeed: 2.6, airDodgeSpeed: 3.6,

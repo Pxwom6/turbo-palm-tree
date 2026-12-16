@@ -1240,7 +1240,7 @@ const projectiles = {
   cork: {
     r: 3, life: 46, collide: 'die', blinkOut: 12,
     // Strong up close, fades with distance.
-    hit: (p) => ({ dmg: p.age < 18 ? 3 : 2, angle: 30, bkb: p.age < 18 ? 1.3 : 0.9, kbg: 0.5, hitlag: 0.7 }),
+    hit: (p) => ({ dmg: p.age < 18 ? 4 : 3, angle: 30, bkb: p.age < 18 ? 1.5 : 1.0, kbg: 0.5, hitlag: 0.7 }),
     onFrame: (p) => { if (p.age > 20) { p.vx *= 0.985; } },
     sprite: {
       size: [10, 7], frames: 2, fps: 20,
@@ -1555,7 +1555,7 @@ export default {
     { a: '#a7642d', A: '#6a3a1c', i: '#d9954f', s: '#c99c6c', S: '#8e623f', h: '#6e4a30', H: '#45301f', t: '#d6a63f', T: '#94711f', n: '#2f8d86', N: '#1c5955' },
   ],
   stats: {
-    weight: 98, walkSpeed: 1.1, runSpeed: 2.65, airSpeed: 1.95, gravity: 0.37, fallSpeed: 5.0, fastFallSpeed: 7.6,
+    weight: 101, walkSpeed: 1.1, runSpeed: 2.65, airSpeed: 1.95, gravity: 0.37, fallSpeed: 5.0, fastFallSpeed: 7.6,
     jumpSpeed: 7.3, hopSpeed: 4.8, djumpSpeed: 6.8, jumps: 2, w: 7, h: 30, bodyR: 6, shieldR: 18,
     ledgeReach: [10, 28],
   },
