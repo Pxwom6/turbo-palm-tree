@@ -312,12 +312,12 @@ const anims = {
   taunt: { // "Can't hear you!" — cups an ear to the crowd, then pumps a fist
     dur: 64, keys: [
       { t: 0, ...STAND },
-      { t: 8, ease: 'out', headFrame: 'grin', lean: -8, head: [-1, 0], armF: [150, 150], armB: [-60, 60], extra: { cape: -36, flap: 2, tail: 1 } },
-      { t: 22, lean: -10, armF: [152, 152], hip: [0, 1], extra: { cape: -40, flap: -2, tail: 0 } },
-      { t: 30, ease: 'in', headFrame: 'atk', head: [0, 0], lean: 2, armF: [95, 70], armB: [175, 5], hip: [0, -1], extra: { cape: -20, flap: 2, tail: 1 } },
-      { t: 36, armB: [168, 20], hip: [0, 0] },
-      { t: 42, ease: 'in', armB: [178, 2], hip: [0, -1], extra: { cape: -26, flap: -2 } },
-      { t: 48, armB: [168, 20], headFrame: 'grin' },
+      { t: 8, ease: 'out', headFrame: 'grin', lean: -8, head: [-1, 0], armF: [60, 40], armB: [150, 145], extra: { cape: -36, flap: 2, tail: 1 } },
+      { t: 22, lean: -10, armB: [152, 148], hip: [0, 1], extra: { cape: -40, flap: -2, tail: 0 } },
+      { t: 30, ease: 'in', headFrame: 'atk', head: [0, 0], lean: 0, armF: [122, 22], armB: [-40, 60], hip: [0, -1], extra: { cape: -20, flap: 2, tail: 1 } },
+      { t: 36, armF: [112, 40], hip: [0, 0] },
+      { t: 42, ease: 'in', armF: [124, 18], hip: [0, -1], extra: { cape: -26, flap: -2 } },
+      { t: 48, armF: [112, 40], headFrame: 'grin' },
       { t: 64, ease: 'io', ...STAND },
     ],
   },
@@ -767,6 +767,7 @@ const moves = {
 
   fstrong: { // double axe handle
     anim: 'fstrong', total: 56, charge: { frame: 10, max: 60, mult: 0.4 }, sfx: { 14: 'swingL' },
+    armor: [{ start: 4, end: 15, heavy: 4.5 }],
     events: { 18: (f) => { f.fx('oso:quake', { x: 24, y: 0 }); f.world.emit({ type: 'shake', amt: 3 }); } },
     hitboxes: [
       { start: 16, end: 19, at: 'handF', r: 9, dmg: 18, angle: 40, bkb: 3.5, kbg: 6.3 },
@@ -775,6 +776,7 @@ const moves = {
   },
   ustrong: { // sky heave
     anim: 'ustrong', total: 50, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 11: 'swingL' },
+    armor: [{ start: 3, end: 11, heavy: 4.5 }],
     hitboxes: [
       { start: 12, end: 16, at: 'handF', r: 9, dmg: 16, angle: 88, bkb: 3.4, kbg: 5.8 },
       { start: 12, end: 16, at: 'handB', r: 8, dmg: 15, angle: 88, bkb: 3.3, kbg: 5.4 },
@@ -824,13 +826,14 @@ const moves = {
       { start: 7, end: 11, at: 'handB', r: 8, dmg: 8, angle: 85, bkb: 2.7, kbg: 2.8 },
     ],
   },
-  dair: { // elbow drop
+  dair: { // elbow drop: a showman's hang at the top, then he plummets
     anim: 'dair', total: 44, landLag: 16, autocancel: [5, 32], sfx: { 9: 'swingL' },
-    vel: [{ f: 11, vy: -2.5 }],
+    gravity: (t) => (t < 9 ? 0.15 : 1.2),
+    vel: [{ f: 1, vy: 0.6 }, { f: 9, vy: -5.5 }],
     hitboxes: [
-      { start: 11, end: 13, at: 'elF', r: 7, dmg: 13, angle: 275, bkb: 2.4, kbg: 3.8 },
+      { start: 9, end: 13, at: 'elF', r: 7, dmg: 13, angle: 275, bkb: 2.4, kbg: 3.8 },
       { start: 14, end: 26, at: 'elF', r: 7, dmg: 8, angle: 70, bkb: 2.5, kbg: 2.0 },
-      { start: 11, end: 26, at: 'chest', r: 8, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
+      { start: 9, end: 26, at: 'hip', r: 9, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
     ],
   },
 
@@ -941,11 +944,21 @@ const moves = {
 
   // TOP-ROPE DIVE — leap, showboat at the apex, crash down as a body press.
   uspecial: {
-    anim: 'dive', total: 96, limit: 1, helpless: true, ledgeSnap: 8, drift: 0.6,
+    anim: 'dive', total: 96, limit: 1, helpless: true, ledgeSnap: 8, noDrift: true,
     gravity: (t) => (t < 6 ? 0 : t < 38 ? 0.6 : 0),
     sfx: { 5: 'jump', 36: 'whoosh' },
     vel: [{ f: 6, vx: 2.2, vy: 7.8 }, { from: 38, to: 95, vy: -6.4 }],
     events: { 6: (f) => { f.moveAir = true; f.fx('dustLand', { x: 0, y: 0 }); } },
+    onStart(f) { if (Math.abs(f.inp.x) > 0.3) f.facing = f.inp.x > 0 ? 1 : -1; },
+    onFrame(f, w, t) {
+      // steerable leap: the dive bends toward the held direction
+      if (t >= 6 && Math.abs(f.inp.x) > 0.3) {
+        const want = f.inp.x * (t >= 38 ? 2.6 : 2.4);
+        const k = t >= 38 ? 0.22 : 0.1;
+        f.vx = f.vx < want ? Math.min(want, f.vx + k) : Math.max(want, f.vx - k);
+      }
+      if (t >= 38 && t % 5 === 0) f.fx('dust', { x: 0, y: 30, dir: -f.facing });
+    },
     onLand(f, w) {
       if (f.mf >= 30) {
         w.burst(f, { x: f.x, y: f.y - 6, r: 28, dmg: 8, angle: 70, bkb: 3.2, kbg: 3.4 });

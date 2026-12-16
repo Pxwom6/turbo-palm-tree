@@ -524,13 +524,13 @@ Object.assign(anims, {
     ],
   },
   fstrong: {
-    dur: 56, keys: [
+    dur: 52, keys: [
       { t: 0, ...STAND },
-      { t: 10, ease: 'out', headFrame: 'atk', lean: -16, hip: [-3, -1], armF: [200, 20], weapon: -15, armB: [60, 40], extra: { curl: 0.15, wave: 0, bloom: 18, pad: -14, skirt: 0.3 } },
-      { t: 14, armF: [215, 10], extra: { wave: 2 } },
-      { t: 17, ease: 'in', lean: 22, hip: [5, -3], armF: [80, 2], weapon: 2, armB: [-60, 40], legF: { to: [10, 0] }, legB: { to: [-6, 0] }, extra: { curl: 0, wave: 5, bloom: -18, pad: 14, skirt: 0.6 } },
-      { t: 20, armF: [92, 0], weapon: 2, extra: { wave: 8 } },
-      { t: 30, lean: 20, armF: [86, 6], extra: { wave: 10 } },
+      { t: 9, ease: 'out', headFrame: 'atk', lean: -16, hip: [-3, -1], armF: [200, 20], weapon: -15, armB: [60, 40], extra: { curl: 0.15, wave: 0, bloom: 18, pad: -14, skirt: 0.3 } },
+      { t: 12, armF: [215, 10], extra: { wave: 2 } },
+      { t: 15, ease: 'in', lean: 22, hip: [5, -3], armF: [80, 2], weapon: 2, armB: [-60, 40], legF: { to: [10, 0] }, legB: { to: [-6, 0] }, extra: { curl: 0, wave: 5, bloom: -18, pad: 14, skirt: 0.6 } },
+      { t: 18, armF: [92, 0], weapon: 2, extra: { wave: 8 } },
+      { t: 28, lean: 20, armF: [86, 6], extra: { wave: 10 } },
       { t: 56, ease: 'io', ...STAND },
     ],
   },
@@ -727,18 +727,18 @@ const moves = {
     ],
   },
   ftilt: {
-    anim: 'ftilt', total: 38, sfx: { 8: 'swingM' }, trail: TRAIL(8, 15),
+    anim: 'ftilt', total: 35, sfx: { 8: 'swingM' }, trail: TRAIL(8, 15),
     hitboxes: [
-      { start: 10, end: 12, at: 'wTip', r: 6, dmg: 10, angle: 36, bkb: 2.8, kbg: 2.5, ...PLANT },
-      { start: 10, end: 12, at: 'wMid', r: 5, dmg: 6, angle: 40, bkb: 2.4, kbg: 1.6 },
-      { start: 10, end: 12, at: 'handF', r: 5, dmg: 5, angle: 40, bkb: 2.2, kbg: 1.4 },
+      { start: 10, end: 12, at: 'wTip', r: 7, dmg: 11, angle: 36, bkb: 2.8, kbg: 2.5, ...PLANT },
+      { start: 10, end: 12, at: 'wMid', r: 6, dmg: 8, angle: 40, bkb: 2.5, kbg: 1.8 },
+      { start: 10, end: 12, at: 'handF', r: 6, dmg: 7, angle: 40, bkb: 2.4, kbg: 1.6 },
     ],
   },
   utilt: {
     anim: 'utilt', total: 36, sfx: { 7: 'swingM' }, trail: TRAIL(7, 16),
     hitboxes: [
       { start: 9, end: 15, at: 'wTip', r: 7, dmg: 9, angle: 84, bkb: 2.9, kbg: 2.2, ...PLANT },
-      { start: 9, end: 15, at: 'wMid', r: 6, dmg: 6, angle: 88, bkb: 2.7, kbg: 1.8 },
+      { start: 9, end: 15, at: 'wMid', r: 6, dmg: 7, angle: 88, bkb: 2.7, kbg: 1.9 },
     ],
   },
   dtilt: {
@@ -757,12 +757,12 @@ const moves = {
     ],
   },
   fstrong: {
-    anim: 'fstrong', total: 56, charge: { frame: 10, max: 60, mult: 0.4 }, sfx: { 14: 'swingL' }, trail: TRAIL(15, 22),
-    events: { 18: (f) => { f.fx('thistle:crack', { x: 46, y: 18 }); f.sfx('zap', 0.4); } },
+    anim: 'fstrong', total: 52, charge: { frame: 9, max: 60, mult: 0.4 }, sfx: { 12: 'swingL' }, trail: TRAIL(13, 20),
+    events: { 16: (f) => { f.fx('thistle:crack', { x: 46, y: 18 }); f.sfx('zap', 0.4); } },
     hitboxes: [
-      { start: 17, end: 19, at: 'wTip', r: 8, dmg: 17, angle: 38, bkb: 3.4, kbg: 6.3, ...PLANT, sfx: 'hitSlashL' },
-      { start: 17, end: 19, at: 'wMid', r: 6, dmg: 11, angle: 45, bkb: 3.0, kbg: 4.4 },
-      { start: 17, end: 19, at: 'handF', r: 5, dmg: 9, angle: 45, bkb: 3.0, kbg: 3.8 },
+      { start: 15, end: 17, at: 'wTip', r: 8, dmg: 17, angle: 38, bkb: 3.4, kbg: 6.3, ...PLANT, sfx: 'hitSlashL' },
+      { start: 15, end: 17, at: 'wMid', r: 7, dmg: 14, angle: 40, bkb: 3.2, kbg: 5.6 },
+      { start: 15, end: 17, at: 'handF', r: 6, dmg: 12, angle: 42, bkb: 3.1, kbg: 5.0 },
     ],
   },
   ustrong: {
@@ -777,42 +777,42 @@ const moves = {
     anim: 'dstrong', total: 52, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 10: 'swingM', 18: 'swingL' }, trail: TRAIL(10, 26),
     hitboxes: [
       { start: 12, end: 15, at: 'wTip', r: 7, dmg: 14, angle: 28, bkb: 3.2, kbg: 5.2, ...PLANT },
-      { start: 12, end: 15, at: 'wMid', r: 6, dmg: 10, angle: 30, bkb: 3.0, kbg: 4.0 },
+      { start: 12, end: 15, at: 'wMid', r: 6, dmg: 12, angle: 30, bkb: 3.1, kbg: 4.8 },
       { start: 20, end: 23, at: 'wTip', r: 7, dmg: 15, angle: 150, bkb: 3.3, kbg: 5.5, ...PLANT },
-      { start: 20, end: 23, at: 'wMid', r: 6, dmg: 11, angle: 150, bkb: 3.0, kbg: 4.2 },
+      { start: 20, end: 23, at: 'wMid', r: 6, dmg: 12, angle: 150, bkb: 3.1, kbg: 4.9 },
     ],
   },
 
   nair: {
-    anim: 'nair', total: 36, landLag: 8, autocancel: [4, 28], sfx: { 6: 'whoosh', 14: 'swingS' },
+    anim: 'nair', total: 33, landLag: 7, autocancel: [4, 28], sfx: { 6: 'whoosh', 14: 'swingS' },
     hitboxes: [
       { start: 7, end: 13, at: 'hip', r: 13, dmg: 5, angle: 60, bkb: 2.0, kbg: 0.8, group: 0, ...PLANT },
-      { start: 15, end: 22, at: 'hip', r: 13, dmg: 6, angle: 45, bkb: 2.7, kbg: 2.4, group: 1, dir: 'away', ...PLANT },
+      { start: 15, end: 22, at: 'hip', r: 14, dmg: 7, angle: 45, bkb: 2.8, kbg: 2.6, group: 1, dir: 'away', ...PLANT },
     ],
   },
   fair: {
-    anim: 'fair', total: 36, landLag: 11, autocancel: [4, 24], sfx: { 7: 'swingM' }, trail: TRAIL(7, 14),
+    anim: 'fair', total: 32, landLag: 10, autocancel: [4, 24], sfx: { 7: 'swingM' }, trail: TRAIL(7, 14),
     hitboxes: [
       { start: 9, end: 12, at: 'wTip', r: 7, dmg: 11, angle: 40, bkb: 2.9, kbg: 3.4, ...PLANT },
-      { start: 9, end: 12, at: 'wMid', r: 5, dmg: 7, angle: 45, bkb: 2.6, kbg: 2.2 },
+      { start: 9, end: 12, at: 'wMid', r: 6, dmg: 9, angle: 45, bkb: 2.7, kbg: 2.5 },
     ],
   },
   bair: {
-    anim: 'bair', total: 34, landLag: 11, autocancel: [4, 22], sfx: { 7: 'swingL' }, trail: TRAIL(7, 15),
+    anim: 'bair', total: 32, landLag: 10, autocancel: [4, 22], sfx: { 7: 'swingL' }, trail: TRAIL(7, 15),
     hitboxes: [
       { start: 9, end: 13, at: 'wTip', r: 7, dmg: 12, angle: 145, bkb: 3.0, kbg: 4.5, ...PLANT },
-      { start: 9, end: 13, at: 'wMid', r: 5, dmg: 8, angle: 145, bkb: 2.7, kbg: 2.6 },
+      { start: 9, end: 13, at: 'wMid', r: 6, dmg: 9, angle: 145, bkb: 2.8, kbg: 3.0 },
     ],
   },
   uair: {
-    anim: 'uair', total: 34, landLag: 8, autocancel: [3, 22], sfx: { 6: 'swingM' }, trail: TRAIL(6, 16),
+    anim: 'uair', total: 30, landLag: 7, autocancel: [3, 22], sfx: { 6: 'swingM' }, trail: TRAIL(6, 16),
     hitboxes: [
-      { start: 8, end: 15, at: 'wTip', r: 7, dmg: 9, angle: 82, bkb: 2.7, kbg: 2.8, ...PLANT },
-      { start: 8, end: 15, at: 'wMid', r: 6, dmg: 6, angle: 84, bkb: 2.5, kbg: 2.0 },
+      { start: 8, end: 15, at: 'wTip', r: 7, dmg: 10, angle: 82, bkb: 2.8, kbg: 3.4, ...PLANT },
+      { start: 8, end: 15, at: 'wMid', r: 6, dmg: 8, angle: 84, bkb: 2.5, kbg: 2.0 },
     ],
   },
   dair: {
-    anim: 'dair', total: 44, landLag: 15, autocancel: [5, 34], sfx: { 9: 'swingM' },
+    anim: 'dair', total: 40, landLag: 14, autocancel: [5, 34], sfx: { 9: 'swingM' },
     events: { 11: (f) => f.fx('thistle:thorns', { x: 0, y: 12 }) },
     hitboxes: [
       { start: 11, end: 13, at: 'hip', off: [0, -12], r: 10, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8, ...POISON(160) },
@@ -1328,8 +1328,8 @@ export default {
     { o: '#14182b', p: '#e6e2f4', P: '#a39cc4', q: '#ffffff', g: '#3d8f8a', G: '#245e63', l: '#7cc8b8', m: '#2a6a74', M: '#1a4452', n: '#4ea0a0', y: '#d0c0ff', Y: '#9a86e0', e: '#ff7ae0', k: '#2a1240' },
   ],
   stats: {
-    weight: 92, walkSpeed: 1.0, runSpeed: 2.3, groundAccel: 0.36, airSpeed: 1.85, airAccel: 0.14,
-    gravity: 0.26, fallSpeed: 3.7, fastFallSpeed: 6.2, jumpSpeed: 7.0, hopSpeed: 4.6, djumpSpeed: 6.6,
+    weight: 94, walkSpeed: 1.0, runSpeed: 2.3, groundAccel: 0.36, airSpeed: 1.85, airAccel: 0.14,
+    gravity: 0.27, fallSpeed: 3.8, fastFallSpeed: 6.3, jumpSpeed: 7.0, hopSpeed: 4.6, djumpSpeed: 6.6,
     jumps: 2, w: 7, h: 38, bodyR: 6, grabRange: 30,
   },
   rig,

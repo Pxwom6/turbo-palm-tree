@@ -428,9 +428,9 @@ const anims = {
   },
   win: {
     loop: true, dur: 48, step: 6, keys: [
-      { t: 0, ...STAND, headFrame: 'smile', hip: [0, 4], lean: -2, legF: [8, -24], legB: [-10, -14], armF: [160, 14], weapon: 10, armB: [-50, 60], ...W(1, -20, -10, -2) },
-      { t: 24, ease: 'io', hip: [0, 7], armF: [168, 8], ...W(1, 25, -4, -1) },
-      { t: 48, ease: 'io', hip: [0, 4], armF: [160, 14], ...W(1, -20, -10, -2) },
+      { t: 0, ...STAND, headFrame: 'smile', hip: [0, 4], lean: -2, legF: [8, -24], legB: [-10, -14], armF: [118, 30], weapon: 20, armB: [-50, 60], ...W(1, -20, -10, -2) },
+      { t: 24, ease: 'io', hip: [0, 7], armF: [128, 24], weapon: 40, ...W(1, 25, -4, -1) },
+      { t: 48, ease: 'io', hip: [0, 4], armF: [118, 30], weapon: 20, ...W(1, -20, -10, -2) },
     ],
   },
   lose: {
@@ -444,9 +444,9 @@ const anims = {
     dur: 70, keys: [
       { t: 0, ...STAND },
       { t: 10, ease: 'out', headFrame: 'smile', lean: -4, armF: [120, 30], weapon: 20, armB: [-60, 60], ...W(1, -40, -14, 1) },
-      { t: 22, ease: 'io', armF: [170, 10], weapon: 0, ...W(1, 0, -6, 0) },
-      { t: 34, ease: 'io', armF: [120, 30], weapon: 40, ...W(1, -40, -14, 1) },
-      { t: 46, ease: 'io', armF: [170, 10], weapon: 0, ...W(1, 0, -6, 0) },
+      { t: 22, ease: 'io', armF: [138, 20], weapon: -40, ...W(1, 0, -6, 0) },
+      { t: 34, ease: 'io', armF: [120, 30], weapon: 60, ...W(1, -40, -14, 1) },
+      { t: 46, ease: 'io', armF: [138, 20], weapon: -40, ...W(1, 0, -6, 0) },
       { t: 70, ease: 'io', ...STAND },
     ],
   },
@@ -1035,7 +1035,7 @@ const moves = {
 
 const projectiles = {
   dust: {
-    r: 11, life: 150, hp: 2, collide: 'none', pierce: true, reflectable: true,
+    r: 13, life: 150, hp: 2, collide: 'none', pierce: true, reflectable: true,
     hit: (p) => (p.data.fading ? null : { dmg: 1, angle: 80, fixed: 1.6, rehit: 20, hitlag: 0.4, element: 'light', effect: { type: 'slow', dur: 110 } }),
     onFrame: (p) => {
       p.vx *= 0.975;
@@ -1049,11 +1049,11 @@ const projectiles = {
       return b % 4;
     },
     sprite: {
-      size: [30, 26], frames: 8, fps: 8, outline: false,
+      size: [38, 32], frames: 8, fps: 8, outline: false,
       draw(L, i) {
         const fade = i >= 6 ? 2 : i >= 4 ? 1 : 0;
         const ph = (i % 4) * 1.57;
-        const puffs = [[-6, 0, 5.5], [0, 3, 6.5], [6, -1, 5.5], [-1, -4, 5], [3, 5, 3.5]];
+        const puffs = [[-8, 0, 6.5], [0, 4, 8], [8, -1, 6.5], [-1, -5, 6], [4, 7, 4.5], [-6, 6, 3.5]];
         if (fade < 2) {
           for (const [x, y, r] of puffs) L.disc(x + Math.round(Math.sin(ph + x) * 0.8), y, r - fade * 1.5, fade ? 'm' : 'w');
           for (const [x, y, r] of puffs) L.disc(x - 1, y + 1, (r - fade * 1.5) * 0.6, fade ? 'w' : 'M');
@@ -1360,14 +1360,14 @@ export default {
     if (m.t < 90 && Math.floor(m.t / 4) % 2) return;
     const pal = f.char.palettes[f.pal] || f.char.palettes[0];
     const fr = f.world.frame;
-    const cx = Math.round(v.x), cy = Math.round(v.y - v.stats.h - 11 + Math.sin(fr / 12) * 1.5);
+    const cx = Math.round(v.x), cy = Math.round(v.y - v.stats.h - 27 + Math.sin(fr / 12) * 1.5);
     const k = hexPower(f);
     // dark backing
-    R.rect(cx - 5, cy - 5, 11, 11, pal.o, 0.35);
+    R.rect(cx - 6, cy - 6, 13, 13, pal.o, 0.35);
     // rotating ring of dots
     for (let i = 0; i < 10; i++) {
       const a = i * 0.628 + fr * 0.05;
-      const x = Math.round(cx + Math.cos(a) * 5), y = Math.round(cy + Math.sin(a) * 5);
+      const x = Math.round(cx + Math.cos(a) * 6), y = Math.round(cy + Math.sin(a) * 6);
       R.rect(x, y, 1, 1, i % 5 === 0 ? pal.W : (k > 0.5 ? pal.g : pal.t), 0.95);
     }
     // crescent

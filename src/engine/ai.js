@@ -246,6 +246,8 @@ export class CPU {
     out.x = sign(inward - f.x) || dir;
     const dy = f.y - best.y;                        // positive = below the ledge
     const dist = Math.abs(best.x - f.x);
+    // Keep steering upward through a direction-steered up special.
+    if (f.state === 'attack' && f.move && f.move.name === 'uspecial' && dy > 0) out.y = -1;
     if (f.state !== 'air' && f.state !== 'helpless') return out;
     if (f.state === 'helpless') return out;
     const upInf = this.info.uspecial, sideInf = this.info.sspecial;

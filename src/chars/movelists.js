@@ -32,4 +32,14 @@ export const MOVELISTS = {
       ['DOWN+SPECIAL', 'Shadow Decoy', 'Place a decoy; press again to swap with it.'],
     ],
   },
+  vesper: {
+    style: 'Floaty aerial trickster with five jumps. Light hits, superb off-stage game, but she is launched early.',
+    mechanic: 'HEX MARK: brand a foe with a moon sigil, pile on damage, then detonate it from anywhere. The more you dealt, the bigger the blast.',
+    specials: [
+      ['SPECIAL', 'Lullaby Dust', 'A lingering moondust cloud that chips and slows.'],
+      ['SIDE+SPECIAL', 'Flutter Dive', 'A steerable swoop. On hit she flutters back and can act again.'],
+      ['UP+SPECIAL', 'Moonrise', 'Dissolves into moths and reappears in any of eight directions.'],
+      ['DOWN+SPECIAL', 'Hex Mark', 'Brand a foe at close range; press again to detonate the mark.'],
+    ],
+  },
 };

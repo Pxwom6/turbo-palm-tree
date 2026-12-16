@@ -2,10 +2,19 @@
 // hazards toggle, random. Starts the match and routes to results.
 
 import {
-  UI, VW, VH, drawText, panel, backdrop, header, footer, hintKeys, drawWrapped, wrapIdx,
+  UI, VW, VH, drawText, textWidth, panel, backdrop, header, footer, hintKeys, drawWrapped, wrapIdx,
   stageThumb, hasThumb,
 } from './widgets.js';
 import { logical } from './app.js';
+
+// Shorten a label to fit: drop a leading THE, then trailing words.
+function fitLabel(t, maxW) {
+  if (textWidth(t) <= maxW) return t;
+  t = t.replace(/^THE /, '');
+  const words = t.split(' ');
+  while (words.length > 1 && textWidth(words.join(' ')) > maxW) words.pop();
+  return words.join(' ');
+}
 
 const TW = 104, TH = 58, GX = 112, GY = 70, COLS = 4;
 
@@ -82,7 +91,7 @@ export class StageSelectScene {
         } else drawText(ctx, '...', x + w / 2, y + h / 2 - 4, { align: 'center', color: UI.dim });
         if (!sel) { ctx.fillStyle = 'rgba(10,10,20,0.35)'; ctx.fillRect(x, y, w, h); }
         ctx.fillStyle = 'rgba(10,10,20,0.75)'; ctx.fillRect(x, y + h - 11, w, 11);
-        drawText(ctx, st.name.toUpperCase(), x + 3, y + h - 9, { color: sel ? UI.gold : '#ffffff' });
+        drawText(ctx, fitLabel(st.name.toUpperCase(), w - 6), x + 3, y + h - 9, { color: sel ? UI.gold : '#ffffff' });
       } else {
         drawText(ctx, '?', x + w / 2, y + 12, { scale: 4, align: 'center', color: UI.gold });
         drawText(ctx, 'RANDOM', x + w / 2, y + h - 12, { align: 'center', color: '#ffffff' });

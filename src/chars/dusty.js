@@ -12,9 +12,9 @@ const MAX_AMMO = 6;
 
 const palette = {
   o: '#2a1a1f', // outline (dark plum-brown)
-  s: '#d9ae80', S: '#a3714d', c: '#f3e4c0', // hide (skin) / shade / cream highlight
+  s: '#cf9a73', S: '#93603f', c: '#f3e4c0', // hide (skin) / shade / cream highlight
   a: '#c57b52', A: '#87473a', i: '#eab183', // shell: terracotta / shade / highlight
-  h: '#cdb88b', H: '#8e7552', // sun-bleached hat / shade (highlight = c)
+  h: '#e6d6ae', H: '#a38d66', // sun-bleached hat / shade (highlight = c)
   t: '#4e9a92', T: '#2c615f', // faded teal poncho stripe
   C: '#c4ac85', // cream poncho shade
   n: '#cc3a3c', N: '#86222d', // neckerchief
@@ -27,70 +27,79 @@ const palette = {
 // Head (15 x 12, facing right). The hat is a separate extra so it can tip,
 // fly and spin; the ears are re-stamped over the crown so they poke through.
 
-const EAR_ROWS = 5;
+const EAR_ROWS = 4;
+const HAT_ROW = 3; // head row under hat row 0
 const head = {
-  at: [4, 11],
+  at: [4, 13],
   frames: {
     idle: [
-      '...cs....s.....',
-      '..scsS..sS.....',
-      '..scsS.ssS.....',
-      '..scsS.ssS.....',
-      '..sssSsssS.....',
-      '.sssssssssS....',
-      '.ssssssssssS...',
-      'SssssssssssssS.',
-      'SsssssSeeSsccss',
-      'SSsssssssssssse',
-      '.SSssssSSSSSSS.',
-      '..SSSSS........',
+      '..cs.....cs......',
+      '.scsS...scsS.....',
+      '.scsS...scsS.....',
+      '.scsS...sSsS.....',
+      '.sssS...ssS......',
+      '..ssS..sss.......',
+      '..sssssssss......',
+      '.sssssssssss.....',
+      '.ssssssssssss....',
+      'Sssssssssssssc...',
+      'SsssssSeeSssccccS',
+      'SSsssssssssssssse',
+      '.SSssssSSoSSSSSS.',
+      '..SSSSS..........',
     ],
     atk: [
-      '...cs....s.....',
-      '..scsS..sS.....',
-      '..scsS.ssS.....',
-      '..scsS.ssS.....',
-      '..sssSsssS.....',
-      '.sssssssssS....',
-      '.ssssssssssS...',
-      'SssssssoosssS..',
-      'SsssssSewSsccss',
-      'SSsssssssssssse',
-      '.SSssssSoooSSS.',
-      '..SSSSS........',
+      '..cs.....cs......',
+      '.scsS...scsS.....',
+      '.scsS...scsS.....',
+      '.scsS...sSsS.....',
+      '.sssS...ssS......',
+      '..ssS..sss.......',
+      '..sssssssss......',
+      '.sssssssssss.....',
+      '.ssssssssssss....',
+      'Sssssssssssssc...',
+      'SsssssSewsssccccS',
+      'SSsssssssssssssse',
+      '.SSssssSoooSSSSS.',
+      '..SSSSS..........',
     ],
     hurt: [
-      '..cs......s....',
-      '.scsS....sS....',
-      '.scsS...ssS....',
-      '..scsS.ssS.....',
-      '..sssSsssS.....',
-      '.sssssssssS....',
-      '.ssssssssssS...',
-      'SsssssoSsssssS.',
-      'SssssssoSsccss.',
-      'SSsssssoSssssse',
-      '.SSsssSoooSSS..',
-      '..SSSSSSoo.....',
+      '.cs.......cs.....',
+      'scsS....scsS.....',
+      'scsS....scsS.....',
+      '.scsS...sSsS.....',
+      '.sssS...ssS......',
+      '..ssS..sss.......',
+      '..sssssssss......',
+      '.sssssssssss.....',
+      '.ssssssssssss....',
+      'Sssssssssssssc...',
+      'SssssSoooSsccccS.',
+      'SSsssssssssssssse',
+      '.SSsssSooooSSSS..',
+      '..SSSSSoo........',
     ],
     blink: [
-      '...cs....s.....',
-      '..scsS..sS.....',
-      '..scsS.ssS.....',
-      '..scsS.ssS.....',
-      '..sssSsssS.....',
-      '.sssssssssS....',
-      '.ssssssssssS...',
-      'SssssssssssssS.',
-      'SsssssSSSSsccss',
-      'SSsssssssssssse',
-      '.SSssssSSSSSSS.',
-      '..SSSSS........',
+      '..cs.....cs......',
+      '.scsS...scsS.....',
+      '.scsS...scsS.....',
+      '.scsS...sSsS.....',
+      '.sssS...ssS......',
+      '..ssS..sss.......',
+      '..sssssssss......',
+      '.sssssssssss.....',
+      '.ssssssssssss....',
+      'Sssssssssssssc...',
+      'SsssssSSSSssccccS',
+      'SSsssssssssssssse',
+      '.SSssssSSoSSSSSS.',
+      '..SSSSS..........',
     ],
   },
 };
 
-// Hat grids (16 wide). Column 7 sits over head column 5, row 0 over head row 2.
+// Hat grids (16 wide). Column 7 sits over head column 5, row 0 over head row HAT_ROW.
 const HATS = [
   [ // 0: on the head
     '......hhh.......',
@@ -134,13 +143,13 @@ const torso = {
   hip: [4, 7], neck: [4, 0], shF: [6, 2], shB: [3, 2], lgF: [5, 7], lgB: [3, 7],
   grid: [
     '...nnnnN..',
-    '..cnnnnnc.',
-    '.cccnNNccc',
-    '.ttttttNtt',
-    'cccccccccc',
-    'CnnnnnnnnC',
-    'cccccccccc',
-    'tCtCtCtCtC',
+    '..tnnnnnt.',
+    '.ttcnNNctt',
+    '.cccccNccc',
+    'tttttttttt',
+    'TnnnnnnnnT',
+    'tttttttttt',
+    'cTcTcTcTcT',
   ],
 };
 
@@ -228,7 +237,7 @@ function hatOrigin(j, p) {
   const hv = ex.hat || [0, 0, 0];
   const flip = !!p.headFlip;
   const hx = j.headAt[0] + (flip ? -1 : 1) * (5 - head.at[0]) + hv[0] * (flip ? -1 : 1);
-  const hy = j.headAt[1] + (head.at[1] - 2) + hv[1];
+  const hy = j.headAt[1] + (head.at[1] - HAT_ROW) + hv[1];
   return { hx, hy, frame: Math.max(0, Math.min(HATS.length - 1, Math.round(hv[2] || 0))), flip, hv };
 }
 
@@ -285,22 +294,28 @@ function drawGun(L, hx, hy, ang, p) {
   ln(-1.5, -2.5, -1.5, -2.5, 'L', 1);
   // frame + hammer
   ln(-1, 2, 2, 2, 'Y', 2);
-  ln(-2, 3, -2, 3, 'Y', 1);
-  // barrel
-  ln(3, 2.5, 8, 2.5, 'y', 2);
-  ln(3, 3, 8, 3, 'w', 1);
-  ln(8.5, 2, 8.5, 3, 'Y', 2);
-  // cylinder
-  const C = P(2.2, 2.2);
-  L.disc(Math.round(C[0]), Math.round(C[1]), 2, 'Y');
-  L.px(C[0] + nx * 0.6 - dx * 0.5, C[1] + ny * 0.6 - dy * 0.5, 'y');
-  L.px(C[0] + nx * 1.2 + dx * 0.5, C[1] + ny * 1.2 + dy * 0.5, 'w');
+  ln(-2, 3.5, -2, 3.5, 'Y', 1);
+  // stubby toy barrel with a flared muzzle
+  ln(3, 2.5, 7, 2.5, 'y', 3);
+  ln(3, 1.5, 7, 1.5, 'Y', 1);
+  ln(4, 3.5, 5.5, 3.5, 'w', 1);
+  ln(8, 1, 8, 4, 'Y', 2);
+  ln(8, 3, 8, 3.5, 'y', 1);
+  // fat six-chamber cylinder
+  const C = P(2, 2.5);
+  const cx = Math.round(C[0]), cy = Math.round(C[1]);
+  L.disc(cx, cy, 2.5, 'y');
+  L.px(cx, cy, 'Y');
+  L.px(cx + Math.round(nx * 1.5), cy + Math.round(ny * 1.5), 'L');
+  L.px(cx - Math.round(nx * 1.5), cy - Math.round(ny * 1.5), 'L');
+  L.px(cx + Math.round(dx * 1.5), cy + Math.round(dy * 1.5), 'Y');
+  L.px(cx - Math.round(dx * 1.5 - nx), cy - Math.round(dy * 1.5 - ny), 'w');
   // trigger guard
   ln(1, 0, 2, 0.5, 'Y', 1);
   // cork in the muzzle
   if (ex.cork === undefined || ex.cork > 0.5) {
-    ln(9.5, 2.5, 10.5, 2.5, 'h', 2);
-    const K = P(10.5, 3); L.px(K[0], K[1], 'c');
+    ln(9, 2.5, 10, 2.5, 'S', 2);
+    const K = P(9.5, 3.5); L.px(K[0], K[1], 'c');
   }
 }
 
@@ -332,7 +347,7 @@ const BALL_R = 9;
 const rig = {
   hipH: 11,
   torso, head,
-  armF: { len: [4, 4], w: [3, 3], col: ['s', 's'], sh: ['S', 'S'], hi: ['c', null], hand: { d: 3, col: 's', sh: 'S' } },
+  armF: { len: [4, 4], w: [3, 3], col: ['t', 's'], sh: ['T', 'S'], hi: [null, null], hand: { d: 3, col: 's', sh: 'S' } },
   legF: { len: [5, 5], w: [4, 3], col: ['s', 'l'], sh: ['S', 'L'], foot: { len: 4, d: 3, col: 'l', sh: 'L' } },
   weapon: { hand: 'F', len: 10, rest: 20, draw: drawGun },
   extras: [
@@ -426,16 +441,16 @@ const anims = {
   },
   jump: {
     loop: true, dur: 16, step: 8, keys: [
-      { t: 0, ...AIR, legF: [60, -100], legB: [10, -70], armF: [140, 20], armB: [-70, 40], extra: { ...EX0, tail: -120 } },
-      { t: 8, legF: [55, -95], legB: [6, -65], armF: [135, 24], extra: { tail: -112 } },
-      { t: 16, legF: [60, -100], legB: [10, -70], armF: [140, 20], extra: { tail: -120 } },
+      { t: 0, ...AIR, legF: [60, -100], legB: [10, -70], armF: [100, 30], weapon: 10, armB: [-70, 40], extra: { ...EX0, tail: -120 } },
+      { t: 8, legF: [55, -95], legB: [6, -65], armF: [96, 34], extra: { tail: -112 } },
+      { t: 16, legF: [60, -100], legB: [10, -70], armF: [100, 30], extra: { tail: -120 } },
     ],
   },
   fall: {
     loop: true, dur: 16, step: 8, keys: [
-      { t: 0, ...AIR, lean: 0, legF: [20, -30], legB: [-20, -20], armF: [120, 30], armB: [-120, -20], extra: { ...EX0, tail: -20, hat: [0, 1, 1] } },
-      { t: 8, armF: [126, 28], armB: [-126, -22], extra: { tail: -14, hat: [0, 2, 1] } },
-      { t: 16, armF: [120, 30], armB: [-120, -20], extra: { tail: -20, hat: [0, 1, 1] } },
+      { t: 0, ...AIR, lean: 0, legF: [20, -30], legB: [-20, -20], armF: [70, 50], weapon: 30, armB: [-120, -20], extra: { ...EX0, tail: -20, hat: [0, 1, 1] } },
+      { t: 8, armF: [76, 48], armB: [-126, -22], extra: { tail: -14, hat: [0, 2, 1] } },
+      { t: 16, armF: [70, 50], armB: [-120, -20], extra: { tail: -20, hat: [0, 1, 1] } },
     ],
   },
   // Double jump: a quick curl-and-pop.

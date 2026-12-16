@@ -82,19 +82,18 @@ const head = {
 // Torso: slate feathered shoulders, white bib, indigo robe with a saffron
 // over-robe draped diagonally and a saffron sash at the waist.
 const torso = {
-  hip: [5, 11], neck: [4, 0], shF: [6, 2], shB: [3, 2], lgF: [6, 11], lgB: [3, 11],
+  hip: [5, 10], neck: [4, 0], shF: [6, 2], shB: [3, 2], lgF: [6, 10], lgB: [3, 10],
   grid: [
     '...gwg....',
-    '..Ggwwgg..',
-    '.hggwwgsy.',
-    '.ggiwsssy.',
-    '.Giissyii.',
-    '.Giissyij.',
-    '.Iissyiij.',
-    '.Isssiiij.',
-    '.SSssssyy.',
+    '..hgwwg...',
+    '.yshgwwgi.',
+    '.ysswwiij.',
+    '.Sssyiiij.',
+    '.SSsyiiij.',
+    '.ISssyiij.',
+    '.IIiSsyij.',
+    '.SSsssyyy.',
     '.IIiiiiij.',
-    '..IIiiij..',
     '..IIiiij..',
   ],
 };
@@ -107,10 +106,10 @@ function drawNeck(L, j, p) {
   const a = [j.neck[0], j.neck[1] - 1], b = [j.headAt[0], j.headAt[1] + 1];
   const dx = b[0] - a[0], dy = b[1] - a[1];
   const dist = Math.hypot(dx, dy);
-  const slack = Math.max(0, Math.min(1, 1.25 - dist / 16));
+  const slack = Math.max(0, Math.min(1, 1.45 - dist / 17));
   const flip = p.headFlip ? -1 : 1;
-  const p1 = [a[0] + dx * 0.15 + 3.5 * slack * flip, a[1] + dy * 0.35];
-  const p2 = [b[0] - dx * 0.2 - 4 * slack * flip, b[1] - dy * 0.35];
+  const p1 = [a[0] + dx * 0.1 + 6 * slack * flip, a[1] + dy * 0.45];
+  const p2 = [b[0] - dx * 0.3 - 7 * slack * flip, b[1] - dy * 0.25];
   const pts = [];
   const n = 10;
   for (let i = 0; i <= n; i++) {
@@ -122,7 +121,7 @@ function drawNeck(L, j, p) {
   }
   for (let i = 0; i < n; i++) {
     const t = i / n;
-    L.taper(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 'g', t < 0.3 ? 4 : 3, 3);
+    L.taper(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 'g', t < 0.3 ? 5 : 4, t < 0.25 ? 4 : 3);
   }
   // white throat along the front edge, with dark streaks
   for (let i = 1; i < n; i++) {
@@ -131,9 +130,10 @@ function drawNeck(L, j, p) {
     const m = Math.hypot(tx, ty) || 1;
     let nx = ty / m, ny = -tx / m; // right-hand normal
     if (nx * flip < 0) { nx = -nx; ny = -ny; }
-    L.px(q[0] + nx * 0.9, q[1] + ny * 0.9, i % 3 === 1 && i < n - 2 ? 'G' : 'w');
+    L.px(q[0] + nx * 1.2, q[1] + ny * 1.2, 'w');
+    L.px(q[0] + nx * 0.4, q[1] + ny * 0.4, (i === 3 || i === 6) ? 'G' : 'w');
   }
-  L.shade('g', 'G', null);
+  L.shade('g', 'G', 'h');
 }
 
 // Dark crest plume swept back from the crown.
@@ -149,14 +149,15 @@ function drawPlume(L, j, p) {
     L.taper(x0, y0, mx, my, 'c', d0, 1);
     L.line(mx, my, ex, ey, 'c', 1);
   };
-  feather(11, -6, -14, 2);
-  feather(8, 8, -10, 2);
+  feather(12, -4, -18, 3);
+  feather(9, 10, -12, 2);
 }
 
 // Saffron sash ends streaming from the back of the waist.
 function drawSash(L, j, p) {
   const sv = (p.extra && p.extra.sash) || [-65, 0];
   const base = sv[0], ph = sv[1] || 0;
+  L.disc(j.hip[0] - 4 + Math.sin((j.lean || 0) * D2R) * 3, j.hip[1] + 3, 1, 's');
   const ls = Math.sin((j.lean || 0) * D2R);
   const x0 = j.hip[0] - 4 + ls * 3, y0 = j.hip[1] + 3;
   const ribbon = (len, da, k, col) => {
@@ -165,12 +166,12 @@ function drawSash(L, j, p) {
     for (let i = 0; i < 4; i++) {
       const a = (base + da + Math.sin(ph + i * 1.1 + k) * (8 + i * 5)) * D2R;
       const nx = x + Math.sin(a) * seg, ny = y - Math.cos(a) * seg;
-      L.taper(x, y, nx, ny, col, i < 2 ? 3 : 2, i < 3 ? 2 : 1);
+      L.taper(x, y, nx, ny, col, 2, i < 3 ? 2 : 1);
       x = nx; y = ny;
     }
   };
-  ribbon(10, 14, 1.7, 'S');
-  ribbon(14, 0, 0, 's');
+  ribbon(9, 16, 1.7, 'S');
+  ribbon(12, 0, 0, 's');
   L.shade('s', 'S', 'y');
 }
 
@@ -179,7 +180,7 @@ function drawSkirt(L, j) {
   const hip = j.hip;
   const ls = Math.sin((j.lean || 0) * D2R);
   const hem = (k) => {
-    const x = hip[0] + (k[0] - hip[0]) * 0.95, y = Math.min(hip[1] - 6, hip[1] + (k[1] - hip[1]) * 0.95);
+    const x = hip[0] + (k[0] - hip[0]) * 0.6, y = Math.min(hip[1] - 5, hip[1] + (k[1] - hip[1]) * 0.6);
     return [x, y];
   };
   let f = hem(j.kneeF), b = hem(j.kneeB);
@@ -198,12 +199,12 @@ function drawSkirt(L, j) {
 // Rig
 
 const rig = {
-  hipH: 20,
+  hipH: 22,
   torso, head,
   armF: { len: [6, 6], w: [4, 3], col: ['i', 'i'], sh: ['I', 'I'], hi: ['j', null], hand: { d: 3, col: 'g', sh: 'G' } },
   armB: { len: [6, 6], w: [4, 3], col: ['I', 'I'], sh: [null, null], hi: [null, null], hand: { d: 3, col: 'G' } },
-  legF: { len: [11, 10], w: [3, 2], col: ['g', 'b'], sh: ['G', 'B'], hi: [null, null], foot: { len: 5, d: 2, col: 'b', sh: 'B' } },
-  legB: { len: [11, 10], w: [3, 2], col: ['G', 'B'], sh: [null, null], hi: [null, null], foot: { len: 5, d: 2, col: 'B' } },
+  legF: { len: [11, 10], w: [3, 2], col: ['g', 'b'], sh: ['G', 'B'], hi: [null, null], foot: { len: 5, d: 1, col: 'b', sh: 'B' } },
+  legB: { len: [11, 10], w: [3, 2], col: ['G', 'B'], sh: [null, null], hi: [null, null], foot: { len: 5, d: 1, col: 'B' } },
   weapon: {
     hand: 'F', len: 22, rest: 85,
     // A long bo staff gripped a third of the way along: 22 px ahead of the
@@ -233,7 +234,7 @@ const rig = {
     armF: [10, 80], armB: [-15, 40],
     legF: { to: [4, 0] }, legB: { to: [-4, 0] },
     weapon: 85,
-    extra: { sash: [-65, 0], plume: -100, grip: 11 },
+    extra: { sash: [-35, 0], plume: -100, grip: 11 },
   },
 };
 
@@ -246,11 +247,11 @@ const sa = (a0, a1, abs) => ({ armF: [a0, a1], weapon: abs - a0 - a1 });
 const STAND = {
   hip: [0, -1], lean: 4, head: [3, 8], headFrame: 'idle', headFlip: false, rot: 0,
   armF: [10, 80], armB: [-15, 40], legF: { to: [4, 0] }, legB: { to: [-4, 0] },
-  weapon: 85, extra: { sash: [-65, 0], plume: -100, grip: 11 },
+  weapon: 85, extra: { sash: [-35, 0], plume: -100, grip: 11 },
 };
 const AIR = {
   hip: [0, 1], lean: 8, head: [5, 6], headFrame: 'idle', headFlip: false, rot: 0,
-  ...sa(55, 35, 95), armB: [-70, 30], legF: [-20, -15], legB: [-38, -10],
+  ...sa(55, 35, 95), armB: [-70, 30], legF: [-40, -10], legB: [-58, -4],
   extra: { sash: [-120, 0], plume: -95, grip: 11 },
 };
 const CROUCH = {
@@ -263,17 +264,17 @@ const anims = {
   idle: {
     loop: true, dur: 80, step: 8, keys: [
       { t: 0, ...STAND },
-      { t: 40, ease: 'io', hip: [0, -2], head: [3, 7], armF: [12, 80], armB: [-13, 44], extra: { sash: [-58, 2.4], plume: -96 } },
-      { t: 80, ease: 'io', ...STAND, extra: { sash: [-65, 6.28], plume: -100, grip: 11 } },
+      { t: 40, ease: 'io', hip: [0, -2], head: [3, 7], armF: [12, 80], armB: [-13, 44], extra: { sash: [-28, 2.4], plume: -96 } },
+      { t: 80, ease: 'io', ...STAND, extra: { sash: [-35, 6.28], plume: -100, grip: 11 } },
     ],
   },
   walk: {
     loop: true, dur: 48, step: 6, keys: [
       { t: 0, ...STAND, legF: { to: [7, 0] }, legB: { to: [-7, 0] }, hip: [0, -2], head: [4, 7], armB: [5, 40] },
-      { t: 12, legF: { to: [0, 0] }, legB: { to: [1, 5] }, hip: [0, -1], head: [3, 8], armB: [-5, 40], extra: { sash: [-62, 1.5] } },
-      { t: 24, legF: { to: [-7, 0] }, legB: { to: [7, 0] }, hip: [0, -2], head: [4, 7], armB: [-25, 40], extra: { sash: [-66, 3.1] } },
-      { t: 36, legF: { to: [1, 5] }, legB: { to: [0, 0] }, hip: [0, -1], head: [3, 8], armB: [-10, 40], extra: { sash: [-62, 4.7] } },
-      { t: 48, legF: { to: [7, 0] }, legB: { to: [-7, 0] }, hip: [0, -2], head: [4, 7], armB: [5, 40], extra: { sash: [-65, 6.28] } },
+      { t: 12, legF: { to: [0, 0] }, legB: { to: [1, 5] }, hip: [0, -1], head: [3, 8], armB: [-5, 40], extra: { sash: [-40, 1.5] } },
+      { t: 24, legF: { to: [-7, 0] }, legB: { to: [7, 0] }, hip: [0, -2], head: [4, 7], armB: [-25, 40], extra: { sash: [-44, 3.1] } },
+      { t: 36, legF: { to: [1, 5] }, legB: { to: [0, 0] }, hip: [0, -1], head: [3, 8], armB: [-10, 40], extra: { sash: [-40, 4.7] } },
+      { t: 48, legF: { to: [7, 0] }, legB: { to: [-7, 0] }, hip: [0, -2], head: [4, 7], armB: [5, 40], extra: { sash: [-35, 6.28] } },
     ],
   },
   run: {
@@ -300,9 +301,9 @@ const anims = {
   },
   fall: {
     loop: true, dur: 24, step: 6, keys: [
-      { t: 0, ...AIR, armB: [-110, -20], extra: { sash: [-160, 0], plume: -150, grip: 11 } },
-      { t: 12, armB: [-118, -25], legF: [-16, -18], extra: { sash: [-165, 3.1], plume: -155 } },
-      { t: 24, armB: [-110, -20], legF: [-20, -15], extra: { sash: [-160, 6.28], plume: -150 } },
+      { t: 0, ...AIR, armB: [-110, -20], extra: { sash: [-160, 0], plume: -125, grip: 11 } },
+      { t: 12, armB: [-118, -25], legF: [-36, -14], extra: { sash: [-165, 3.1], plume: -130 } },
+      { t: 24, armB: [-110, -20], legF: [-40, -10], extra: { sash: [-160, 6.28], plume: -125 } },
     ],
   },
   // Wing-beat jump: arms sweep down, legs trail.
@@ -312,6 +313,26 @@ const anims = {
       { t: 6, ease: 'in', armB: [-20, 10], ...sa(40, 40, 95), legF: [-25, -10], legB: [-40, -5], sy: 0.94, extra: { sash: [-120, 2] } },
       { t: 12, sy: 1, armB: [-60, 30], extra: { sash: [-130, 3.5] } },
       { t: 20, ease: 'io', ...AIR },
+    ],
+  },
+  jumpsquat: {
+    dur: 4, keys: [
+      { t: 0, ...STAND },
+      { t: 4, ease: 'out', hip: [0, -6], lean: 14, head: [5, 5], ...sa(20, 70, 160), armB: [-50, 40], legF: { to: [4, 0] }, legB: { to: [-4, 0] }, extra: { sash: [-20, 1] } },
+    ],
+  },
+  land: {
+    dur: 8, keys: [
+      { t: 0, ...STAND, hip: [0, -7], lean: 16, head: [6, 4], ...sa(30, 60, 150), armB: [-60, 30], sx: 1.06, sy: 0.94, extra: { sash: [-10, 0], plume: -70, grip: 11 } },
+      { t: 8, ease: 'out', ...STAND, sx: 1, sy: 1 },
+    ],
+  },
+  spotdodge: {
+    dur: 22, keys: [
+      { t: 0, ...STAND },
+      { t: 4, ease: 'out', lean: -14, hip: [-2, -2], head: [-3, 6], headFrame: 'calm', ...sa(20, 70, 170), armB: [-40, 30], extra: { sash: [-80, 2], plume: -120 } },
+      { t: 16, lean: -12 },
+      { t: 22, ease: 'io', ...STAND },
     ],
   },
   shield: {
@@ -431,9 +452,10 @@ const anims = {
   dtilt: {
     dur: 28, keys: [
       { t: 0, ...STAND },
-      { t: 3, ease: 'out', headFrame: 'atk', ...CROUCH, ...sa(-30, 60, 40) },
-      { t: 6, ease: 'in', hip: [5, -11], lean: 34, head: [9, 0], ...sa(70, 12, 94), legF: { to: [14, 0] }, legB: { to: [-10, 0] }, extra: { sash: [-90, 1.5] } },
-      { t: 12, hip: [6, -11], ...sa(76, 10, 96) },
+      { t: 3, ease: 'out', headFrame: 'atk', ...CROUCH, ...sa(-50, -10, -115), armB: [30, 40], extra: { grip: 14 } },
+      { t: 5, ease: 'in', hip: [3, -11], lean: 30, head: [8, 1], ...sa(20, 0, 62), legF: { to: [12, 0] }, legB: { to: [-9, 0] } },
+      { t: 7, hip: [5, -11], lean: 34, head: [9, 0], ...sa(72, 10, 100), extra: { sash: [-90, 1.5] } },
+      { t: 12, hip: [6, -11], ...sa(80, 10, 108) },
       { t: 28, ease: 'io', ...STAND },
     ],
   },
@@ -541,9 +563,9 @@ const anims = {
   nspecial: {
     dur: 38, keys: [
       { t: 0, ...STAND },
-      { t: 9, ease: 'out', headFrame: 'atk', lean: -8, hip: [-2, -1], head: [1, 8], ...sa(-20, 120, 160), armB: [-90, 70], extra: { sash: [-50, 1], plume: -80 } },
-      { t: 12, ease: 'in', lean: 14, hip: [3, -2], head: [6, 6], ...sa(10, 70, 150), armB: [86, 0], legF: { to: [10, 0] }, legB: { to: [-7, 0] }, extra: { sash: [-110, 2.5], plume: -110 } },
-      { t: 22, armB: [88, 4] },
+      { t: 9, ease: 'out', headFrame: 'atk', lean: -10, hip: [-2, -1], head: [0, 8], ...sa(-40, 90, 170), armB: [-100, 80], extra: { sash: [-50, 1], plume: -80 } },
+      { t: 12, ease: 'in', lean: 16, hip: [3, -2], head: [5, 6], ...sa(-70, 60, 165), armB: [92, -4], legF: { to: [11, 0] }, legB: { to: [-7, 0] }, extra: { sash: [-110, 2.5], plume: -110 } },
+      { t: 22, armB: [94, 0], ...sa(-66, 60, 168) },
       { t: 38, ease: 'io', ...STAND },
     ],
   },
@@ -767,6 +789,7 @@ const moves = {
           f.sfx('zap'); f.fx('bolt', { x: 18, y: 24 });
         } else {
           f.shoot('gust', { x: 16, y: 18, vx: 3.3 });
+          f.fx('zeph:puff', { x: 14, y: 24 });
         }
       },
     },
@@ -1109,7 +1132,7 @@ export default {
     weight: 90, walkSpeed: 1.0, runSpeed: 2.35, groundAccel: 0.36,
     airSpeed: 2.45, airAccel: 0.2, gravity: 0.27, fallSpeed: 3.8, fastFallSpeed: 6.2,
     jumpSpeed: 7.0, hopSpeed: 4.6, djumpSpeed: 6.1, jumps: 3,
-    w: 7, h: 44, bodyR: 6, shieldR: 23, grabRange: 18, ledgeReach: [12, 34],
+    w: 7, h: 46, bodyR: 6, shieldR: 23, grabRange: 18, ledgeReach: [12, 34],
   },
   rig,
   anims,

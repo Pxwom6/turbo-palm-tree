@@ -961,6 +961,10 @@ const moves = {
   },
   dair: {
     anim: 'dair', total: 50, landLag: 19, autocancel: [6, 40], sfx: { 13: 'swingL' },
+    // hangs in the air for the wind-up, then the double hammer comes down
+    gravity: (t) => (t < 15 ? 0.2 : 1),
+    onStart: (f) => { if (f.vy > 1) f.vy = 1; },
+    onFrame: (f, w, t) => { if (t < 15) { f.fastfall = false; if (f.vy > 1.2) f.vy = 1.2; } },
     hitboxes: [
       { start: 15, end: 18, at: 'handF', off: [0, -3], r: 10, dmg: 14, angle: 274, bkb: 2.4, kbg: 4.0, ...STONE },
       { start: 15, end: 18, at: 'handB', off: [0, -3], r: 9, dmg: 13, angle: 274, bkb: 2.4, kbg: 4.0, ...STONE },
@@ -1015,9 +1019,9 @@ const moves = {
 
   // Upheaval
   uspecial: {
-    anim: 'uspecial', total: 52, limit: 1, helpless: true, ledgeSnap: 14, noDrift: true,
+    anim: 'uspecial', total: 52, limit: 1, helpless: true, ledgeSnap: 11, noDrift: true,
     gravity: (t) => (t < 9 ? 0.12 : t < 26 ? 0.46 : 1),
-    armor: [{ start: 6, end: 22, heavy: 7 }],
+    armor: [{ start: 6, end: 24, heavy: 10 }],
     onStart: (f) => { f.vx *= 0.4; if (!f.ground && f.vy > 1) f.vy = 1; },
     onFrame: (f, w, t) => {
       const md = f.moveData;
@@ -1293,8 +1297,12 @@ function portrait(L) {
   E(-3, 3, 23, 11, 's');
   E(-12, 8, 8, 4, 'i');
   P([[-20, 4], [-19, 3], [-18, 1], [19, 7], [20, 6], [21, 4], [12, 3], [13, 2]], 'D');
-  E(-17, 12, 11, 4.5, 'o'); E(-17, 12, 10, 3.5, 'M'); E(-18, 13, 8, 2.6, 'm'); E(-20, 14, 3, 1, 'l');
-  E(18, 11, 9, 3.5, 'o'); E(18, 11, 8, 2.5, 'M'); E(17, 12, 6, 1.6, 'm'); P([[14, 13], [15, 13]], 'l');
+  const moss = (cx, cy, rx, ry) => {
+    E(cx, cy, rx + 1, ry + 1, 'o'); E(cx, cy, rx, ry, 'M'); E(cx - 1, cy + 1, rx - 2, ry - 1, 'm'); E(cx - 3, cy + ry - 1, rx * 0.4, 1, 'l');
+    for (let x = -rx + 2; x <= rx - 2; x += 4) { E(cx + x, cy + ry - 1, 1.6, 1.4, 'm'); L.px(cx + x - 1, cy + ry, 'l'); L.px(cx + x + 1, cy + ry + 1, 'o'); }
+    L.px(cx + rx - 3, cy - ry, 'M'); L.px(cx - rx + 3, cy - ry, 'M');
+  };
+  moss(-18, 12, 10, 4); moss(-8, 10, 5, 3); moss(19, 11, 8, 3);
   P([[-27, 9], [-25, 8], [-10, 9], [9, 9], [24, 8], [26, 7]], 'M');
   flower(-14, 15, 'p'); flower(-22, 13, 'y'); flower(21, 13, 'p'); L.px(-9, 13, 'w'); L.px(12, 12, 'y');
   // ember core showing in a chest crack under the chin
@@ -1308,6 +1316,11 @@ function portrait(L) {
   E(-1, 29.5, 14.5, 13, 's');
   E(-6, 36, 7, 4.5, 'i');
   P([[-12, 33], [-13, 31], [-11, 35], [-3, 41], [-1, 42]], 'i');
+  // chipped, craggy contour
+  P([[-16, 34], [-15, 35], [-16, 33], [17, 34], [16, 36], [17, 33], [-17, 24], [18, 25]], 'o');
+  P([[-15, 34], [16, 34], [15, 35]], 'S');
+  L.erase(-17, 34); L.erase(18, 34);
+  P([[-17, 20], [-17, 19], [-16, 18]], 'S'); P([[-18, 20], [-18, 19], [-17, 18]], 'o');
   // facets and cracks
   P([[9, 39], [10, 38], [11, 37], [11, 36], [12, 35]], 'S');
   P([[-2, 39], [-1, 38], [-1, 37], [0, 36]], 'S');
@@ -1317,10 +1330,11 @@ function portrait(L) {
   for (let x = -14; x <= 15; x++) {
     const top = x < -6 ? 29 + Math.round((x + 15) / 4) : x < 1 ? 31 : x < 8 ? 30 + (x >= 5 ? 1 : 0) : 31 - Math.round((x - 8) / 4);
     L.px(x, top, x < 6 ? 'i' : 's');
-    L.px(x, top + 1, 'o');
+    L.px(x, top + 1, x < 4 ? 'S' : 'D');
   }
-  for (let x = -14; x <= 16; x++) L.px(x, 26, x > 10 ? 'S' : 's');
-  // deep sockets
+  for (let x = -14; x <= 16; x++) { L.px(x, 26, 'D'); L.px(x, 27, x > 10 ? 'S' : 's'); }
+  // deep sockets in the brow's shadow
+  L.rect(-13, 22, 15, 25, 'S');
   E(-6, 24, 5, 2.6, 'D');
   E(8, 24, 5, 2.6, 'D');
   L.rect(-11, 25, 13, 25, 'D');
@@ -1329,8 +1343,6 @@ function portrait(L) {
     E(ex0, 24, 2.8, 1.6, 'G');
     E(ex0, 24, 1.7, 1.1, 'g');
     L.px(ex0, 24, 'w'); L.px(ex0 - 1, 24, 'w'); L.px(ex0 - 1, 25, 'g');
-    L.px(ex0 - 3, 21, 'G'); L.px(ex0 + 3, 21, 'G'); // glow spilling onto the cheeks
-    L.px(ex0, 21, 'g');
   }
   // nose: a blunt wedge of rock
   L.poly([[0, 25], [3, 25], [4, 18], [-1, 18]], 's');
@@ -1347,8 +1359,8 @@ function portrait(L) {
   L.line(-5, 11, 7, 11, 's', 1);
   // moss cap on the crown with a flower and a sprout
   E(1, 41, 12, 4, 'o'); E(1, 41, 11, 3, 'M'); E(0, 42, 9, 2.2, 'm'); E(-3, 43, 4, 1, 'l');
-  P([[11, 39], [12, 38], [12, 37], [13, 36], [-10, 39], [-11, 38]], 'M');
-  P([[12, 39], [-10, 40]], 'm');
+  for (const [x, len] of [[-9, 2], [8, 2], [11, 4]]) { L.line(x, 38, x, 38 - len, 'M', 1); L.px(x + 1, 38, 'M'); }
+  L.px(10, 33, 'm'); L.px(-9, 35, 'm');
   L.line(4, 43, 5, 45, 'M', 1); flower(5, 46, 'p');
   L.line(-4, 44, -5, 45, 'M', 1); L.px(-6, 46, 'l'); L.px(-4, 46, 'l');
   flower(-8, 42, 'y');
@@ -1378,7 +1390,7 @@ export default {
   ],
   stats: {
     weight: 130, walkSpeed: 0.85, runSpeed: 2.0, groundAccel: 0.3, friction: 0.34,
-    airSpeed: 1.5, airAccel: 0.1, airFriction: 0.035, gravity: 0.42, fallSpeed: 5.4, fastFallSpeed: 7.8,
+    airSpeed: 1.6, airAccel: 0.11, airFriction: 0.035, gravity: 0.42, fallSpeed: 5.4, fastFallSpeed: 7.8,
     jumpSpeed: 7.9, hopSpeed: 5.0, djumpSpeed: 7.4, jumps: 2, jumpSquat: 6,
     w: 10, h: 40, bodyR: 9, shieldR: 27, landLag: 6, rollSpeed: 2.6, airDodgeSpeed: 3.6,
     grabRange: 22, ledgeReach: [12, 34],
@@ -1387,7 +1399,6 @@ export default {
     { at: 'head', r: 6 },
     { at: 'chest', r: 10 },
     { at: 'hip', r: 9 },
-    { at: 'shF', r: 6 },
     { at: 'kneeF', r: 4.5 },
     { at: 'kneeB', r: 4.5 },
   ],

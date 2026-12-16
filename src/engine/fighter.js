@@ -852,6 +852,7 @@ export class Fighter {
     this.respawnT = C.RESPAWN_DELAY;
     this.state = 'dead'; this.status = {};
     this.vx = this.vy = this.kbx = this.kby = 0;
+    if (this.char.onDie) this.char.onDie(this, w, killer);
     w.onKO(this, killer);
   }
   updateDead() {

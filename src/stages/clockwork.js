@@ -11,6 +11,7 @@ const ORBIT_T = 900;               // frames per revolution (15 s) → 0.40 px/f
 const PW = 56;                     // gondola width
 const PIV = 3;                     // pivot sits 3 px below the gondola's top surface
 const GEAR_FRAMES = 80;            // pre-rendered rotation frames over 120°
+const GC = 65;                     // centre of the gear sprite inside its frame
 const STRIKE = 1800;               // the big hand goes round every 30 s
 const TICK = 30;                   // hands tick with every half-swing of the pendulum
 const PEND_T = 60;                 // pendulum period (frames)
@@ -67,62 +68,65 @@ function gearBuf(A, o) {
   const S = ext * 2 + 1, c = ext;
   const code = new Uint8Array(S * S);
   const pitch = TAU / N, rimIn = R - depth - rimW;
+  const sp = new Float64Array(spokes * 2), hl = new Float64Array(holes * 2), am = new Float64Array(arms * 2);
+  for (let s = 0; s < spokes; s++) { const a = rot + (s * TAU) / spokes; sp[2 * s] = Math.cos(a); sp[2 * s + 1] = Math.sin(a); }
+  const hr = (rimIn - hubR) * 0.32, hr2 = hr * hr, hm = (hubR + rimIn) / 2;
+  for (let s = 0; s < holes; s++) { const a = rot + ((s + 0.5) * TAU) / holes; hl[2 * s] = Math.cos(a) * hm; hl[2 * s + 1] = Math.sin(a) * hm; }
+  for (let s = 0; s < arms; s++) { const a = rot + (s * TAU) / arms - Math.PI / 2; am[2 * s] = Math.cos(a); am[2 * s + 1] = Math.sin(a); }
+  const ext2 = ext * ext, R2 = R * R, root = R - depth, root2 = root * root, rimIn2 = rimIn * rimIn, hub2 = hubR * hubR;
+  const armMax = arms ? armLen + eyeR + 1 : 0, armMax2 = armMax * armMax, eye2 = eyeR * eyeR;
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-    const dx = x - c, dy = y - c, r = Math.hypot(dx, dy);
-    if (r > ext) continue;
-    const ph = Math.atan2(dy, dx);
+    const dx = x - c, dy = y - c, r2 = dx * dx + dy * dy;
+    if (r2 > ext2) continue;
     let k = 0;
-    if (r <= R) {
-      if (r > R - depth) {
-        let u = ((ph - rot) / pitch) % 1; if (u < 0) u += 1;
-        const du = Math.min(u, 1 - u), t = (r - (R - depth)) / depth;
+    if (r2 <= R2) {
+      if (r2 > root2) {
+        const r = Math.sqrt(r2);
+        let u = ((Math.atan2(dy, dx) - rot) / pitch) % 1; if (u < 0) u += 1;
+        const du = Math.min(u, 1 - u), t = (r - root) / depth;
         if (du < 0.29 - 0.13 * t) k = 2;
-      } else if (r >= rimIn) k = 2;
-      else if (r < hubR) k = 3;
+      } else if (r2 >= rimIn2) k = 2;
+      else if (r2 < hub2) k = 3;
       else {
         if (web) k = 1;
+        const r = Math.sqrt(r2);
+        const w2 = (spokeW * (1 + 0.5 * (1 - (r - hubR) / Math.max(1, rimIn - hubR)))) / 2;
         for (let s = 0; s < spokes; s++) {
-          const d = ph - rot - (s * TAU) / spokes;
-          if (Math.cos(d) <= 0) continue;
-          const w = spokeW * (1 + 0.5 * (1 - (r - hubR) / Math.max(1, rimIn - hubR)));
-          if (Math.abs(r * Math.sin(d)) < w / 2) k = 2;
+          const cs = sp[2 * s], sn = sp[2 * s + 1];
+          if (dx * cs + dy * sn <= 0) continue;
+          if (Math.abs(-dx * sn + dy * cs) < w2) { k = 2; break; }
         }
-        if (holes && web && k === 1) {
-          for (let s = 0; s < holes; s++) {
-            const a = rot + ((s + 0.5) * TAU) / holes, hr = (rimIn - hubR) * 0.32;
-            const hx = Math.cos(a) * (hubR + rimIn) / 2, hy = Math.sin(a) * (hubR + rimIn) / 2;
-            if (Math.hypot(dx - hx, dy - hy) < hr) k = 0;
-          }
-        }
+        if (k === 1) for (let s = 0; s < holes; s++) { const ex = dx - hl[2 * s], ey = dy - hl[2 * s + 1]; if (ex * ex + ey * ey < hr2) k = 0; }
       }
     }
-    if (arms) {
+    if (arms && r2 < armMax2) {
       for (let s = 0; s < arms; s++) {
-        const a = rot + (s * TAU) / arms - Math.PI / 2;
-        const ex = Math.cos(a) * armLen, ey = Math.sin(a) * armLen;
-        const along = dx * Math.cos(a) + dy * Math.sin(a), perp = Math.abs(-dx * Math.sin(a) + dy * Math.cos(a));
+        const cs = am[2 * s], sn = am[2 * s + 1];
+        const along = dx * cs + dy * sn, perp = Math.abs(-dx * sn + dy * cs);
         const w = armW * (1 + 0.4 * (1 - along / armLen));
-        if ((along > hubR - 3 && along < armLen && perp < w / 2) || Math.hypot(dx - ex, dy - ey) < eyeR) k = 4;
+        const ex = dx - cs * armLen, ey = dy - sn * armLen;
+        if ((along > hubR - 3 && along < armLen && perp < w / 2) || ex * ex + ey * ey < eye2) { k = 4; break; }
       }
     }
     code[y * S + x] = k;
   }
   const b = A.buf(S, S);
-  const at = (x, y) => (x < 0 || y < 0 || x >= S || y >= S ? 0 : code[y * S + x]);
   const H = (s) => A.hex(s);
   const pc = pal.map(H), ac = (armPal || pal).map(H);
   // pal: [outline, deep, shade, base, hi, spec]
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-    const k = code[y * S + x];
+  // (non-empty codes lie ≥ 2 px inside the buffer, so neighbours need no bounds checks)
+  const S2 = 2 * S + 2;
+  for (let i = 0; i < S * S; i++) {
+    const k = code[i];
     if (!k) continue;
     const q = k === 4 ? ac : pc;
     let col;
-    if (!at(x - 1, y) || !at(x + 1, y) || !at(x, y - 1) || !at(x, y + 1)) col = q[0];
-    else if (at(x - 1, y - 1) < k || at(x - 2, y - 2) === 0) col = q[4];
-    else if (at(x + 1, y + 1) < k || at(x + 2, y + 2) === 0) col = q[2];
-    else if (at(x - 1, y - 1) > k || at(x - 2, y - 2) > k) col = q[1];
+    if (!code[i - 1] || !code[i + 1] || !code[i - S] || !code[i + S]) col = q[0];
+    else if (code[i - S - 1] < k || code[i - S2] === 0) col = q[4];
+    else if (code[i + S + 1] < k || code[i + S2] === 0) col = q[2];
+    else if (code[i - S - 1] > k || code[i - S2] > k) col = q[1];
     else col = k === 1 ? q[2] : q[3];
-    b.set(x, y, col);
+    b.px[i] = col;
   }
   // hub detail: axle, bolt ring
   b.disc(c, c, 2.5, pc[0]); b.set(c - 1, c - 1, pc[4]);
@@ -246,7 +250,7 @@ export default {
     const s = sd.strike === undefined ? -1 : f - sd.strike;
     if (z === 'back') {
       // The great gear and its three gondolas.
-      R.sprite('gear', HUB.x - 63, HUB.y - 63, { frame: gearIndex(f) });
+      R.sprite('gear', HUB.x - GC, HUB.y - GC, { frame: gearIndex(f) });
       for (const p of world.stage.platforms) if (p.move) R.sprite('gondola', p.x, p.y - 0, { frame: 0 });
       // Gas lamps on the bridge ends: a soft flicker.
       for (const lx of [-146, 146]) {
@@ -362,7 +366,7 @@ export default {
       const sector = Math.floor(((a + Math.PI) / TAU) * 12 + 0.5);
       const paneKey = (ring < 0 ? 4 : ring) * 13 + sector;
       const paneT = (A.noise(paneKey * 1.7, 3, 77) - 0.5) * 0.5;
-      let lum = 4.1 - Math.pow(r / FR, 1.3) * 3.2 + paneT + (dy > 0 ? -0.25 : 0.1);
+      let lum = 3.75 - Math.pow(r / FR, 1.2) * 3.0 + paneT + (dy > 0 ? -0.25 : 0.05);
       // the city seen dimly through the frosted lower panes
       const cityH = FY + 70 - Math.floor(A.noise(x * 0.07, 5, 9) * 40) - ((x * 13) % 29 === 0 ? 12 : 0);
       if (y > cityH) lum -= 0.9;
@@ -378,8 +382,7 @@ export default {
     for (let s = 0; s < 12; s++) {
       const a = ((s + 0.5) / 12) * TAU;
       const sx = Math.sin(a), sy = -Math.cos(a);
-      wall.line(FX + sx * 18, FY + sy * 18, FX + sx * FR, FY + sy * FR, C.teal, 3);
-      wall.line(FX + sx * 18 + 1, FY + sy * 18, FX + sx * FR + 1, FY + sy * FR, C.ink, 1);
+      wall.line(FX + sx * 18, FY + sy * 18, FX + sx * FR, FY + sy * FR, C.teal, 2);
     }
     // minute marks and mirrored numerals
     for (let i = 0; i < 60; i++) {
@@ -447,7 +450,7 @@ export default {
       }
     };
     shaft(90, 140, 280, 420); shaft(620, 670, 340, 480);
-    layers.push({ buf: sh, x: -380, y: -215, parallax: 0.12, alpha: 0.13 });
+    layers.push({ buf: sh, x: -380, y: -215, parallax: 0.12, alpha: 0.2 });
 
     // ===== 3. Far gears silhouetted against the glass ===============================
     const farPal = [P.teal2, P.ink, P.ink, P.deep, P.teal, P.teal2];
@@ -473,9 +476,9 @@ export default {
       for (let y = 6; y < 520; y += 12) { mid.set(x + 6, y, C.verd); mid.set(x + 20, y, C.ink); mid.set(x + 6, y + 1, C.ink); }
       for (let y = 40; y < 520; y += 96) { mid.rect(x - 3, y, 34, 7, C.teal); mid.rect(x - 3, y, 34, 1, C.verd); mid.rect(x - 3, y + 6, 34, 1, C.ink); }
     };
-    column(-300); column(300);
+    column(-372); column(372);
     // diagonal braces from the columns
-    mid.line(MX - 286, MY - 260, MX - 200, MY - 330, C.deep, 5); mid.line(MX + 286, MY - 260, MX + 200, MY - 330, C.deep, 5);
+    mid.line(MX - 358, MY - 250, MX - 270, MY - 330, C.deep, 5); mid.line(MX + 358, MY - 250, MX + 270, MY - 330, C.deep, 5);
     layers.push({ buf: mid, x: -MX, y: -MY, parallax: 0.5 });
     const midGear = (lx, ly, o, F, dir, phase, fps) => {
       const fr = gearFrames(A, { pal: midPal, web: true, holes: o.spokes, ...o }, F, dir, phase);
@@ -654,25 +657,28 @@ export default {
         pal: gearPal, armPal, bolts: 12, boltR: 41,
       }));
     }
-    // every frame is (2·61+1)² with centre 61; draw() places it with an offset of 63, so pad
-    sprites.gear = { frames: gframes.map((g) => { const o = A.buf(127, 127); o.blit(g, 63 - g.cx, 63 - g.cx); return o; }), fps: 1 };
+    if (gframes[0].cx !== GC) throw new Error('gear sprite centre mismatch: ' + gframes[0].cx);
+    sprites.gear = { frames: gframes, fps: 1 };
 
-    const gd = A.buf(PW, 14);
+    const gd = A.buf(PW, 18);
+    // filigree cradle under the plank: two scrolls meeting at the pivot
+    for (let x = 3; x < PW - 3; x++) {
+      const t = (x - 3) / (PW - 7), y = 6 + Math.round(Math.sin(t * Math.PI) * 9);
+      gd.set(x, y, C.teal2); gd.set(x, y + 1, C.ink);
+      if (x % 6 === 4 && y > 8) { gd.rect(x, 7, 1, y - 7, C.teal); gd.set(x + 1, 7, C.ink); }
+    }
+    for (const sx of [5, PW - 6]) { gd.ring(sx, 9, 2.5, C.teal2); gd.set(sx, 9, C.verd); }
+    gd.rect(27, 6, 2, 9, C.teal); gd.disc(28, 15, 2, C.teal2); gd.set(27, 14, C.verdL);
+    // the brass plank
     gd.rect(0, 0, PW, 7, C.out);
-    gd.rect(1, 0, PW - 2, 1, C.cream);
     gd.rect(1, 1, PW - 2, 1, C.goldL);
     gd.rect(1, 2, PW - 2, 3, C.brass);
     gd.rect(1, 5, PW - 2, 1, C.bronzeS);
-    gd.set(0, 0, 0); gd.set(PW - 1, 0, 0);
     for (let x = 4; x < PW - 3; x += 6) { gd.set(x, 3, C.bronzeS); gd.set(x, 2, C.goldL); }
-    // filigree cradle under the plank
-    for (let x = 5; x < PW - 5; x++) {
-      const t = (x - 5) / (PW - 11), y = 7 + Math.round(Math.sin(t * Math.PI) * 5);
-      gd.set(x, y, C.teal2); gd.set(x, y + 1, C.ink);
-      if (x % 7 === 0) gd.rect(x, 7, 1, y - 7, C.teal);
-    }
-    gd.disc(28, PIV, 4.5, C.out); gd.disc(28, PIV, 3.5, C.bronze); gd.disc(27, PIV - 1, 2, C.gold); gd.set(28, PIV, C.out); gd.set(27, PIV - 1, C.cream);
     gd.rect(1, 0, PW - 2, 1, C.cream);
+    gd.set(0, 0, 0); gd.set(PW - 1, 0, 0);
+    gd.disc(28, PIV, 4.5, C.out); gd.disc(28, PIV, 3.5, C.bronze); gd.disc(27, PIV - 1, 2, C.gold); gd.set(28, PIV, C.out); gd.set(27, PIV - 1, C.cream);
+    gd.rect(24, 0, 9, 1, C.cream);
     sprites.gondola = gd;
 
     // ===== 8. Foreground: big dark gear teeth at the corners ===========================

@@ -348,7 +348,8 @@ export class Renderer {
   }
 
   drawFighter(f, world) {
-    if (f.dead || f.invisible) return;
+    if (f.dead) return;
+    if (f.invisible) { if (f.char.overlay) f.char.overlay(f, this); return; }
     const ctx = this.ctx, S = this.S;
     const baked = getBakedCharacter(f.char, f.pal);
     const anim = baked.anims[f.anim] || baked.anims.idle;

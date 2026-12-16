@@ -48,7 +48,7 @@ export default {
   portraitBg: ['#top', '#bottom'],
   icon: [...rows],                   // optional ≤12×12 grid for the stock icon (default: idle head)
   hurt: [{ at:'head', r }, ...],     // optional custom hurtboxes (default head/chest/hip/knees)
-  onSpawn(f, world) {}, onUpdate(f, world) {}, onHurt(f, attacker, hb, world) {},
+  onSpawn(f, world) {}, onUpdate(f, world) {}, onHurt(f, attacker, hb, world) {}, onDie(f, world, killer) {},
   meter(f) { return { value: 0..1, color: '#hex' } },   // small HUD gauge for a unique resource
   overlay(f, R) {},                  // extra world-space drawing: R.rect(x,y,w,h,'#hex',alpha), R.line(x0,y0,x1,y1,'#hex',width,alpha)
 };

@@ -90,7 +90,7 @@ export class ResultsScene {
       if (row.ch) drawPortrait(ctx, row.ch, row.palette, tx + 28, y + 2, 32, { border: c });
       drawText(ctx, row.ch ? row.ch.name.toUpperCase() : row.charId, tx + 66, y + 7, { color: '#ffffff' });
       drawText(ctx, row.cpu ? 'CPU LV' + row.cpu : 'P' + (row.slot + 1), tx + 66, y + 19, { color: c });
-      if (row.ch) for (let s = 0; s < Math.min(row.stocks, 5); s++) drawIcon(ctx, row.ch, row.palette, tx + 100 + s * 10, y + 18, 10);
+      if (row.ch) for (let s = 0; s < Math.min(row.stocks, 4); s++) drawIcon(ctx, row.ch, row.palette, tx + 112 + s * 9, y + 5, 10);
       cols.forEach(([, key], k) => {
         let v = row.tally[key] || 0;
         if (key === 'dealt' || key === 'taken') v = Math.round(v) + '%';

@@ -148,6 +148,16 @@ export default {
       return b;
     };
 
+    // NOTE: the browser renderer hands layerPlacement() canvases (no .w), so
+    // repeatX layers never draw in-game. Work around it: static layers are
+    // simply wide enough for the clamped camera; drifting ones use a doubled
+    // tile scrolled by offset() modulo the tile width.
+    const drifting = (tile, x, y, parallax, speed, extra = {}) => {
+      const b = A.buf(tile.w * 2, tile.h);
+      b.blit(tile, 0, 0); b.blit(tile, tile.w, 0);
+      return { buf: b, x, y, parallax, offset: (w) => [(w.frame * speed) % tile.w - tile.w, 0], ...extra };
+    };
+
     // Lit-from-below cloud: shadowy top, city-glow underside.
     const litCloud = (b, cx, cy, w, h, cols) => {
       const [top, mid, lit, rim] = cols.map(H);
@@ -191,7 +201,7 @@ export default {
       const w = 70 + rnd() * 120;
       litCloud(hiCl, rnd() * 960, 30 + rnd() * 70, w, w * 0.28, ['#1a1544', '#241c55', '#3a2668', '#4e2c72']);
     }
-    layers.push({ buf: hiCl, x: -480, y: -190, parallax: 0.04, repeatX: true, drift: 0.035 });
+    layers.push(drifting(hiCl, -480, -190, 0.04, 0.035));
 
     // -------------------------------------------------- 3. far skyline
     const FW = 960, FH = 390, FY = -205;
@@ -240,8 +250,8 @@ export default {
         for (let x = 0; x < FW; x++) if (far.get(x, y) >>> 24 && t * 0.75 > A.bayer(x, y)) far.set(x, y, H(t > 0.65 ? '#3b2464' : '#2b2158'));
       }
     }
-    layers.push({ buf: far, x: -480, y: FY, parallax: 0.12, repeatX: true });
-    layers.push({ frames: beaconFrames, fps: 2, x: -480, y: FY, parallax: 0.12, repeatX: true });
+    layers.push({ buf: far, x: -480, y: FY, parallax: 0.12 });
+    layers.push({ frames: beaconFrames, fps: 2, x: -480, y: FY, parallax: 0.12 });
 
     // -------------------------------------- 4. low cloud lit from below
     const loCl = wrapBuf(1100, 110);
@@ -249,7 +259,7 @@ export default {
       const w = 90 + rnd() * 150;
       litCloud(loCl, rnd() * 1100, 40 + rnd() * 50, w, w * 0.22, ['#211a4f', '#2e2160', '#5c2a72', '#8e3a7e']);
     }
-    layers.push({ buf: loCl, x: -550, y: -150, parallax: 0.18, repeatX: true, drift: 0.07, alpha: 0.85 });
+    layers.push(drifting(loCl, -550, -150, 0.18, 0.07, { alpha: 0.85 }));
 
     // ------------------------------------------------ 5. mid skyline
     const MW = 1100, MH = 400, MY = -215;
@@ -304,7 +314,7 @@ export default {
         }
       }
     }
-    layers.push({ buf: midB, x: -550, y: MY, parallax: 0.3, repeatX: true });
+    layers.push({ buf: midB, x: -550, y: MY, parallax: 0.3 });
 
     // ------------------------------------------- 6. elevated train line
     const VW_ = 1000, VY = 12;
@@ -323,7 +333,7 @@ export default {
       for (let x = 0; x < VW_; x += 9) { via.ws(x, 8, H('#2a2458')); via.ws(x, 9, H('#2a2458')); }  // catenary poles
       via.wr(0, 6, VW_, 1, H('#26214f'));
     }
-    layers.push({ buf: via, x: -500, y: VY, parallax: 0.36, repeatX: true });
+    layers.push({ buf: via, x: -500, y: VY, parallax: 0.36 });
     // the train itself (one car buffer per direction)
     const train = A.buf(TRAIN_LEN, 16);
     {
@@ -442,6 +452,20 @@ export default {
       if (f === 11) { letters.fill(1); letters[1] = 0; }
       signFrames.push(signFrame({ letters, logo: f !== 8, chase: f % 3 }));
     }
+    // the dark tower the sign stands on (same depth as the sign)
+    {
+      const tw = 168, th = 250, t = A.buf(tw, th);
+      t.rect(0, 0, tw, th, H('#151231'));
+      t.rect(0, 0, tw, 2, H('#2c2662')); t.rect(tw - 5, 2, 5, th, H('#100d27'));
+      t.rect(0, 2, tw, 1, H(C.ink));
+      for (let yy = 10; yy < th; yy += 9) for (let xx = 6; xx < tw - 10; xx += 7) {
+        const r = rnd();
+        t.rect(xx, yy, 3, 4, H(r < 0.16 ? '#6e4038' : r < 0.2 ? C.sodD : r > 0.97 ? '#1d5a82' : '#0f0c25'));
+      }
+      for (let yy = 4; yy < th; yy += 18) t.rect(0, yy, tw - 5, 1, H('#1c1840'));
+      A.shadeBelow(t, 0, 90, tw, th - 90, C.ink, 0, 0.8);
+      layers.push({ buf: t, x: 74, y: -122, parallax: 0.5 });
+    }
     layers.push({ frames: signFrames, fps: 6, x: 64, y: -214, parallax: 0.5 });
 
     // ------------------------------------- 8. near blocks across the street
@@ -499,7 +523,7 @@ export default {
         for (let x = 0; x < NW; x++) if (near.get(x, y) >>> 24 && t * 0.9 > A.bayer(x, y)) near.set(x, y, H(C.near0));
       }
     }
-    layers.push({ buf: near, x: -600, y: NY, parallax: 0.58, repeatX: true });
+    layers.push({ buf: near, x: -600, y: NY, parallax: 0.58 });
 
     // ------------------------------------------------- 9. the playfield
     const OX = -300, OY = -40, PW = 560, PH = 300;   // buffer origin in world space
@@ -696,11 +720,6 @@ export default {
       const sx = qx(-199), sy = qy(0);
       pr.rect(sx, sy - 12, 6, 12, H(C.steel1)); pr.rect(sx, sy - 12, 1, 12, H(C.steel2)); pr.rect(sx - 1, sy - 14, 8, 2, H(C.steel0));
       pr.rect(sx, sy - 6, 6, 1, H(C.steel0));
-      // puddle-side drain and a lost umbrella leaning on the bulkhead
-      const ux = qx(-128), uy = qy(0);
-      for (let k = 0; k < 12; k++) pr.set(ux + Math.floor(k * 0.4), uy - 1 - k, H(C.ink));
-      pr.ellipse(ux + 3, uy - 12, 6, 3, H(C.magD)); pr.rect(ux - 3, uy - 12, 13, 3, 0); pr.ellipse(ux + 3, uy - 13, 6, 3, H(C.magD));
-      for (let k = -5; k <= 5; k += 2) pr.set(ux + 3 + k, uy - 13 - Math.round(Math.sqrt(Math.max(0, 9 - k * k / 3)) ), H(C.mag));
     }
     // RIGHT roof: skylight, exhaust stack, lattice mast (cable anchor)
     {
