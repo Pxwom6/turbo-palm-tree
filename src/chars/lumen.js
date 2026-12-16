@@ -236,6 +236,7 @@ const extras = [
 
 const rig = {
   hipH: 19,
+  frame: { w: 120, h: 116, ox: 60, oy: 96 },
   torso,
   head,
   armF: { len: [7, 6], w: [3, 3], col: ['c', 'c'], sh: ['C', 'C'], hi: ['v', null], hand: { d: 3, col: 'k', sh: 'K' } },
@@ -537,8 +538,8 @@ const anims = {
       { t: 0, ...STAND },
       { t: 6, ease: 'out', headFrame: 'atk', lean: -8, hip: [-2, -1], ...pole(-40, 40, 205), extra: { ...X0, cape: -30 } },
       { t: 9, ease: 'in', lean: 16, hip: [3, -2], ...pole(70, 10, 95), legF: { to: [8, 0] }, extra: { ...X0, cape: -85, tail: -30, wick: 1 } },
-      { t: 11, ...pole(95, 5, 112) },
-      { t: 18, ...pole(100, 5, 116) },
+      { t: 11, ...pole(95, 5, 74) },
+      { t: 18, ...pole(100, 5, 66) },
       { t: 34, ease: 'io', ...STAND },
     ],
   },
@@ -555,7 +556,7 @@ const anims = {
   dtilt: {
     dur: 28, keys: [
       { t: 0, ...STAND, hip: [0, -6], lean: 22, legF: { to: [5, 0] }, legB: { to: [-5, 0] }, ...pole(30, 50, 130) },
-      { t: 4, ease: 'out', headFrame: 'atk', ...pole(-10, 60, -40), extra: { ...X0, cape: -40 } },
+      { t: 4, ease: 'out', headFrame: 'atk', ...pole(-30, 70, -110), extra: { ...X0, cape: -40 } },
       { t: 7, ease: 'in', hip: [2, -8], lean: 26, legF: { to: [8, 0] }, ...pole(60, 20, 76), extra: { ...X0, cape: -70, tail: -35, wick: 1 } },
       { t: 10, ...pole(70, 20, 82) },
       { t: 28, ease: 'io', ...STAND },
@@ -605,6 +606,7 @@ const anims = {
       { t: 6, ease: 'out', headFrame: 'atk', hip: [0, -4], lean: 6, ...pole(150, 20, 180) },
       { t: 10, ease: 'in', hip: [1, -7], lean: 20, ...pole(60, 20, 75), legF: { to: [8, 0] }, extra: { ...X0, cape: -80, wick: 1 } },
       { t: 13, ...pole(66, 20, 80) },
+      { t: 15, ease: 'out', ...pole(170, 10, 190), lean: 4, hip: [0, -5] },
       { t: 18, ease: 'in', headFlip: true, lean: -8, hip: [-1, -6], ...pole(-70, -10, -100), extra: { ...X0, cape: 30, tail: 20, wick: 1 } },
       { t: 24, ...pole(-76, -10, -104) },
       { t: 36, headFlip: false },

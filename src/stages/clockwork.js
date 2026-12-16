@@ -522,11 +522,14 @@ export default {
     layers.push({ buf: chain(500, false), x: -222, y: -420, parallax: 0.6, offset: (w) => [0, -((w.frame * 0.04) % 16)] });
 
     // ===== 5. The bell, high above the gear =========================================
-    const beam = A.buf(220, 16);
-    A.blockFill(beam, 0, 2, 220, 12, 'metal', [P.teal, P.deep, P.teal2, P.ink], rnd);
-    beam.rect(0, 13, 220, 2, C.ink); beam.rect(0, 2, 220, 1, C.verd);
-    beam.rect(98, 6, 24, 10, C.bronzeD); beam.rect(99, 7, 22, 2, C.bronze);
-    layers.push({ buf: beam, x: -110, y: -282, parallax: 0.85 });
+    // the bell's headstock: a short riveted cross-beam braced up into the dark
+    const beam = A.buf(160, 60);
+    for (const [x0, x1] of [[22, 0], [138, 160]]) { beam.line(x0, 46, x1, 0, C.ink, 6); beam.line(x0, 46, x1, 0, C.teal, 3); }
+    A.blockFill(beam, 20, 44, 120, 12, 'metal', [P.teal, P.deep, P.teal2, P.ink], rnd);
+    beam.rect(20, 55, 120, 2, C.ink); beam.rect(20, 44, 120, 1, C.verd);
+    for (let x = 24; x < 138; x += 8) { beam.set(x, 47, C.verdL); beam.set(x, 52, C.ink); }
+    beam.rect(70, 50, 20, 10, C.bronzeD); beam.rect(71, 51, 18, 2, C.bronze); beam.rect(71, 59, 18, 1, C.out);
+    layers.push({ buf: beam, x: -80, y: -328, parallax: 0.85 });
     const bellShape = (lx, ly) => {
       // yoke loop
       if (ly < 6) { const d = Math.hypot(lx, ly - 4); return d < 5 && d > 2 ? (lx < 0 ? C.bronze : C.bronzeS) : ly < 0 ? 0 : 0; }
@@ -547,7 +550,8 @@ export default {
     };
     for (let i = 0; i < BELL_FRAMES; i++) {
       const ang = -BELL_A + (2 * BELL_A * i) / (BELL_FRAMES - 1);
-      const r = rotated(A, bellShape, ang, [-26, -2, 26, 53]);
+      const K = 1.3;
+      const r = rotated(A, (lx, ly) => bellShape(lx / K, ly / K), ang, [-34, -3, 34, 70]);
       layers.push({ buf: r.buf, x: -r.ox, y: -274 - r.oy, parallax: 0.85, visible: (w) => bellIndex(w) === i });
     }
 

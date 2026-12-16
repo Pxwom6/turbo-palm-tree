@@ -135,7 +135,7 @@ move = {
   charge: { frame, max: 60, mult: 0.4 },      // strong attacks: holds at `frame` while the button is held
   next: { from, move, btn:'attack' },         // press again from frame `from` → chain into `move`
   iasa,                                       // first frame the move can be cancelled by any action
-  armor: [{ start, end, heavy? }],            // heavy: max damage of a single hit that is absorbed
+  armor: [{ start, end, heavy? }],            // heavy: hits whose knockback K is below this are absorbed (omit = absorbs everything)
   invuln: [{ start, end }],
   landLag, autocancel: [a, b],                // aerials: landing lag, or none when landing outside [a,b]
   gravity: 0..1 | (t) => mult, drift: 0..1, noDrift, friction, keepSpeed, edgeSlide,
@@ -196,7 +196,8 @@ fx = { name: { size, frames, fps, draw(L,i,n), outline } }      // played with f
 
 Character fx sprites loop unless you set `loop: false` — set it for one-shot effects.
 A melee swing damages a given projectile at most once (`hp` counts swings).
-A `world.burst` interrupts whoever it hits even at 0 damage — use `effect`/hooks instead of a
+`world.burst(owner, { ..., memo: new Set([id, ...]) })` skips the fighter ids already in the
+set (and records who it hits). A `world.burst` interrupts whoever it hits even at 0 damage — use `effect`/hooks instead of a
 zero-damage burst for pure debuffs. `f.moveData.iasa = n` sets a cancel frame for this use of a
 move only (e.g. cancel on hit). A move that leaves the ground through `vel` should set
 `f.moveAir = true` if it wants aerial landing behaviour.

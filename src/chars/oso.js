@@ -1067,26 +1067,100 @@ const fx = {
 // ---------------------------------------------------------------------------
 // Portrait
 
+// Shaded ellipse: light from the top-left, 4 tones [light, base, shade, deep].
+function shadeEllipse(L, cx, cy, rx, ry, tones, clip) {
+  for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) {
+    for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+      const nx = (x - cx) / rx, ny = (y - cy) / ry;
+      const d = nx * nx + ny * ny;
+      if (d > 1) continue;
+      if (clip && !clip(x, y)) continue;
+      const lit = -0.62 * nx + 0.62 * ny + 0.35 * (1 - d);
+      const k = lit > 0.42 ? 0 : lit > -0.05 ? 1 : lit > -0.5 ? 2 : 3;
+      L.px(x, y, tones[Math.min(k, tones.length - 1)]);
+    }
+  }
+}
+// 1px outline around everything drawn so far on the layer.
+function outlineLayer(L, k) {
+  const b = L.buf, col = L.c(k), w = b.w, h = b.h;
+  const src = b.px.slice();
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (src[y * w + x] >>> 24) continue;
+    const n = (x > 0 && src[y * w + x - 1] >>> 24) || (x < w - 1 && src[y * w + x + 1] >>> 24) ||
+      (y > 0 && src[(y - 1) * w + x] >>> 24) || (y < h - 1 && src[(y + 1) * w + x] >>> 24);
+    if (n) b.set(x, y, col);
+  }
+}
+
 function portrait(L) {
-  // shoulders, chest, cape collar
-  L.ellipse(0, 4, 22, 11, 'f');
-  L.ellipse(5, 2, 9, 7, 't');
-  L.poly([[-22, 0], [-17, 12], [-9, 15], [-12, 0]], 'm');
-  L.poly([[21, 0], [18, 10], [12, 14], [14, 0]], 'm');
-  // head
-  L.ellipse(0, 26, 16, 15, 'f');
-  L.disc(-12, 39, 5, 'f'); L.disc(11, 40, 5, 'f');
-  L.disc(-12, 39, 2.5, 't'); L.disc(11, 40, 2.5, 't');
-  // mask
-  L.ellipse(0, 29, 15, 12, 'm');
+  const FUR = ['h', 'f', 'F', 'd'], MASK = ['n', 'm', 'M', 'M'], TAN = ['t', 't', 'T', 'T'];
+  const GOLD = ['W', 'y', 'Y', 'Y'], CAPE = ['n', 'm', 'M', 'M'];
+  // --- cape behind the shoulders
+  L.poly([[-24, 0], [-24, 13], [-15, 19], [-9, 12], [-12, 0]], 'M');
+  L.poly([[23, 0], [23, 12], [15, 19], [9, 12], [12, 0]], 'M');
+  L.line(-24, 12, -16, 18, 'm', 2); L.line(23, 11, 16, 18, 'm', 2);
+  // --- shoulders & chest
+  shadeEllipse(L, 0, 2, 20, 15, FUR);
+  shadeEllipse(L, 1, 2, 9, 10, TAN, (x, y) => y < 12);
+  // gold cape clasps
+  shadeEllipse(L, -13, 13, 2.5, 2.5, GOLD); shadeEllipse(L, 14, 13, 2.5, 2.5, GOLD);
+  // --- championship belt slung over his shoulder
+  L.line(-20, 15, 9, -1, 'e', 7);
+  L.line(-20, 15, 9, -1, 'b', 5);
+  L.line(-19, 13, 8, -2, 'Y', 1);
+  shadeEllipse(L, -7, 6, 7, 5, GOLD);
+  L.ring(-7, 6, 4.5, 'Y');
+  shadeEllipse(L, -7, 6, 2, 1.6, ['W', 'n', 'm', 'M']);
+  L.px(-11, 8, 'W'); L.px(-3, 4, 'Y'); L.px(-12, 7, 'W');
+  // --- head
+  shadeEllipse(L, 0, 28, 15, 13, FUR);
+  // ears
+  for (const [ex, ey] of [[-12, 39], [12, 40]]) {
+    shadeEllipse(L, ex, ey, 5, 5, FUR);
+    shadeEllipse(L, ex + 0.5, ey - 0.5, 2.6, 2.6, ['t', 'T', 'T', 'F']);
+  }
+  // cheek tufts
+  L.poly([[-15, 24], [-18, 20], [-13, 19]], 'F'); L.poly([[15, 24], [18, 20], [13, 19]], 'F');
+  // mask over the crown, cheeks open below the eyes
+  shadeEllipse(L, 0, 29, 14.5, 12, MASK, (x, y) => y >= 21 + Math.abs(x) * 0.08 && y <= 40.5);
+  // mask seam lines and stitch highlight
+  L.line(-13, 22, -9, 21, 'M', 1); L.line(13, 22, 9, 21, 'M', 1);
+  L.px(-6, 38, 'W'); L.px(-5, 38, 'n'); L.px(-7, 37, 'n');
+  // gold flame trim: tongues licking back from each eye hole
+  const flame = (sx) => {
+    L.line(sx * 9, 30, sx * 12, 33, 'y', 2); L.line(sx * 12, 33, sx * 13, 36, 'y', 1);
+    L.line(sx * 10, 28, sx * 14, 29, 'y', 1); L.px(sx * 14, 30, 'Y');
+    L.line(sx * 7, 31, sx * 8, 35, 'y', 1); L.px(sx * 9, 36, 'Y');
+  };
+  flame(-1); flame(1);
+  // forehead crest
+  L.poly([[0, 39], [-2, 34], [0, 32], [2, 34]], 'y'); L.px(0, 37, 'W'); L.px(1, 33, 'Y');
+  // eye holes ringed in gold, confident eyes
+  for (const [ex, wink] of [[-6, false], [6, false]]) {
+    shadeEllipse(L, ex, 27, 4.4, 3.6, GOLD);
+    shadeEllipse(L, ex, 27, 3.2, 2.5, ['W', 'W', 'x', 'x']);
+    L.ellipse(ex + (ex < 0 ? 1 : 1), 26.5, 1.4, 2, 'e');
+    L.px(ex + (ex < 0 ? 0 : 0), 28, 'W');
+    // cocky brow: the mask dips over the inner corner
+    L.line(ex - Math.sign(ex) * 3, 30, ex + Math.sign(ex) * 1, 31, 'M', 1);
+    L.line(ex - Math.sign(ex) * 4, 29, ex - Math.sign(ex) * 2, 30, 'M', 1);
+    void wink;
+  }
   // muzzle
-  L.ellipse(1, 18, 9, 7, 't');
-  L.ellipse(1, 23, 4, 2.5, 'e');
-  L.line(1, 20, 1, 16, 'e', 1);
-  L.line(-4, 14, 6, 14, 'e', 1);
-  // eyes
-  L.ellipse(-6, 28, 3.5, 3, 'W'); L.ellipse(7, 28, 3.5, 3, 'W');
-  L.disc(-5, 28, 1.5, 'e'); L.disc(6, 28, 1.5, 'e');
+  shadeEllipse(L, 0.5, 18.5, 8.5, 6.5, ['t', 't', 'T', 'T']);
+  // big confident grin
+  L.ellipse(1, 17, 6.2, 4.2, 'e');
+  L.rect(-6, 17, 8, 21, 't');
+  L.ellipse(1, 17.2, 6.2, 0.6, 'e');
+  L.line(-4, 16, 6, 16, 'W', 1); L.line(-3, 15, 5, 15, 'W', 1);
+  L.ellipse(1.5, 13.6, 3, 1.3, 'r');
+  L.px(-6, 18, 'e'); L.px(8, 18, 'e'); L.px(-7, 19, 'T'); L.px(9, 19, 'T');
+  // nose
+  L.ellipse(0.5, 22.5, 3.6, 2.4, 'e');
+  L.px(-1, 23, 'x'); L.px(0, 24, 'W');
+  L.line(0.5, 20, 0.5, 18, 'e', 1);
+  outlineLayer(L, 'o');
 }
 
 // ---------------------------------------------------------------------------
@@ -1122,7 +1196,7 @@ export default {
   projectiles: {},
   fx,
   portrait,
-  portraitBg: ['#ffb347', '#8a2b4a'],
+  portraitBg: ['#ff9f4a', '#7a1f45'],
   icon: [
     '.ff....ff...',
     'fTf....fTf..',

@@ -126,7 +126,7 @@ function drawHead(L, j, p, R, g) {
 }
 
 const torso = {
-  hip: [8, 11], neck: [9, 0], shF: [6, 3], shB: [3, 3], lgF: [10, 11], lgB: [6, 11],
+  hip: [8, 11], neck: [9, 0], shF: [9, 3], shB: [5, 3], lgF: [10, 11], lgB: [6, 11],
   grid: [
     '.....nnnccc......',
     '...vnnnccccccc...',
@@ -249,7 +249,7 @@ const rig = {
   hipH: 4,
   torso,
   head: { at: [6, 12], frames: HEAD },
-  armF: { len: [4, 3], w: [4, 3], col: ['n', 'n'], sh: ['N', 'N'], hand: { d: 5, col: 'r', sh: 'R' } },
+  armF: { len: [5, 4], w: [4, 3], col: ['n', 'n'], sh: ['N', 'N'], hand: { d: 5, col: 'r', sh: 'R' } },
   legF: { len: [2, 2], w: [3, 2], col: ['N', 'b'], sh: ['N', 'B'], foot: { len: 5, d: 3, col: 'b', sh: 'B' } },
   // The "weapon" is Pip's big icicle — only drawn when pose.extra.ice is set
   // (Ice Rocket, Icicle Drop). It gives the specials proper wTip hitboxes.
@@ -292,7 +292,7 @@ const rig = {
   },
   stand: {
     hip: [0, 0], lean: 0,
-    armF: [-22, 14], armB: [-40, 6],
+    armF: [-30, 16], armB: [-44, 8],
     legF: { to: [3, 0] }, legB: { to: [-3, 0] },
     weapon: 0,
     extra: { scarf: -120, sw: 0, amp: 12, sl: 1, ball: 0, ice: 0 },
@@ -305,7 +305,7 @@ const rig = {
 const EX = { scarf: -120, sw: 0, amp: 12, sl: 1, ball: 0, ice: 0 };
 const STAND = {
   hip: [0, 0], lean: 0, head: [0, 0], headFrame: 'idle', headFlip: false, rot: 0, sx: 1, sy: 1,
-  armF: [-22, 14], armB: [-40, 6], legF: { to: [3, 0] }, legB: { to: [-3, 0] }, weapon: 0,
+  armF: [-30, 16], armB: [-44, 8], legF: { to: [3, 0] }, legB: { to: [-3, 0] }, weapon: 0,
   footF: undefined, footB: undefined, pivot: undefined,
   extra: { ...EX },
 };
@@ -328,7 +328,7 @@ const anims = {
     loop: true, dur: 72, step: 6, keys: [
       { t: 0, ...STAND },
       { t: 18, ease: 'io', hip: [0, -1], sy: 0.96, sx: 1.04, armF: [32, 36], armB: [-30, -26], extra: { sw: 0.25 } },
-      { t: 36, ease: 'io', hip: [0, 0], sy: 1, sx: 1, armF: [-22, 14], armB: [-40, 6], extra: { sw: 0.5 } },
+      { t: 36, ease: 'io', hip: [0, 0], sy: 1, sx: 1, armF: [-30, 16], armB: [-44, 8], extra: { sw: 0.5 } },
       { t: 48, headFrame: 'blink' },
       { t: 52, headFrame: 'idle' },
       { t: 54, ease: 'io', hip: [0, -1], sy: 0.96, sx: 1.04, extra: { sw: 0.75 } },
@@ -402,7 +402,7 @@ const anims = {
   land: {
     dur: 8, keys: [
       { t: 0, ...STAND, sy: 0.78, sx: 1.2, armF: [80, 10], armB: [-80, -10], extra: { scarf: -30 } },
-      { t: 8, ease: 'out', sy: 1, sx: 1, armF: [-22, 14], armB: [-40, 6], extra: { scarf: -120 } },
+      { t: 8, ease: 'out', sy: 1, sx: 1, armF: [-30, 16], armB: [-44, 8], extra: { scarf: -120 } },
     ],
   },
   hurt: {
@@ -434,7 +434,7 @@ const anims = {
     dur: 24, keys: [
       { t: 0, ...STAND, hip: [0, -1], sy: 0.9, armF: [60, 80], armB: [40, 80], legF: [40, -60], legB: [20, -60], rot: 0, pivot: [0, 10], extra: { scarf: -60, sw: 0 } },
       { t: 18, rot: 360, extra: { sw: 1 } },
-      { t: 24, rot: 360, sy: 1, legF: { to: [3, 0] }, legB: { to: [-3, 0] }, armF: [-22, 14], armB: [-40, 6] },
+      { t: 24, rot: 360, sy: 1, legF: { to: [3, 0] }, legB: { to: [-3, 0] }, armF: [-30, 16], armB: [-44, 8] },
     ],
   },
   spotdodge: {
@@ -604,8 +604,8 @@ Object.assign(anims, {
     dur: 24, keys: [
       { t: 0, ...STAND },
       { t: 4, ease: 'out', hip: [0, -1], sy: 0.86, sx: 1.1, lean: 10, head: [0, -1], armF: [-30, 20], armB: [-50, 20] },
-      { t: 6, ease: 'in', headFrame: 'atk', hip: [0, 2], sy: 1.14, sx: 0.9, lean: -14, head: [0, 4], armF: [-80, 0], armB: [-95, 0], extra: { scarf: -40, sw: 0.4 } },
-      HOLD(12, { head: [0, 4] }),
+      { t: 6, ease: 'in', headFrame: 'atk', hip: [0, 2], sy: 1.12, sx: 0.9, lean: -14, head: [0, 2], armF: [-80, 0], armB: [-95, 0], extra: { scarf: -40, sw: 0.4 } },
+      HOLD(12, { head: [0, 2] }),
       { t: 24, ease: 'io', ...STAND },
     ],
   },

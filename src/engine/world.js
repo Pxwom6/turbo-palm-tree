@@ -216,6 +216,8 @@ export class World {
         if (t.dead || !t.tangible) continue;
         if (t.team === p.team && !(p.def.hitsOwner && p.age > (p.def.ownerSafe || 30))) continue;
         if (!this.canHit(p.hitMemo, t, hb, p.age)) continue;
+        if (hb.ground === false && t.ground) continue;
+        if (hb.air === false && !t.ground) continue;
         if (!this.overlaps({ x: p.x, y: p.y, px: p.x - p.vx, py: p.y - p.vy, r: hb.r || p.r }, t)) continue;
         this.markHit(p.hitMemo, t, hb, p.age);
         const res = this.applyHit(p.ownerFighter, t, hb, { x: p.x, y: p.y }, p);

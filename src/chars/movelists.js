@@ -42,4 +42,14 @@ export const MOVELISTS = {
       ['DOWN+SPECIAL', 'Hex Mark', 'Brand a foe at close range; press again to detonate the mark.'],
     ],
   },
+  mossback: {
+    style: 'Super-heavy bruiser. Slow, enormous, armoured swings with great reach; hard to launch, easy to outrun.',
+    mechanic: 'CORE HEAT: taking damage stokes his core. When the meter is full his next strong attack erupts in fire for about 30% more damage and launch.',
+    specials: [
+      ['SPECIAL', 'Boulder Heave', 'Tears up a rock and lobs it. It bounces once, then shatters.'],
+      ['SIDE+SPECIAL', 'Landslide', 'A fully armoured shoulder charge. Huge launch, long recovery.'],
+      ['UP+SPECIAL', 'Upheaval', 'A stone pillar erupts beneath him and throws him skyward.'],
+      ['DOWN+SPECIAL', 'Tremor', 'A stomp that sends shockwaves along the floor both ways. In the air: a plummeting stomp.'],
+    ],
+  },
 };
