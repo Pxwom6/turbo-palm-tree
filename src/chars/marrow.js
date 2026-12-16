@@ -1231,8 +1231,107 @@ const fx = {
 // Portrait (48 x 48, origin bottom-centre, y up)
 
 function portrait(L) {
-  // placeholder, refined below
-  L.stamp(SKULL, 0, 30, { ax: 7, ay: 7 });
+  // Image-space helpers: x 0..47 right, y 0..47 down.
+  const px = (x, y, k) => L.px(x - 24, 47 - y, k);
+  const hl = (x0, x1, y, k) => { for (let x = x0; x <= x1; x++) px(x, y, k); };
+  const line = (x0, y0, x1, y1, k, d = 1) => L.line(x0 - 24, 47 - y0, x1 - 24, 47 - y1, k, d);
+  const ell = (cx, cy, rx, ry, k) => L.ellipse(cx - 24, 47 - cy, rx, ry, k);
+  const poly = (pts, k) => L.poly(pts.map(([x, y]) => [x - 24, 47 - y]), k);
+  const get = (x, y) => L.buf.get(L.X(x - 24), L.Y(47 - y));
+  const isK = (x, y, k) => get(x, y) === L.c(k);
+  // Shade a colour region: pixels whose (dx,dy) neighbour is outside become k.
+  const rim = (base, k, dx, dy, x0 = 0, x1 = 47, y0 = 0, y1 = 47) => {
+    const hit = [];
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      if (!isK(x, y, base)) continue;
+      const n = get(x + dx, y + dy);
+      if (!(n >>> 24)) hit.push([x, y]);
+    }
+    for (const [x, y] of hit) px(x, y, k);
+  };
+
+  // --- anchor behind the left shoulder
+  line(9, 25, 9, 39, 'r', 3);
+  line(4, 28, 14, 28, 'R', 2);
+  L.ring(9 - 24, 47 - 23, 2, 'Y');
+  line(10, 26, 10, 38, 'u', 1);
+
+  // --- coat & shoulders
+  poly([[0, 47], [1, 41], [7, 37], [15, 35], [33, 35], [41, 37], [47, 41], [47, 47]], 'n');
+  rim('n', 'm', 0, -1, 0, 24, 30, 47);
+  rim('n', 'N', 0, 1);
+  for (let y = 40; y <= 47; y++) for (let x = 33; x <= 47; x++) if (isK(x, y, 'n') && (x + y) % 3 !== 0) px(x, y, 'N');
+  // high collar
+  poly([[12, 37], [13, 30], [17, 33], [18, 38]], 'n');
+  poly([[36, 37], [35, 30], [31, 33], [30, 38]], 'N');
+  line(13, 30, 17, 33, 'm', 1);
+  // open front: rib cage
+  poly([[18, 37], [30, 37], [29, 47], [19, 47]], 'H');
+  for (const y of [38, 41, 44, 47]) { hl(19, 29, y, 'b'); hl(19, 29, y + 1, y > 45 ? 'b' : 'B'); }
+  for (const y of [38, 41, 44, 47]) { px(19, y, 'W'); px(20, y, 'W'); }
+  for (let y = 37; y <= 47; y++) { px(24, y, y % 3 === 1 ? 'B' : 'W'); }
+  // lapels + brass buttons
+  line(18, 37, 18, 47, 'N', 2); line(30, 37, 30, 47, 'N', 2);
+  for (const [x, y] of [[16, 40], [16, 44], [32, 40], [32, 44]]) { px(x, y, 'y'); px(x + 1, y, 'Y'); px(x, y + 1, 'Y'); }
+  // chain strap over the left shoulder
+  for (let i = 0; i < 9; i++) px(7 + i, 37 + Math.round(i * 0.4), i % 2 ? 'S' : 's');
+
+  // --- neck
+  hl(22, 26, 34, 'B'); hl(22, 26, 35, 'b'); hl(23, 25, 36, 'B');
+
+  // --- skull
+  ell(23, 22, 12, 11, 'b');
+  ell(25, 29, 8, 5, 'b');
+  ell(31, 25, 3, 3, 'b');
+  rim('b', 'W', -1, 0, 0, 30, 0, 31);
+  rim('b', 'W', 0, -1, 0, 30, 0, 31);
+  rim('b', 'B', 1, 0);
+  rim('b', 'B', 0, 1);
+  // temple shadow (right side, away from the light)
+  for (let y = 16; y <= 31; y++) for (let x = 30; x <= 36; x++) if (isK(x, y, 'b') && (x * 3 + y) % 4 === 0) px(x, y, 'B');
+  // far socket: dark, cracked
+  ell(17, 23, 3, 3, 'H'); ell(17, 23, 2, 2, 'o');
+  line(15, 20, 14, 17, 'o'); px(13, 16, 'o'); px(15, 21, 'B');
+  line(16, 26, 14, 29, 'B');
+  // near socket with the ghost-light eye
+  ell(28, 22, 4, 4, 'H'); ell(28, 22, 3, 3, 'o');
+  ell(28, 22, 2, 2, 'g');
+  hl(27, 29, 22, 'G'); hl(28, 28, 21, 'G'); px(28, 23, 'G'); px(27, 21, 'W');
+  px(32, 23, 'q'); px(32, 21, 'q'); px(30, 26, 'q'); px(31, 25, 'q'); px(25, 19, 'q');
+  // nose cavity
+  px(24, 26, 'o'); px(25, 26, 'o'); px(23, 27, 'o'); px(24, 27, 'H'); px(25, 27, 'o'); px(26, 27, 'o'); px(24, 28, 'o'); px(25, 28, 'o');
+  // cheekbone highlight
+  hl(19, 21, 27, 'W'); px(30, 27, 'W');
+  // teeth: upper row, gap, lower row
+  hl(17, 32, 30, 'o');
+  for (let x = 17; x <= 32; x++) px(x, 31, (x - 17) % 3 === 2 ? 'o' : 'W');
+  hl(18, 31, 32, 'o');
+  for (let x = 19; x <= 30; x++) px(x, 33, (x - 19) % 3 === 2 ? 'o' : 'b');
+  hl(20, 29, 34, 'B');
+  px(17, 31, 'B'); px(32, 31, 'B');
+
+  // --- tricorn hat
+  ell(24, 10, 12, 7, 'h');
+  poly([[2, 7], [6, 12], [14, 15], [24, 16], [34, 15], [42, 12], [46, 6], [45, 14], [38, 18], [24, 19], [10, 18], [3, 14]], 'h');
+  rim('h', 'j', 0, -1, 0, 30, 0, 12);
+  rim('h', 'j', -1, 0, 0, 30, 0, 12);
+  rim('h', 'H', 0, 1);
+  // shadow band where the brim folds up
+  for (let x = 6; x <= 42; x++) { const y = 15 + Math.round(Math.sin((x - 6) / 36 * Math.PI) * 1.4); px(x, y, 'H'); }
+  // brass trim along the brim edge
+  line(2, 7, 6, 12, 'y'); line(46, 6, 42, 12, 'Y');
+  for (let x = 3; x <= 45; x++) { const y = 15 + Math.round(Math.sin((x - 3) / 42 * Math.PI) * 4) - (x < 8 ? (8 - x) : x > 40 ? (x - 40) : 0); px(x, y, x < 24 ? 'y' : 'Y'); }
+  // barnacles + weed
+  for (const [x, y, r] of [[16, 7, 1], [20, 9, 0], [31, 5, 1], [34, 8, 0]]) {
+    if (r) { px(x, y, 'W'); px(x - 1, y, 'b'); px(x + 1, y, 'B'); px(x, y + 1, 'B'); px(x, y - 1, 'b'); }
+    else { px(x, y, 'b'); px(x + 1, y + 1, 'B'); }
+  }
+  line(40, 14, 41, 19, 'q'); px(42, 20, 'q'); px(39, 12, 'q');
+
+  // brim shadow across the top of the skull
+  for (let x = 13; x <= 35; x++) for (let y = 19; y <= 20; y++) if (isK(x, y, 'b') || isK(x, y, 'W')) px(x, y, 'B');
+
+  L.buf.outline(L.c('o'));
 }
 
 export default {

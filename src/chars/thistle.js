@@ -406,6 +406,20 @@ const anims = {
       { t: 24, ease: 'out', ...STAND },
     ],
   },
+  // Tuck into a leafy ball and tumble.
+  roll: {
+    dur: 24, keys: [
+      { t: 0, ...STAND, hip: [0, -4], lean: 40, head: [1, -2], legF: [80, -120], legB: [60, -110], armF: [70, 110], armB: [50, 110], rot: 0, pivot: [0, 18], sy: 0.82, sx: 1.05, extra: { curl: 1.7, skirt: 1.1, pad: 20, bloom: 10 } },
+      { t: 18, rot: 360 },
+      { t: 24, ease: 'out', ...STAND, rot: 360, pivot: [0, 18], sx: 1, sy: 1 },
+    ],
+  },
+  land: {
+    dur: 8, keys: [
+      { t: 0, ...STAND, hip: [0, -4], lean: 16, armF: [60, 30], armB: [-60, 30], sx: 1.1, sy: 0.9, extra: { skirt: 0.9, bloom: -16, pad: 10, curl: 0.8, puffy: 1.15 } },
+      { t: 8, ease: 'out', ...STAND, sx: 1, sy: 1 },
+    ],
+  },
   grab: {
     dur: 34, keys: [
       { t: 0, ...STAND },
