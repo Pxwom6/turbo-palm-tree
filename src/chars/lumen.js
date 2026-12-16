@@ -20,7 +20,7 @@ const palette = {
   q: '#3d2236', // lantern glass (dark, warm-tinted)
   g: '#cfe6ff', // glass glint
   r: '#d4421c', f: '#ff9b2f', F: '#ffd862', W: '#fffbe2', // flame: edge / body / bright / white-hot
-  v: '#566cb0', c: '#2e3b78', C: '#1c2352', // midnight coat: highlight / base / shade
+  v: '#6c84cf', c: '#3a4a92', C: '#232b62', // midnight coat: highlight / base / shade
   k: '#5e4363', K: '#352540', // gloves & boots
   i: '#7b5a4c', I: '#462f2e', // pole wood
   t: '#2d2a47', T: '#1b1830', // trousers
@@ -1143,16 +1143,23 @@ function portrait(L) {
   const P = (x, y, k) => L.px(x, y, k);
   const H = (x0, x1, y, k) => L.rect(x0, y, x1, y, k);
 
-  // --- the pole behind the right shoulder
-  for (let t = 0; t <= 44; t++) {
-    const x = 13 + t * 0.2, y = t;
-    P(Math.round(x) - 1, y, 'o'); P(Math.round(x) + 2, y, 'o');
-    P(Math.round(x), y, 'i'); P(Math.round(x) + 1, y, 'I');
+  // --- the pole behind the right shoulder, wick glowing at the top
+  for (let t = 0; t <= 37; t++) {
+    const x = Math.round(12 + t * 0.14), y = t;
+    P(x - 1, y, 'o'); P(x + 2, y, 'o');
+    P(x, y, 'i'); P(x + 1, y, 'I');
   }
-  // brass ferrule, hook and wick flame at the top right
-  R(21, 38, 23, 40, 'o'); R(21, 39, 22, 39, 'y'); P(22, 39, 'Y');
-  P(19, 41, 'o'); P(20, 42, 'o'); P(21, 43, 'o'); P(22, 44, 'o');
-  P(23, 45, 'f'); P(22, 46, 'F'); P(21, 47, 'W'); P(23, 46, 'f'); P(20, 46, 'r');
+  // brass ferrule
+  R(16, 33, 19, 36, 'o'); R(17, 34, 18, 35, 'y'); P(17, 35, 'u'); P(18, 34, 'Y');
+  // hook curling forward and down
+  for (const [x, y] of [[19, 37], [20, 38], [21, 39], [21, 40], [20, 41]]) { P(x + 1, y, 'o'); P(x, y + 1, 'o'); }
+  for (const [x, y] of [[19, 37], [20, 38], [21, 39], [21, 40]]) P(x, y, 'y');
+  P(20, 41, 'Y');
+  // wick flame with a soft halo
+  for (const [x, y] of [[14, 40], [15, 44], [20, 45], [19, 47], [13, 43], [21, 43]]) P(x, y, 'r');
+  R(16, 37, 18, 37, 'o'); P(15, 38, 'o'); P(19, 38, 'o'); P(15, 39, 'o'); P(19, 39, 'o'); P(15, 40, 'o'); P(19, 40, 'o');
+  P(16, 41, 'o'); P(18, 41, 'o'); P(16, 42, 'o'); P(18, 42, 'o'); P(17, 43, 'o');
+  R(16, 38, 18, 39, 'f'); R(16, 40, 18, 40, 'F'); P(17, 41, 'F'); P(17, 42, 'f'); P(17, 39, 'W'); P(17, 40, 'W'); P(16, 38, 'r'); P(18, 38, 'r');
 
   // --- coat shoulders
   L.ellipse(0, 1, 23, 11, 'o');
@@ -1193,25 +1200,25 @@ function portrait(L) {
   // bottom plate
   R(-12, 15, 12, 16, 'o'); H(-11, 11, 16, 'y'); H(-11, -6, 16, 'u'); H(6, 11, 16, 'Y');
 
-  // --- the flame (face)
-  const flame = [
-    // [y, x0, x1, key] rows from bottom to top
-    [18, 0, 6, 'r'], [19, -1, 7, 'f'], [20, -2, 8, 'f'], [21, -2, 8, 'f'], [22, -2, 8, 'f'],
-    [23, -2, 8, 'f'], [24, -2, 8, 'f'], [25, -1, 7, 'f'], [26, -1, 7, 'f'], [27, 0, 7, 'f'],
-    [28, 0, 6, 'f'], [29, 1, 6, 'f'], [30, 1, 5, 'f'], [31, 2, 5, 'f'], [32, 2, 4, 'F'], [33, 3, 4, 'F'], [34, 3, 3, 'W'],
-  ];
-  for (const [y, a, b, k] of flame) H(a, b, y, k);
-  // flame edges
-  for (const [y, a, b] of flame) { if (y < 32) { P(a, y, 'r'); P(b, y, 'r'); } }
-  // bright core
-  R(0, 19, 6, 21, 'F'); R(1, 20, 5, 22, 'F'); R(1, 27, 5, 29, 'F'); R(2, 30, 4, 31, 'F');
-  // eyes: tall, kind ovals of white-hot light
-  R(0, 22, 1, 26, 'W'); R(4, 22, 5, 26, 'W');
-  P(0, 26, 'F'); P(4, 26, 'F'); P(1, 22, 'F'); P(5, 22, 'F');
-  // the soft little mouth-glow
-  H(2, 3, 20, 'W');
+  // --- the flame (face): warm teardrop body with tongues, white-hot eyes
+  const cx = 3;
+  L.ellipse(cx, 23, 7, 5, 'r');
+  L.poly([[cx - 7, 24], [cx + 7, 24], [cx + 4, 31], [cx + 1, 34], [cx + 1, 30], [cx - 2, 33], [cx - 4, 29]], 'r');
+  L.ellipse(cx, 23, 6, 4, 'f');
+  L.poly([[cx - 6, 24], [cx + 6, 24], [cx + 3, 30], [cx + 1, 33], [cx, 29], [cx - 2, 31], [cx - 3, 28]], 'f');
+  // hot core low in the flame, tongues brightening at the tips
+  L.ellipse(cx, 21, 4, 2, 'F'); H(cx - 2, cx + 2, 19, 'F');
+  P(cx + 1, 32, 'F'); P(cx + 1, 31, 'F'); P(cx + 2, 30, 'F'); P(cx - 2, 30, 'F'); P(cx + 1, 33, 'W');
+  // eyes: tall soft ovals, a little dark ring so they read
+  for (const ex0 of [cx - 4, cx + 2]) {
+    R(ex0, 23, ex0 + 1, 27, 'W'); P(ex0 - 1, 24, 'r'); P(ex0 - 1, 25, 'r'); P(ex0 - 1, 26, 'r');
+    P(ex0 + 2, 24, 'r'); P(ex0 + 2, 25, 'r'); P(ex0 + 2, 26, 'r'); P(ex0, 22, 'r'); P(ex0 + 1, 22, 'r'); P(ex0, 28, 'r'); P(ex0 + 1, 28, 'r');
+    P(ex0, 27, 'F'); P(ex0 + 1, 23, 'F');
+  }
+  // small, kind smile of darker flame
+  P(cx - 2, 20, 'r'); P(cx - 1, 19, 'r'); P(cx, 19, 'r'); P(cx + 1, 19, 'r'); P(cx + 2, 20, 'r');
   // glow spilling onto the side pane
-  P(-7, 22, 'r'); P(-7, 23, 'r'); P(-8, 24, 'r'); P(-6, 25, 'r'); P(-7, 26, 'r'); P(-3, 24, 'r'); P(-3, 25, 'r');
+  P(-7, 22, 'r'); P(-7, 23, 'r'); P(-8, 24, 'r'); P(-6, 25, 'r'); P(-7, 26, 'r'); P(-6, 21, 'r');
   // glass glints (top-left light)
   P(8, 33, 'g'); P(9, 32, 'g'); P(8, 32, 'g'); P(7, 33, 'g'); P(-9, 33, 'g'); P(-8, 32, 'g');
 

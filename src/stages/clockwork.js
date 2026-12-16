@@ -280,13 +280,14 @@ export default {
       for (const d of [-1, 1]) {
         const x = d * rad;
         // a standing ring of light at the wave front, trailing a smaller echo
-        for (const [ox, h, aa] of [[0, 16, 1], [-d * 9, 10, 0.6], [-d * 17, 6, 0.35]]) {
-          for (let i = 0; i < 12; i++) {
-            const t = (i / 12) * TAU;
-            R.rect(x + ox + Math.round(Math.cos(t) * 3), -h / 2 - 1 + Math.round(Math.sin(t) * h / 2), 1, 1, i % 3 ? P.cream : P.goldL, al * aa);
+        R.rect(x - 3, -26, 7, 26, P.goldL, al * 0.25);
+        for (const [ox, h, rx, aa] of [[0, 26, 5, 1], [-d * 12, 16, 4, 0.65], [-d * 22, 9, 3, 0.4]]) {
+          for (let i = 0; i < 28; i++) {
+            const t = (i / 28) * TAU;
+            R.rect(x + ox + Math.round(Math.cos(t) * rx), -h / 2 - 1 + Math.round(Math.sin(t) * h / 2), 2, 1, i % 4 ? P.cream : P.goldL, al * aa);
           }
         }
-        R.rect(x - 1, -3, 3, 3, P.cream, al);
+        R.rect(x - 2, -4, 5, 4, P.cream, al);
       }
     }
   },

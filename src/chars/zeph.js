@@ -1096,10 +1096,10 @@ function portrait(L) {
   // white throat on the front side, dark streaks down it
   const fr = [[2, 8], [-2, 13], [-2, 18], [1, 22], [4, 25]];
   for (let k = 0; k < fr.length - 1; k++) L.taper(fr[k][0], fr[k][1], fr[k + 1][0], fr[k + 1][1], 'w', 4, 4);
-  for (let k = 0; k < fr.length - 1; k++) L.line(fr[k][0] - 3, fr[k][1], fr[k + 1][0] - 3, fr[k + 1][1], 'h', 1);
-  L.px(1, 10, 'G'); L.px(0, 11, 'G'); L.px(-1, 14, 'G'); L.px(-1, 15, 'G'); L.px(-1, 18, 'G'); L.px(0, 19, 'G');
-  // back edge shading of the neck
-  for (let k = 0; k < neck.length - 1; k++) L.line(neck[k][0] - 4, neck[k][1], neck[k + 1][0] - 4, neck[k + 1][1], 'G', 1);
+  L.px(1, 10, 'c'); L.px(0, 11, 'G'); L.px(-1, 15, 'c'); L.px(-1, 16, 'G'); L.px(0, 20, 'c');
+  // soft shading down the back of the neck, shadow under the jaw
+  for (let k = 0; k < neck.length - 1; k++) L.line(neck[k][0] - 3, neck[k][1], neck[k + 1][0] - 3, neck[k + 1][1], 'G', 2);
+  L.line(-2, 24, 4, 24, 'W', 1);
   // --- crest plume, swept far back (drawn before the head)
   L.taper(-4, 35, -18, 37, 'c', 4, 2);
   L.taper(-18, 37, -23, 35, 'c', 2, 1);
@@ -1120,13 +1120,13 @@ function portrait(L) {
   L.line(7, 29, 22, 26, 'S', 1);
   L.px(6, 30, 'B');
   // --- eye: gold iris, dark pupil, calm half-closed lid, one glint
-  L.rect(1, 30, 4, 32, 'b');
-  L.rect(3, 30, 3, 31, 'c');
-  L.px(2, 31, 'y');
-  L.line(0, 33, 5, 33, 'c', 1);
-  L.line(1, 32, 4, 32, 'B');
-  L.px(4, 32, 'c'); L.px(3, 32, 'c');
-  L.px(2, 31, 'w');
+  L.rect(1, 30, 4, 31, 'b');
+  L.rect(2, 30, 4, 30, 'B');
+  L.px(3, 31, 'c'); L.px(3, 30, 'c');
+  L.px(1, 31, 'y');
+  L.line(0, 32, 5, 32, 'c', 1);
+  L.px(-1, 32, 'c'); L.px(6, 31, 'c');
+  L.line(1, 29, 4, 29, 'W', 1);
   // --- outline (dark storm indigo, not black)
   const ol = L.c('o');
   B.outline(ol);
