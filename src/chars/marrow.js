@@ -213,12 +213,12 @@ const rig = {
       draw(L, j, p) {
         if (ex(p, 'anchor', 1) < 0.5) return;
         const sw = ex(p, 'aswing', 0);
-        // flukes peek over the back shoulder, shank runs down the back
-        const a = 32 + j.lean + sw;
-        const cx = j.neck[0] - 8, cy = j.neck[1] + 1;
-        drawAnchor(L, cx, cy, a, 1.25);
+        // slung down the back: flukes at the small of the back, ring at the shoulder
+        const a = 180 - j.lean + sw;
+        const bx = j.hip[0] - 8, by = j.hip[1] + 3;
+        drawAnchor(L, bx, by, a, 1.2);
         const r = dirv(a);
-        drawChain(L, cx + r[0] * 16, cy + r[1] * 16, j.hip[0] + 2, j.hip[1] + 3);
+        drawChain(L, bx + r[0] * 15, by + r[1] * 15, j.neck[0] - 1, j.neck[1] - 1);
       },
     },
     // The neck stump while headless: a flickering ghost-light wisp.
@@ -226,7 +226,7 @@ const rig = {
       name: 'stump', z: 'mid',
       draw(L, j, p) {
         const s = ex(p, 'stump', 0);
-        if (s < 0.5) return;
+        if (s < 0.99) return;
         const fl = ex(p, 'wave', 0);
         const x = j.neck[0], y = j.neck[1];
         L.px(x, y + 1, 'b'); L.px(x, y + 2, 'B');
@@ -240,7 +240,7 @@ const rig = {
     {
       name: 'held', z: 'front',
       draw(L, j, p) {
-        if (ex(p, 'held', 0) < 0.5) return;
+        if (ex(p, 'held', 0) < 0.99) return;
         const hp = j.handB;
         const lift = ex(p, 'hatLift', 0);
         const fr = head.frames[ex(p, 'heldFace', 0) > 0.5 ? 'cackle' : 'idle'];
@@ -343,7 +343,7 @@ const myAnims = {
   },
   ledge: {
     loop: true, dur: 48, step: 12, keys: [
-      { t: 0, ...STAND, lean: 4, hip: [0, 0], armF: [172, 6], armB: [166, 8], weapon: 165, legF: [14, -22], legB: [-6, -14], head: [0, -1], ...X({ ...EX0, hem: 4, wave: 0 }) },
+      { t: 0, ...STAND, lean: 4, hip: [0, 0], armF: [172, 6], armB: [166, 8], weapon: -58, legF: [14, -22], legB: [-6, -14], head: [0, -1], ...X({ ...EX0, hem: 4, wave: 0 }) },
       { t: 24, ease: 'io', legF: [8, -16], legB: [-12, -10], ...X({ hem: 8, wave: 3 }) },
       { t: 48, ease: 'io', legF: [14, -22], legB: [-6, -14], ...X({ hem: 4, wave: T }) },
     ],
@@ -374,16 +374,17 @@ const myAnims = {
   taunt: {
     dur: 84, keys: [
       { t: 0, ...STAND },
-      { t: 8, ease: 'out', armB: [-170, 20], lean: 0, headFrame: 'atk' },
-      { t: 12, hide: ['head'], armB: [-175, 15], ...X({ held: 1, stump: 1 }) },
-      { t: 24, ease: 'io', armB: [70, 70], lean: 4, ...X({ held: 1, stump: 1, wave: 2 }) },
-      { t: 34, ease: 'out', ...X({ hatLift: 4, wave: 3 }) },
-      { t: 44, ease: 'in', ...X({ hatLift: 0, heldFace: 1, wave: 4 }) },
-      { t: 50, armB: [74, 64], ...X({ heldFace: 0, wave: 5 }) },
+      { t: 8, ease: 'out', armB: [-172, 20], lean: 0, headFrame: 'atk', armF: [30, 30], weapon: 10 },
+      { t: 11, armB: [-176, 16] },
+      { t: 12, hide: ['head'], ...X({ held: 1, stump: 1 }) },
+      { t: 24, ease: 'io', armB: [96, 12], armF: [40, 20], weapon: 30, lean: -2, ...X({ held: 1, stump: 1, wave: 2 }) },
+      { t: 34, ease: 'out', armB: [104, 8], ...X({ hatLift: 6, wave: 3 }) },
+      { t: 44, ease: 'in', armB: [96, 12], ...X({ hatLift: 0, heldFace: 1, wave: 4 }) },
+      { t: 50, armB: [100, 14], ...X({ heldFace: 0, wave: 5 }) },
       { t: 56, ...X({ heldFace: 1, wave: 6 }) },
       { t: 62, ...X({ heldFace: 0, wave: 7 }) },
-      { t: 72, ease: 'io', armB: [-175, 15], ...X({ wave: 8 }) },
-      { t: 74, hide: [], headFrame: 'idle', ...X({ held: 0, stump: 0 }) },
+      { t: 72, ease: 'io', armB: [-176, 16], armF: [30, 30], ...X({ wave: 8 }) },
+      { t: 73, hide: [], headFrame: 'idle', ...X({ held: 0, stump: 0 }) },
       { t: 84, ease: 'io', ...STAND },
     ],
   },

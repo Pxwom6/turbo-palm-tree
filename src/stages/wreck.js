@@ -23,7 +23,7 @@ const NET = { x: 95, y: -62, w: 70 };            // hanging cargo net
 const T_LEN = 156, T_N = 50, T_R0 = 15, T_R1 = 3;
 const BASES = { '-1': 180, '1': -88 };           // side +1 = left half (swings right), -1 = right half (swings left)
 const BASE_Y = 6;
-const HZ = { bkb: 4, kbg: 4.7, angle: 62 };   // slam knockback (tuned: no KO below ~100 % on any fighter)
+const HZ = { bkb: 4, kbg: 4.0, angle: 62 };   // slam knockback (tuned: the lightest fighter survives to ~95 %)
 // Event timeline (frames relative to the start of the event)
 const K_RISE = 30, K_SLAM0 = 96, K_SLAM1 = 110, K_REST = 158, K_END = 200;
 

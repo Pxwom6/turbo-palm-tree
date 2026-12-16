@@ -1065,7 +1065,7 @@ const moves = {
   bair: {
     anim: 'bair', total: 32, landLag: 9, autocancel: [3, 22], sfx: { 6: 'swingM' },
     hitboxes: [
-      { start: 7, end: 11, at: 'chest', off: [-7, 0], r: 8, dmg: 12, angle: 145, bkb: 3.0, kbg: 4.7 },
+      { start: 7, end: 11, at: 'chest', off: [-7, 0], r: 8, dmg: 12, angle: 145, bkb: 3.0, kbg: 4.3 },
       { start: 12, end: 16, at: 'chest', off: [-6, 0], r: 7, dmg: 8, angle: 145, bkb: 2.7, kbg: 2.6 },
     ],
   },

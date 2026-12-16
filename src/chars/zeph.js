@@ -121,19 +121,26 @@ function drawNeck(L, j, p) {
   }
   for (let i = 0; i < n; i++) {
     const t = i / n;
-    L.taper(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 'g', t < 0.3 ? 5 : 4, t < 0.25 ? 4 : 3);
+    L.taper(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 'g', t < 0.3 ? 5 : 4, t < 0.2 ? 4 : 3);
   }
-  // white throat along the front edge, with dark streaks
-  for (let i = 1; i < n; i++) {
-    const q = pts[i];
-    const tx = pts[i + 1][0] - pts[i - 1][0], ty = pts[i + 1][1] - pts[i - 1][1];
-    const m = Math.hypot(tx, ty) || 1;
-    let nx = ty / m, ny = -tx / m; // right-hand normal
-    if (nx * flip < 0) { nx = -nx; ny = -ny; }
-    L.px(q[0] + nx * 1.2, q[1] + ny * 1.2, 'w');
-    L.px(q[0] + nx * 0.4, q[1] + ny * 0.4, (i === 3 || i === 6) ? 'G' : 'w');
-  }
-  L.shade('g', 'G', 'h');
+  // offset rails along the curve: white throat in front, shaded nape behind
+  const rail = (off) => {
+    const out = [];
+    for (let i = 0; i <= n; i++) {
+      const p0 = pts[Math.max(0, i - 1)], p1 = pts[Math.min(n, i + 1)];
+      const tx = p1[0] - p0[0], ty = p1[1] - p0[1];
+      const m = Math.hypot(tx, ty) || 1;
+      let nx = ty / m, ny = -tx / m;
+      if (nx * flip < 0) { nx = -nx; ny = -ny; }
+      out.push([pts[i][0] + nx * off, pts[i][1] + ny * off]);
+    }
+    return out;
+  };
+  const fr = rail(0.9), bk = rail(-1.1);
+  for (let i = 1; i < n; i++) L.line(fr[i][0], fr[i][1], fr[i + 1][0], fr[i + 1][1], 'w', 1);
+  for (let i = 0; i < n - 3; i++) L.line(bk[i][0], bk[i][1], bk[i + 1][0], bk[i + 1][1], 'G', 1);
+  // a few dark streaks down the throat
+  L.px(fr[3][0], fr[3][1], 'G'); L.px(fr[6][0], fr[6][1], 'G');
 }
 
 // Dark crest plume swept back from the crown.
@@ -166,12 +173,12 @@ function drawSash(L, j, p) {
     for (let i = 0; i < 4; i++) {
       const a = (base + da + Math.sin(ph + i * 1.1 + k) * (8 + i * 5)) * D2R;
       const nx = x + Math.sin(a) * seg, ny = y - Math.cos(a) * seg;
-      L.taper(x, y, nx, ny, col, 2, i < 3 ? 2 : 1);
+      L.taper(x, y, nx, ny, col, i < 1 ? 2 : 1, 1);
       x = nx; y = ny;
     }
   };
-  ribbon(9, 16, 1.7, 'S');
-  ribbon(12, 0, 0, 's');
+  ribbon(11, 18, 1.7, 'S');
+  ribbon(15, 0, 0, 's');
   L.shade('s', 'S', 'y');
 }
 
@@ -220,7 +227,6 @@ const rig = {
       L.line(bx, by, bx + dx * 3, by + dy * 3, 'b', 2);
       L.shade('b', 'B', null);
       L.line(hx - dx * 2, hy - dy * 2, hx + dx * 2, hy + dy * 2, 's', 2);
-      L.px(tx, ty, 'y');
     },
   },
   extras: [
@@ -375,7 +381,7 @@ const anims = {
   },
   win: {
     loop: true, dur: 96, step: 8, keys: [
-      { t: 0, ...STAND, headFrame: 'calm', head: [2, 9], legF: { to: [1, 0] }, legB: [55, -125], ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-60, 0], plume: -105, grip: 11 } },
+      { t: 0, ...STAND, headFrame: 'calm', head: [2, 9], legF: { to: [1, 0] }, legB: [88, -150], ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-60, 0], plume: -105, grip: 11 } },
       { t: 48, ease: 'io', hip: [0, 0], head: [2, 10], extra: { sash: [-52, 3.1], plume: -98 } },
       { t: 96, ease: 'io', hip: [0, -1], head: [2, 9], extra: { sash: [-60, 6.28], plume: -105 } },
     ],
@@ -593,7 +599,7 @@ const anims = {
   // Still Water: one-legged meditation with the staff upright.
   meditate: {
     loop: true, dur: 96, step: 8, keys: [
-      { t: 0, ...STAND, headFrame: 'calm', lean: 2, head: [2, 9], legF: { to: [1, 0] }, legB: [55, -125], ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-40, 0], plume: -80, grip: 11 } },
+      { t: 0, ...STAND, headFrame: 'calm', lean: 2, head: [2, 9], legF: { to: [1, 0] }, legB: [88, -150], ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-40, 0], plume: -80, grip: 11 } },
       { t: 48, ease: 'io', hip: [0, 0], head: [2, 10], extra: { sash: [-30, 3.1], plume: -70 } },
       { t: 96, ease: 'io', hip: [0, -1], head: [2, 9], extra: { sash: [-40, 6.28], plume: -80 } },
     ],
@@ -601,12 +607,12 @@ const anims = {
   meditateIn: {
     dur: 10, keys: [
       { t: 0, ...STAND },
-      { t: 10, ease: 'io', headFrame: 'calm', lean: 2, head: [2, 9], legF: { to: [1, 0] }, legB: [55, -125], ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-40, 0], plume: -80, grip: 11 } },
+      { t: 10, ease: 'io', headFrame: 'calm', lean: 2, head: [2, 9], legF: { to: [1, 0] }, legB: [88, -150], ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-40, 0], plume: -80, grip: 11 } },
     ],
   },
   meditateOut: {
     dur: 14, keys: [
-      { t: 0, ...STAND, headFrame: 'calm', lean: 2, head: [2, 9], legF: { to: [1, 0] }, legB: [55, -125], ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-40, 0], plume: -80, grip: 11 } },
+      { t: 0, ...STAND, headFrame: 'calm', lean: 2, head: [2, 9], legF: { to: [1, 0] }, legB: [88, -150], ...sa(10, 80, 178), armB: [60, 110], extra: { sash: [-40, 0], plume: -80, grip: 11 } },
       { t: 6, ease: 'out', headFrame: 'idle', legB: { to: [-4, 0] } },
       { t: 14, ease: 'io', ...STAND },
     ],

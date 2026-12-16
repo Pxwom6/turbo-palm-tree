@@ -872,7 +872,7 @@ function addChill(f, t, n = 1) {
       f.world.emit({ type: 'fx', name: 'iceBreak', x: t.x, y: t.y - t.stats.h * 0.5, dir: 1 });
       f.sfx('freeze', 0.8);
     } else {
-      t.applyEffect('freeze', 34, f);
+      t.applyEffect('freeze', 24, f);
     }
     return;
   }
@@ -997,9 +997,10 @@ const moves = {
   fair: {
     anim: 'fair', total: 30, landLag: 9, autocancel: [3, 22], sfx: { 5: 'swingM' },
     hitboxes: [
-      { start: 6, end: 9, at: 'handF', r: 6.5, dmg: 9, angle: 40, bkb: 2.8, kbg: 3.6 },
-      { start: 6, end: 9, at: 'elF', r: 5, dmg: 9, angle: 40, bkb: 2.7, kbg: 3.2 },
+      { start: 6, end: 9, at: 'handF', r: 6.5, dmg: 9, angle: 40, bkb: 2.8, kbg: 3.6, ...ICE },
+      { start: 6, end: 9, at: 'elF', r: 5, dmg: 9, angle: 40, bkb: 2.7, kbg: 3.2, ...ICE },
     ],
+    onHit: chillOnHit(1),
   },
   bair: {
     anim: 'bair', total: 28, landLag: 9, autocancel: [3, 20], sfx: { 5: 'swingM' },
@@ -1012,9 +1013,10 @@ const moves = {
   uair: {
     anim: 'uair', total: 26, landLag: 7, autocancel: [3, 18], sfx: { 4: 'swingS' },
     hitboxes: [
-      { start: 5, end: 9, at: 'handF', r: 7, dmg: 8, angle: 85, bkb: 2.6, kbg: 2.9 },
-      { start: 5, end: 9, at: 'handB', r: 6, dmg: 7, angle: 85, bkb: 2.6, kbg: 2.6 },
+      { start: 5, end: 9, at: 'handF', r: 7, dmg: 8, angle: 85, bkb: 2.6, kbg: 2.9, ...ICE },
+      { start: 5, end: 9, at: 'handB', r: 6, dmg: 7, angle: 85, bkb: 2.6, kbg: 2.6, ...ICE },
     ],
+    onHit: chillOnHit(1),
   },
   dair: {
     anim: 'dair', total: 34, landLag: 13, autocancel: [4, 26], sfx: { 7: 'swingM' },
@@ -1053,7 +1055,7 @@ const moves = {
             f.fx('pip:flake', { x: 9, y: 12 });
           }
           if (md.pack % 9 === 1) f.fx('pip:frost', { x: 8, y: 6 });
-          f.setAnim(size === 1 ? 'nspecial' : 'nspecial' + size, 0);
+          f.setAnim(size === 1 ? 'nspecial' : 'nspecial' + size, 0); f.af = f.mf;
         }
       }
       if (t === 19) {
@@ -1076,7 +1078,7 @@ const moves = {
       if (!f.ground && t > 8 && t < 30) f.vx *= 0.99;
     },
     hitboxes: [
-      { start: 8, end: 16, at: 'head', r: 7, dmg: 10, angle: 35, bkb: 3.2, kbg: 2.6 },
+      { start: 8, end: 16, at: 'head', r: 7, dmg: 9, angle: 35, bkb: 3.1, kbg: 2.5 },
       { start: 17, end: 32, at: 'head', r: 6, dmg: 6, angle: 42, bkb: 2.6, kbg: 1.8 },
     ],
     ai: { type: 'rush', range: [30, 150], recovery: 'side' },

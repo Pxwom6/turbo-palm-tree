@@ -966,7 +966,7 @@ function findLedge(f, w) {
     let u = ((l.x - h[0]) * dx + (l.y - h[1]) * dy) / L2;
     u = Math.max(0, Math.min(1, u));
     const d = Math.hypot(l.x - (h[0] + dx * u), l.y - (h[1] + dy * u));
-    if (d <= 20) return l;
+    if (d <= 24) return l;
   }
   return null;
 }
@@ -1259,21 +1259,27 @@ function portrait(L) {
   leaf(L, 9, 9, 116, 18, 5.5, 'm', 'M', 'n');
   L.rect(-3, 7, 3, 12, 'M'); L.rect(-3, 9, -1, 12, 'm');
 
-  // --- the bloom: a dome of magenta filaments, spiky at the rim
-  const BX = 1, BY = 30;
-  L.ellipse(BX, BY + 5, 13, 7, 'p');
-  for (let k = 0; k < 25; k++) {
-    const u = k / 24 - 0.5;
-    const d = dirv(180 + u * 172);
-    const len = 15 + (k % 3) * 1.6 - Math.abs(u) * 5;
-    const c = u > 0.22 ? 'P' : 'p';
-    L.line(BX + d[0] * 6, BY + d[1] * 6, BX + d[0] * len, BY + d[1] * len, c, k % 2 ? 1 : 2);
-    L.px(BX + d[0] * (len + 1), BY + d[1] * (len + 1), u < 0.05 ? 'q' : c);
+  // --- the bloom: a dense dome of magenta filaments, tufted at the rim
+  const BX = 1, BY = 31;
+  L.ellipse(BX, BY + 6, 14, 8, 'p');
+  for (let k = 0; k < 29; k++) {
+    const u = k / 28 - 0.5;
+    const d = dirv(180 + u * 166);
+    const len = 14 + (k % 2) * 1.8 - Math.abs(u) * 4;
+    const c = u > 0.18 ? 'P' : 'p';
+    L.line(BX + d[0] * 5, BY + d[1] * 5, BX + d[0] * len, BY + d[1] * len, c, 2);
+  }
+  for (let k = 0; k < 29; k += 2) {
+    const u = k / 28 - 0.5;
+    const d = dirv(180 + u * 166);
+    const len = 14 + 1.8 - Math.abs(u) * 4;
+    if (u < 0.1) L.line(BX + d[0] * (len - 4), BY + d[1] * (len - 4), BX + d[0] * len, BY + d[1] * len, u < -0.1 ? 'q' : 'p', 1);
+    L.px(BX + d[0] * (len + 1), BY + d[1] * (len + 1), u < 0.1 ? 'q' : 'p');
   }
   // strand shading inside the dome: light upper-left, deep magenta lower-right
   for (let y = BY; y <= BY + 18; y++) for (let x = -14; x <= 16; x++) {
-    if (!inE(x, y, BX, BY + 5, 12, 7)) continue;
-    const v = (x - BX) * 0.5 - (y - BY - 5) * 0.8;
+    if (!inE(x, y, BX, BY + 6, 13, 7)) continue;
+    const v = (x - BX) * 0.5 - (y - BY - 6) * 0.8;
     const strand = ((x * 2 + y) % 5 + 5) % 5 === 0;
     if (v > 3.5 || (strand && v > -1)) L.px(x, y, 'P');
     else if (v < -4.5 && !strand) L.px(x, y, 'q');
@@ -1287,12 +1293,22 @@ function portrait(L) {
     if (v > 6.5) L.px(x, y, 'G');
     else if (v < -7.5) L.px(x, y, 'l');
   }
-  // bract scales cupping the bloom (point upward)
+  // bract scales cupping the bloom (pointing up, overlapping its base)
   for (let k = -5; k <= 5; k++) {
-    const x = k * 2.5 + 0.5, y = FY + 10 - Math.abs(k) * 0.8;
-    L.poly([[x - 2, y - 1], [x + 2, y - 1], [x, y + 4]], k < 1 ? 'l' : 'g');
-    L.px(x + 1, y, 'G'); L.px(x, y + 4, k < 1 ? 'l' : 'G');
+    const x = k * 2.4 + 0.5, y = FY + 11 - Math.abs(k) * 0.9;
+    const c = k < 0 ? 'l' : k < 3 ? 'g' : 'G';
+    L.poly([[x - 2, y - 2], [x + 2, y - 2], [x, y + 3]], c);
+    L.px(x, y + 3, c);
+    L.px(x + 1, y - 1, k < 0 ? 'g' : 'G');
   }
+  for (let k = -4; k <= 5; k++) { const x = k * 2.4 - 0.7, y = FY + 9 - Math.abs(k) * 0.9; L.px(x, y, 'G'); }
+  // scale chevrons on the lower bulb
+  for (const [x, y] of [[-10, FY - 5], [-7, FY - 9], [9, FY - 6], [6, FY - 9], [11, FY - 1], [-12, FY - 1]]) {
+    L.px(x, y, 'G'); L.px(x - 1, y + 1, 'G'); L.px(x + 1, y + 1, 'G'); L.px(x, y + 1, x < 0 ? 'l' : 'g');
+  }
+  // pollen caught in the bloom
+  for (const [x, y] of [[-6, 40], [-2, 43], [3, 39], [-9, 36], [6, 42]]) L.px(x, y, 'y');
+  L.px(-5, 41, 'Y');
   // spiky side bracts
   L.poly([[-12, FY + 3], [-18, FY + 6], [-12, FY]], 'g'); L.px(-17, FY + 5, 'l');
   L.poly([[12, FY + 3], [18, FY + 6], [12, FY]], 'G');

@@ -739,7 +739,7 @@ const anims = {
 // Wisp bookkeeping
 
 const MAX_WISPS = 3;
-const ORBIT_RX = 24, ORBIT_RY = 14, ORBIT_SPEED = 0.055;
+const ORBIT_RX = 26, ORBIT_RY = 15, ORBIT_SPEED = 0.055;
 
 function myWisps(f, w) {
   const out = [];
@@ -868,7 +868,7 @@ const moves = {
       15: (f) => { const t = f.jointPos('wTip'); f.fx('lumen:burst', { world: true, x: t[0], y: t[1] + 4 }); f.sfx('explode', 0.5); },
     },
     hitboxes: [
-      { start: 13, end: 16, at: 'wTip', off: [0, -3], r: 9, dmg: 16, angle: 38, bkb: 3.4, kbg: 6.3, element: 'fire' },
+      { start: 13, end: 16, at: 'wTip', off: [0, -3], r: 9, dmg: 17, angle: 38, bkb: 3.4, kbg: 6.3, element: 'fire' },
       { start: 13, end: 16, at: 'wMid', r: 6, dmg: 12, angle: 40, bkb: 3.2, kbg: 5.0 },
     ],
   },
@@ -914,7 +914,7 @@ const moves = {
   uair: {
     anim: 'uair', total: 32, landLag: 8, autocancel: [3, 22], sfx: { 5: 'swingM' }, trail: TRAIL(5, 12),
     hitboxes: [
-      { start: 6, end: 10, at: 'wTip', r: 7, dmg: 9, angle: 85, bkb: 2.7, kbg: 3.0, ...LIGHT },
+      { start: 6, end: 10, at: 'wTip', r: 7, dmg: 10, angle: 85, bkb: 2.7, kbg: 3.0, ...LIGHT },
       { start: 6, end: 10, at: 'wMid', r: 6, dmg: 7, angle: 90, bkb: 2.6, kbg: 2.6 },
     ],
   },
@@ -1024,12 +1024,14 @@ const moves = {
 // ---------------------------------------------------------------------------
 // Projectiles
 
-const wispHit = { dmg: 4, angle: 60, bkb: 2.2, kbg: 0.9, element: 'light', dir: 'away' };
+const wispHit = { dmg: 4, angle: 60, bkb: 2.2, kbg: 0.9, element: 'light', dir: 'away', rehit: 40 };
 
 const projectiles = {
   wisp: {
-    r: 5, life: 840, collide: 'none', reflectable: false, minBreak: 7, blinkOut: 90,
+    r: 5, life: 840, collide: 'none', reflectable: false, minBreak: 7, blinkOut: 90, pierce: true,
     hit: (p) => (p.age > 10 ? wispHit : null),
+    // A wisp spends itself on whatever it touches, but merely glances off a shield.
+    onHit(p, t, w, res) { if (res !== 'shield') p.kill(); },
     onFrame(p, w) {
       const f = w.fighters[p.data.home];
       if (!f || f.dead || !f.data || f.data.token !== p.data.token) { p.data.launched = true; popAt(w, p, p.owner); p.kill(); return; }
