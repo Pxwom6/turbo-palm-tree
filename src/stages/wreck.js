@@ -162,12 +162,12 @@ export default {
     R.sprite(cap, side > 0 ? -112 : 30, rail ? -16 : 0);
     // Warning shadow on the threatened half of the deck
     if (k < K_SLAM1) {
-      const a = (k < K_RISE ? k / K_RISE : 1) * (0.45 + 0.2 * Math.sin(k * 0.3));
+      const a = (k < K_RISE ? k / K_RISE : 1) * (0.62 + 0.22 * Math.sin(k * 0.3));
       const x0 = side > 0 ? bx : bx - T_LEN, w = T_LEN;
       R.rect(x0 + 2, 1, w - 4, 5, '#120a1e', a);
       R.rect(x0 + 10, 0, w - 20, 1, '#120a1e', a * 0.6);
       // sea water sloshing over the threatened planks
-      for (let i = 0; i < 9; i++) { const xx = x0 + ((i * 31 + k * (side > 0 ? 1.1 : -1.1) + w * 4) % w); R.rect(xx, 2 + (i % 2) * 2, 5 + (i % 3) * 2, 1, '#9fdcdc', a); }
+      for (let i = 0; i < 9; i++) { const xx = x0 + ((i * 31 + k * (side > 0 ? 1.1 : -1.1) + w * 4) % w); R.rect(xx, 2 + (i % 2) * 2, 5 + (i % 3) * 2, 1, '#9fdcdc', Math.min(1, a * 1.4)); }
     }
   },
 

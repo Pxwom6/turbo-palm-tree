@@ -236,7 +236,7 @@ const extras = [
 
 const rig = {
   hipH: 19,
-  frame: { w: 120, h: 116, ox: 60, oy: 96 },
+  frame: { w: 120, h: 128, ox: 60, oy: 96 },
   torso,
   head,
   armF: { len: [7, 6], w: [3, 3], col: ['c', 'c'], sh: ['C', 'C'], hi: ['v', null], hand: { d: 3, col: 'k', sh: 'K' } },

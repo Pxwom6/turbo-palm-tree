@@ -406,23 +406,23 @@ const anims = {
     dur: 16, keys: [
       { t: 0, ...STAND },
       { t: 2, ease: 'out', headFrame: 'atk', head: [0, 9], lean: 0 },
-      { t: 4, ease: 'in', head: [13, 5], lean: 12, hip: [1, -2] },
-      { t: 7, head: [12, 5] },
+      { t: 4, ease: 'in', head: [13, 1], lean: 14, hip: [1, -2] },
+      { t: 7, head: [12, 1] },
       { t: 16, ease: 'io', ...STAND },
     ],
   },
   jab2: {
     dur: 16, keys: [
-      { t: 0, ...STAND, headFrame: 'atk', head: [10, 6], lean: 10, hip: [1, -2] },
+      { t: 0, ...STAND, headFrame: 'atk', head: [10, 2], lean: 12, hip: [1, -2] },
       { t: 2, ease: 'out', head: [2, 8], lean: 2 },
-      { t: 4, ease: 'in', head: [14, 3], lean: 16, hip: [2, -3] },
-      { t: 7, head: [13, 3] },
+      { t: 4, ease: 'in', head: [14, -2], lean: 18, hip: [2, -3] },
+      { t: 7, head: [13, -2] },
       { t: 16, ease: 'io', ...STAND },
     ],
   },
   jab3: {
     dur: 28, keys: [
-      { t: 0, ...STAND, headFrame: 'atk', head: [10, 4], lean: 12, hip: [1, -2] },
+      { t: 0, ...STAND, headFrame: 'atk', head: [10, -1], lean: 14, hip: [1, -2] },
       { t: 4, ease: 'out', head: [2, 7], lean: -4, hip: [-2, -2], ...sa(-40, 110, 90), extra: { grip: 14 } },
       { t: 7, ease: 'in', lean: 16, hip: [3, -3], head: [6, 6], ...sa(85, 5, 90), legF: { to: [10, 0] }, extra: { sash: [-90, 1] } },
       { t: 12, ...sa(88, 2, 90) },
@@ -551,8 +551,8 @@ const anims = {
   dair: {
     dur: 40, keys: [
       { t: 0, ...AIR },
-      { t: 7, ease: 'out', headFrame: 'atk', hip: [0, 4], lean: 10, legF: [80, -120], legB: [60, -110], ...sa(120, 20, 150), armB: [-120, 10], extra: { sash: [-160, 1] } },
-      { t: 10, ease: 'in', hip: [0, 0], lean: 0, legF: [4, 0], legB: [-4, 0], footF: 20, footB: 10 },
+      { t: 5, ease: 'out', headFrame: 'atk', hip: [0, 4], lean: 10, legF: [80, -120], legB: [60, -110], ...sa(120, 20, 150), armB: [-120, 10], extra: { sash: [-160, 1] } },
+      { t: 8, ease: 'in', hip: [0, 0], lean: 0, legF: [4, 0], legB: [-4, 0], footF: 20, footB: 10 },
       { t: 22, legF: [6, -4], legB: [-6, -4] },
       { t: 40, ease: 'io', ...AIR },
     ],
@@ -652,7 +652,7 @@ const moves = {
     anim: 'jab', total: 16, sfx: { 3: 'swingS' },
     next: { from: 7, move: 'jab2' },
     hitboxes: [
-      { start: 4, end: 6, at: 'headAt', off: [9, 3], r: 4, dmg: 2.5, angle: 75, bkb: 1.6, kbg: 0.3 },
+      { start: 4, end: 6, at: 'headAt', off: [9, 3], r: 5, dmg: 2.5, angle: 75, bkb: 1.6, kbg: 0.3 },
       { start: 4, end: 6, at: 'headAt', off: [3, 3], r: 4, dmg: 2.5, angle: 75, bkb: 1.6, kbg: 0.3 },
     ],
   },
@@ -660,7 +660,7 @@ const moves = {
     anim: 'jab2', total: 16, sfx: { 3: 'swingS' },
     next: { from: 7, move: 'jab3' },
     hitboxes: [
-      { start: 4, end: 6, at: 'headAt', off: [9, 3], r: 4, dmg: 2.5, angle: 70, bkb: 1.6, kbg: 0.3 },
+      { start: 4, end: 6, at: 'headAt', off: [9, 3], r: 5, dmg: 2.5, angle: 70, bkb: 1.6, kbg: 0.3 },
       { start: 4, end: 6, at: 'headAt', off: [3, 3], r: 4, dmg: 2.5, angle: 70, bkb: 1.6, kbg: 0.3 },
     ],
   },
@@ -758,11 +758,12 @@ const moves = {
     ],
   },
   dair: {
-    anim: 'dair', total: 40, landLag: 14, autocancel: [5, 30], sfx: { 9: 'swingM' },
+    anim: 'dair', total: 40, landLag: 14, autocancel: [4, 30], sfx: { 7: 'swingM' },
     hitboxes: [
-      { start: 10, end: 12, at: 'footF', r: 6, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
-      { start: 10, end: 12, at: 'footB', r: 6, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
-      { start: 13, end: 22, at: 'footF', r: 5, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8, group: 1 },
+      { start: 8, end: 10, at: 'footF', r: 7, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
+      { start: 8, end: 10, at: 'footB', r: 6, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
+      { start: 11, end: 22, at: 'footF', r: 6, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
+      { start: 11, end: 22, at: 'kneeF', r: 6, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
     ],
   },
 

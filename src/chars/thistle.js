@@ -761,8 +761,8 @@ const moves = {
     events: { 16: (f) => { f.fx('thistle:crack', { x: 46, y: 18 }); f.sfx('zap', 0.4); } },
     hitboxes: [
       { start: 15, end: 17, at: 'wTip', r: 8, dmg: 17, angle: 38, bkb: 3.4, kbg: 6.3, ...PLANT, sfx: 'hitSlashL' },
-      { start: 15, end: 17, at: 'wMid', r: 7, dmg: 14, angle: 40, bkb: 3.2, kbg: 5.6 },
-      { start: 15, end: 17, at: 'handF', r: 6, dmg: 12, angle: 42, bkb: 3.1, kbg: 5.0 },
+      { start: 15, end: 17, at: 'wMid', r: 7, dmg: 15, angle: 40, bkb: 3.3, kbg: 6.0 },
+      { start: 15, end: 17, at: 'handF', r: 6, dmg: 13, angle: 42, bkb: 3.2, kbg: 5.5 },
     ],
   },
   ustrong: {
@@ -777,9 +777,9 @@ const moves = {
     anim: 'dstrong', total: 52, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 10: 'swingM', 18: 'swingL' }, trail: TRAIL(10, 26),
     hitboxes: [
       { start: 12, end: 15, at: 'wTip', r: 7, dmg: 14, angle: 28, bkb: 3.2, kbg: 5.2, ...PLANT },
-      { start: 12, end: 15, at: 'wMid', r: 6, dmg: 12, angle: 30, bkb: 3.1, kbg: 4.8 },
+      { start: 12, end: 15, at: 'wMid', r: 6, dmg: 13, angle: 30, bkb: 3.2, kbg: 5.3 },
       { start: 20, end: 23, at: 'wTip', r: 7, dmg: 15, angle: 150, bkb: 3.3, kbg: 5.5, ...PLANT },
-      { start: 20, end: 23, at: 'wMid', r: 6, dmg: 12, angle: 150, bkb: 3.1, kbg: 4.9 },
+      { start: 20, end: 23, at: 'wMid', r: 6, dmg: 13, angle: 150, bkb: 3.2, kbg: 5.4 },
     ],
   },
 
@@ -800,8 +800,8 @@ const moves = {
   bair: {
     anim: 'bair', total: 32, landLag: 10, autocancel: [4, 22], sfx: { 7: 'swingL' }, trail: TRAIL(7, 15),
     hitboxes: [
-      { start: 9, end: 13, at: 'wTip', r: 7, dmg: 12, angle: 145, bkb: 3.0, kbg: 4.5, ...PLANT },
-      { start: 9, end: 13, at: 'wMid', r: 6, dmg: 9, angle: 145, bkb: 2.8, kbg: 3.0 },
+      { start: 9, end: 13, at: 'wTip', r: 7, dmg: 12, angle: 145, bkb: 3.1, kbg: 4.8, ...PLANT },
+      { start: 9, end: 13, at: 'wMid', r: 6, dmg: 10, angle: 145, bkb: 2.9, kbg: 3.8 },
     ],
   },
   uair: {
