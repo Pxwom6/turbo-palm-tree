@@ -432,9 +432,9 @@ const anims = {
   },
   win: {
     loop: true, dur: 48, step: 6, keys: [
-      { t: 0, ...STAND, headFrame: 'smug', lean: -4, armF: [150, 30], weapon: 40, armB: [-30, 90], extra: { curl: 1.2, bloom: -6, skirt: 0.2, pad: -4 } },
-      { t: 24, ease: 'io', hip: [0, 1], armF: [160, 24], extra: { curl: 1.35, bloom: 6, skirt: 0.35, pad: 4 } },
-      { t: 48, ease: 'io', hip: [0, 0], armF: [150, 30], extra: { curl: 1.2, bloom: -6, skirt: 0.2, pad: -4 } },
+      { t: 0, ...STAND, headFrame: 'smug', lean: -4, armF: [110, -10], weapon: -30, armB: [-20, 100], extra: { curl: 1.0, wave: 0, bloom: -6, skirt: 0.2, pad: -4 } },
+      { t: 24, ease: 'io', hip: [0, 1], armF: [118, -14], extra: { curl: 1.2, wave: 4, bloom: 6, skirt: 0.35, pad: 4 } },
+      { t: 48, ease: 'io', hip: [0, 0], armF: [110, -10], extra: { curl: 1.0, wave: 8, bloom: -6, skirt: 0.2, pad: -4 } },
     ],
   },
   lose: {
@@ -447,10 +447,11 @@ const anims = {
   taunt: {
     dur: 70, keys: [
       { t: 0, ...STAND },
-      { t: 10, ease: 'out', headFrame: 'smug', lean: -6, armF: [100, 70], weapon: 80, armB: [-40, 80], extra: { curl: 1.6, bloom: -10 } },
-      { t: 24, ease: 'io', armF: [110, 60], extra: { curl: 1.8, bloom: 6, skirt: 0.3 } },
-      { t: 38, ease: 'io', armF: [100, 70], extra: { curl: 1.6, bloom: -6, skirt: 0.1 } },
-      { t: 52, ease: 'io', armF: [110, 60], extra: { curl: 1.8, bloom: 6, skirt: 0.3 } },
+      { t: 8, ease: 'out', headFrame: 'blink', lean: -4, armF: [85, 0], weapon: -30, armB: [-20, 110], extra: { curl: 1.5, wave: 0 } },
+      { t: 20, ease: 'io', headFrame: 'smug', armF: [92, -4], extra: { curl: 0.6, wave: 4, bloom: 6, skirt: 0.25 } },
+      { t: 32, ease: 'io', armF: [85, 0], extra: { curl: 1.5, wave: 8, bloom: -6, skirt: 0.1 } },
+      { t: 44, ease: 'io', armF: [92, -4], extra: { curl: 0.6, wave: 12, bloom: 6, skirt: 0.25 } },
+      { t: 56, ease: 'io', armF: [85, 0], extra: { curl: 1.5, wave: 16, bloom: 0 } },
       { t: 70, ease: 'io', ...STAND },
     ],
   },
@@ -639,8 +640,8 @@ Object.assign(anims, {
     dur: 42, keys: [
       { t: 0, ...STAND },
       { t: 8, ease: 'out', headFrame: 'atk', hip: [0, -4], lean: 18, armF: [20, 90], armB: [20, 90], extra: { bloom: 0, puffy: 0.6, skirt: 0.0, curl: 1.4 } },
-      { t: 13, ease: 'in', headFrame: 'smug', hip: [0, 1], lean: -6, armF: [140, 20], armB: [-140, 20], extra: { puffy: 1.45, skirt: 1.0, pad: 24, curl: 1.0 } },
-      { t: 24, extra: { puffy: 1.35, skirt: 0.8 } },
+      { t: 13, ease: 'in', headFrame: 'smug', hip: [0, 1], lean: -6, armF: [125, 0], weapon: 10, armB: [-140, 20], extra: { puffy: 1.45, skirt: 1.0, pad: 24, curl: -0.6, wave: 4 } },
+      { t: 24, extra: { puffy: 1.35, skirt: 0.8, wave: 9 } },
       { t: 42, ease: 'io', ...STAND },
     ],
   },

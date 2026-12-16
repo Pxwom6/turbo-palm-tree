@@ -1414,21 +1414,25 @@ function fillShaded(P, inside, x0, x1, y0, y1, cx, cy, r, keys, bias) {
 }
 
 function portrait(L) {
-  // --- shell dome behind the shoulder, six bands
-  part(L, (P) => {
-    const cx = -14, cy = 15, r = 15;
-    fillShaded(P, (x, y) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r, -30, 2, 0, 31, cx, cy, r, ['A', 'a', 'i']);
-    for (let k = -2; k <= 3; k++) {
-      const bx = cx + k * 4.2;
-      for (let y = 0; y <= 31; y++) {
-        const dy = y - cy;
-        if (Math.abs(dy) > r - 1) continue;
-        const half = Math.sqrt(r * r - dy * dy);
-        const x = Math.round(cx + (bx - cx) * half / r + 1.5 * (1 - half / r));
-        if ((x - cx) ** 2 + dy * dy < (r - 0.6) ** 2) P.px(x, y, tone3(x, y, cx, cy, r, ['L', 'A', 'a']));
-      }
+  // --- shell dome behind the shoulder: overlapping banded plates
+  {
+    const cx = -12, cy = 17, r = 17;
+    for (let k = 5; k >= 0; k--) {
+      const bx = cx - 10 + k * 4.3;
+      const half = Math.sqrt(Math.max(4, r * r - (bx - cx) ** 2));
+      part(L, (P) => {
+        for (let y = Math.floor(cy - half); y <= Math.ceil(cy + half); y++) for (let x = Math.floor(bx - 4); x <= Math.ceil(bx + 4); x++) {
+          const e = ((x - bx) ** 2) / 13 + ((y - cy) ** 2) / (half * half);
+          if (e > 1) continue;
+          let t = tone3(x, y, cx, cy, r + 2, ['A', 'a', 'i']);
+          if (x - bx < -1.5 && t === 'a') t = 'i';
+          if (x - bx > 1.8) t = t === 'i' ? 'a' : 'A';
+          if (((x * 3 + y * 5) % 11 === 0) && e < 0.6) t = 'A';
+          P.px(x, y, t);
+        }
+      });
     }
-  });
+  }
   // --- poncho shoulders
   part(L, (P) => {
     P.poly([[-21, 0], [24, 0], [22, 9], [14, 14], [-6, 15], [-17, 10]], 't');
@@ -1560,6 +1564,20 @@ export default {
   fx,
   portrait,
   portraitBg: ['#8cc3cf', '#34406e'],
+  icon: [
+    '..s......s..',
+    '.scs....scs.',
+    '.scs.hh.scs.',
+    '.hhhhhhhhh..',
+    'hHhhhhhhhhhh',
+    '.HHHHHHHHHH.',
+    '.sssSeesss..',
+    '.ssssssscccs',
+    '.SssssssssSe',
+    '..SSSssSSSS.',
+    '...nnnnN....',
+    '..tnnnNtt...',
+  ],
   hurt: [
     { at: 'head', r: 5 },
     { at: 'chest', r: 6 },

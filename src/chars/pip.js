@@ -260,7 +260,7 @@ const rig = {
       if (!mode) return;
       const d = dirv(ang), nx = -d[1], ny = d[0];
       const bx = hx - d[0] * 3, by = hy - d[1] * 3;
-      L.taper(bx, by, hx + d[0] * 16, hy + d[1] * 16, 'i', 6, 1);
+      L.taper(bx, by, hx + d[0] * 16, hy + d[1] * 16, 'i', 7, 1);
       L.shade('i', 'I', 'w');
       L.line(bx + d[0] * 3 - nx * 1.5, by + d[1] * 3 - ny * 1.5, bx + d[0] * 11 - nx * 0.5, by + d[1] * 11 - ny * 0.5, 'j', 1);
       L.line(bx + d[0] * 2 + nx * 1.5, by + d[1] * 2 + ny * 1.5, bx + d[0] * 9 + nx * 0.8, by + d[1] * 9 + ny * 0.8, 'w', 1);
@@ -712,7 +712,7 @@ Object.assign(anims, {
     dur: 34, keys: [
       { t: 0, ...AIR },
       { t: 5, ease: 'out', sy: 0.86, armF: [160, 0], armB: [-160, 0], legF: [70, -90], legB: [50, -90], extra: { scarf: -150 } },
-      { t: 9, ease: 'in', headFrame: 'atk', sy: 1.12, sx: 0.92, armF: [140, 20], armB: [-140, -20], legF: [4, 0], legB: [-4, 0], footF: 100, footB: 80, extra: { scarf: 175, sw: 0.4 } },
+      { t: 8, ease: 'in', headFrame: 'atk', sy: 1.12, sx: 0.92, armF: [140, 20], armB: [-140, -20], legF: [4, 0], legB: [-4, 0], footF: 100, footB: 80, extra: { scarf: 175, sw: 0.4 } },
       HOLD(20, { extra: { sw: 0.8 } }),
       { t: 34, ease: 'io', ...AIR },
     ],
@@ -1017,12 +1017,14 @@ const moves = {
     ],
   },
   dair: {
-    anim: 'dair', total: 34, landLag: 13, autocancel: [4, 26], sfx: { 8: 'swingM' },
+    anim: 'dair', total: 34, landLag: 13, autocancel: [4, 26], sfx: { 7: 'swingM' },
+    // A ground-pound: a tiny hang in the air, then a stomp.
+    vel: [{ from: 0, to: 6, vy: -0.4 }, { f: 7, vy: -5 }],
     hitboxes: [
-      { start: 9, end: 11, at: 'footF', r: 7, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8 },
-      { start: 9, end: 11, at: 'footB', r: 6, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8 },
+      { start: 8, end: 11, at: 'footF', r: 7, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8 },
+      { start: 8, end: 11, at: 'footB', r: 6, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8 },
       { start: 12, end: 20, at: 'footF', r: 6, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
-      { start: 9, end: 20, at: 'hip', r: 6, dmg: 6, angle: 70, bkb: 2.4, kbg: 1.6 },
+      { start: 8, end: 20, at: 'hip', r: 6, dmg: 6, angle: 70, bkb: 2.4, kbg: 1.6 },
     ],
   },
 
@@ -1327,7 +1329,7 @@ function portrait(L) {
     T.ellipse(0, 2, 20, 12, 'n');
     T.shade('n', 'N', 'v');
     T.ellipse(4, 0, 13, 11, 'c');
-    T.ellipse(7, 4, 4, 4, 'w');
+    T.line(6, 9, 10, 8, 'w', 1); T.px(11, 7, 'w');
     T.shade('c', 'C', null);
   });
   // scarf wrap
@@ -1350,22 +1352,22 @@ function portrait(L) {
     T.shade('c', 'C', null);
     // eyes: big, glossy
     for (const ex of [-3, 8]) {
-      T.rect(ex, 26, ex + 2, 30, 'o');
-      T.rect(ex + 1, 30, ex + 2, 30, 'w'); T.px(ex + 2, 29, 'w');
-      T.px(ex, 26, 'j');
+      T.rect(ex, 25, ex + 2, 30, 'o');
+      T.rect(ex + 1, 29, ex + 2, 30, 'w');
+      T.px(ex, 25, 'j'); T.px(ex + 1, 25, 'j');
     }
     // fierce brows (inner ends down)
-    T.line(-6, 34, 0, 32, 'N', 2);
-    T.line(14, 34, 8, 32, 'N', 2);
+    T.line(-6, 35, 0, 33, 'N', 2);
+    T.line(14, 35, 8, 33, 'N', 2);
     // rosy cheeks
-    T.rect(-6, 23, -4, 24, 'k'); T.rect(12, 23, 14, 24, 'k');
+    T.rect(-6, 22, -4, 23, 'k'); T.rect(12, 22, 14, 23, 'k');
   });
   // beak
   portraitPart(L, (T) => {
-    T.poly([[0, 26], [10, 26], [5, 18]], 'b');
-    T.line(1, 25, 9, 25, 'y', 1); T.line(3, 24, 6, 24, 'y', 1);
-    T.line(4, 20, 7, 21, 'B', 1); T.px(8, 23, 'B'); T.px(7, 22, 'B');
-    T.px(3, 25, 'B'); T.px(7, 25, 'B');
+    T.poly([[0, 24], [10, 24], [5, 15]], 'b');
+    T.line(1, 23, 9, 23, 'y', 1); T.line(3, 22, 6, 22, 'y', 1);
+    T.line(4, 17, 7, 18, 'B', 1); T.px(8, 21, 'B'); T.px(7, 20, 'B');
+    T.px(3, 23, 'B'); T.px(7, 23, 'B');
   });
   // earmuffs + band
   portraitPart(L, (T) => {

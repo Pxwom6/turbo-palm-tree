@@ -52,4 +52,14 @@ export const MOVELISTS = {
       ['DOWN+SPECIAL', 'Tremor', 'A stomp that sends shockwaves along the floor both ways. In the air: a plummeting stomp.'],
     ],
   },
+  oso: {
+    style: 'Grappler. Slow and heavy, short reach, but the best grab in the game and throws that end stocks.',
+    mechanic: 'CROWD HYPE: grabs, throws, taunts and hits soaked up by Flex fill the meter. When it is full, his next throw is a Showstopper with 35% more damage and launch.',
+    specials: [
+      ['SPECIAL', 'Bear Hug', 'An armoured lunging grab: two squeezes, then a suplex behind him.'],
+      ['SIDE+SPECIAL', 'Lariat Express', 'An armoured charging clothesline with a big sideways launch.'],
+      ['UP+SPECIAL', 'Top-Rope Dive', 'A high leap, then a crashing body press with a landing shockwave.'],
+      ['DOWN+SPECIAL', 'Flex', 'A pose that shrugs off weaker hits and builds Hype, ending in a double-biceps burst.'],
+    ],
+  },
 };

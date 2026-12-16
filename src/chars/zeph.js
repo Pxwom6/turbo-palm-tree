@@ -707,7 +707,7 @@ const moves = {
     anim: 'fstrong', total: 46, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 10: 'swingL' }, trail: TRAIL(9, 15),
     events: { 12: (f) => f.fx('zeph:puff', { x: 30, y: 16 }) },
     hitboxes: [
-      { start: 11, end: 14, at: 'wTip', r: 8, dmg: 16, angle: 38, bkb: 3.4, kbg: 6.2, ...WIND },
+      { start: 11, end: 14, at: 'wTip', r: 8, dmg: 16, angle: 38, bkb: 3.4, kbg: 6.4, ...WIND },
       { start: 11, end: 14, at: 'wMid', r: 7, dmg: 12, angle: 40, bkb: 3.2, kbg: 5.0 },
     ],
   },
@@ -722,9 +722,9 @@ const moves = {
   dstrong: {
     anim: 'dstrong', total: 46, charge: { frame: 6, max: 60, mult: 0.4 }, sfx: { 8: 'swingM', 15: 'swingL' }, trail: TRAIL(8, 21),
     hitboxes: [
-      { start: 9, end: 12, at: 'wTip', r: 7, dmg: 13, angle: 30, bkb: 3.2, kbg: 5.4 },
+      { start: 9, end: 12, at: 'wTip', r: 7, dmg: 14, angle: 30, bkb: 3.3, kbg: 5.6 },
       { start: 9, end: 12, at: 'wMid', r: 6, dmg: 10, angle: 32, bkb: 3.0, kbg: 4.2 },
-      { start: 16, end: 19, at: 'wTip', r: 7, dmg: 14, angle: 150, bkb: 3.3, kbg: 5.6 },
+      { start: 16, end: 19, at: 'wTip', r: 7, dmg: 15, angle: 150, bkb: 3.3, kbg: 5.8 },
       { start: 16, end: 19, at: 'wMid', r: 6, dmg: 11, angle: 150, bkb: 3.1, kbg: 4.4 },
     ],
   },
@@ -1188,7 +1188,6 @@ export default {
   ],
   hurt: [
     { at: 'head', r: 4.5 },
-    { at: 'neck', r: 4 },
     { at: 'chest', r: 6 },
     { at: 'hip', r: 6 },
     { at: 'kneeF', r: 3.5 },
@@ -1208,9 +1207,9 @@ export default {
       const o = f.nearestOpponent();
       const dist = o ? Math.hypot(o.x - f.x, o.y - f.y) : 999;
       const meditating = f.state === 'attack' && f.move && (f.move.name === 'stillwater' || f.move.name === 'dspecial');
-      if (meditating && o && o.state !== 'respawn' && dist < 120) d.cpuMed = 0;
+      if (meditating && o && o.state !== 'respawn' && dist < 150) d.cpuMed = 0;
       if (!meditating && d.gale < 3 && d.medCd <= 0 && f.ground && (f.state === 'idle' || f.state === 'walk') &&
-          (!o || o.state === 'respawn' || dist > 200)) {
+          (!o || o.state === 'respawn' || dist > 250)) {
         d.cpuMed = 44 * (3 - d.gale) + 12;
         d.medCd = 200;
         f.startMove('dspecial');

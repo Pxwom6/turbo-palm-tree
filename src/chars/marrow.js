@@ -264,7 +264,7 @@ const rig = {
         const d = dirv(a);
         const ax = hand[0] + d[0] * len, ay = hand[1] + d[1] * len;
         drawChain(L, hand[0], hand[1], ax, ay);
-        drawAnchor(L, ax + d[0] * 12, ay + d[1] * 12, a + 180, 1);
+        drawAnchor(L, ax + d[0] * 14, ay + d[1] * 14, a + 180, 1.2);
       },
     },
   ],
@@ -418,10 +418,10 @@ const myAnims = {
   ftilt: {
     dur: 32, keys: [
       { t: 0, ...STAND },
-      { t: 5, ease: 'out', headFrame: 'atk', lean: -6, hip: [-2, -1], armF: [-70, 40], weapon: -40, ...X({ hem: -4, aswing: 6 }) },
-      { t: 9, ease: 'in', armF: [78, 6], weapon: 2, lean: 18, hip: [3, -2], legF: { to: [10, 0] }, ...X({ hem: -40, aswing: -6 }) },
-      { t: 11, armF: [108, 6], weapon: 10 },
-      { t: 18, armF: [114, 6], lean: 16 },
+      { t: 5, ease: 'out', headFrame: 'atk', lean: -8, hip: [-2, -1], armF: [150, 30], weapon: 30, ...X({ hem: -4, aswing: 6 }) },
+      { t: 8, ease: 'in', armF: [92, 4], weapon: 4, lean: 18, hip: [3, -2], legF: { to: [10, 0] }, ...X({ hem: -40, aswing: -6 }) },
+      { t: 10, armF: [62, 4], weapon: -6 },
+      { t: 18, armF: [52, 6], weapon: -8, lean: 16 },
       { t: 32, ease: 'io', ...STAND },
     ],
   },
@@ -457,18 +457,18 @@ const myAnims = {
   // --- strong attacks
   // Anchor swing: unslings the anchor and brings it down over the top.
   fstrong: {
-    dur: 60, keys: [
+    dur: 54, keys: [
       { t: 0, ...STAND },
-      { t: 5, ease: 'out', headFrame: 'atk', armB: [-150, 10], lean: -4, ...X({ anchor: 0, whip: 1, whipHand: 1, whipAng: -150, whipLen: 3 }) },
-      { t: 10, ease: 'out', armB: [-120, 10], lean: -16, hip: [-3, -1], armF: [20, 40], weapon: 60, ...X({ whipAng: -110, whipLen: 6, hem: 0 }) },
-      { t: 15, ease: 'in', armB: [-190, 0], lean: -6, ...X({ whipAng: -185, whipLen: 8, hem: -20 }) },
-      { t: 18, ease: 'in', armB: [-250, 0], lean: 20, hip: [4, -4], legF: { to: [11, 0] }, legB: { to: [-8, 0] }, ...X({ whipAng: -265, whipLen: 10, hem: -55 }) },
-      { t: 21, armB: [-290, 0], lean: 26, ...X({ whipAng: -320, whipLen: 10, hem: -60 }) },
-      { t: 24, armB: [-300, 0], ...X({ whipAng: -340, whipLen: 9 }) },
-      { t: 38, lean: 24, ...X({ whipAng: -342, hem: -40 }) },
-      { t: 50, ease: 'io', armB: [-150, 10], lean: 2, hip: [0, -1], legF: { to: [5, 0] }, legB: { to: [-4, 0] }, ...X({ whipAng: -170, whipLen: 2 }) },
+      { t: 4, ease: 'out', headFrame: 'atk', armB: [-150, 10], lean: -4, ...X({ anchor: 0, whip: 1, whipHand: 1, whipAng: -150, whipLen: 3 }) },
+      { t: 9, ease: 'out', armB: [-120, 10], lean: -16, hip: [-3, -1], armF: [20, 40], weapon: 60, ...X({ whipAng: -110, whipLen: 6, hem: 0 }) },
+      { t: 13, ease: 'in', armB: [-190, 0], lean: -6, ...X({ whipAng: -185, whipLen: 8, hem: -20 }) },
+      { t: 16, ease: 'in', armB: [-250, 0], lean: 20, hip: [4, -4], legF: { to: [11, 0] }, legB: { to: [-8, 0] }, ...X({ whipAng: -265, whipLen: 10, hem: -55 }) },
+      { t: 19, armB: [-290, 0], lean: 26, ...X({ whipAng: -320, whipLen: 10, hem: -60 }) },
+      { t: 22, armB: [-300, 0], ...X({ whipAng: -340, whipLen: 9 }) },
+      { t: 34, lean: 24, ...X({ whipAng: -342, hem: -40 }) },
+      { t: 45, ease: 'io', armB: [-150, 10], lean: 2, hip: [0, -1], legF: { to: [5, 0] }, legB: { to: [-4, 0] }, ...X({ whipAng: -170, whipLen: 2 }) },
+      { t: 49, ...STAND },
       { t: 54, ...STAND },
-      { t: 60, ...STAND },
     ],
   },
   ustrong: {
@@ -550,9 +550,9 @@ const myAnims = {
   dair: {
     dur: 44, keys: [
       { t: 0, ...AIR },
-      { t: 7, ease: 'out', headFrame: 'atk', legF: [100, -130], legB: [-30, -60], armF: [150, 20], weapon: 30, armB: [-150, 20], lean: -4, ...X({ hem: -150 }) },
-      { t: 12, ease: 'in', legF: [4, 0], footF: 10, lean: 4, armF: [120, 30], armB: [-120, 30], ...X({ hem: -170 }) },
-      { t: 22, legF: [6, 0] },
+      { t: 7, ease: 'out', headFrame: 'atk', hip: [0, 4], legF: [100, -130], legB: [-30, -60], armF: [150, 20], weapon: 30, armB: [-150, 20], lean: -4, ...X({ hem: -150 }) },
+      { t: 12, ease: 'in', hip: [0, -3], legF: [2, 0], footF: 10, legB: [-40, -50], lean: 2, armF: [120, 30], armB: [-120, 30], ...X({ hem: -170 }) },
+      { t: 22, legF: [4, 0] },
       { t: 44, ease: 'io', ...AIR },
     ],
   },
@@ -675,7 +675,7 @@ function anchorAt(animName, f) {
   const e = pose.extra || {};
   const hand = e.whipHand > 0.5 ? j.handB : j.handF;
   const d = dirv(e.whipAng === undefined ? 90 : e.whipAng);
-  const L = (e.whipLen === undefined ? 12 : e.whipLen) + 10;
+  const L = (e.whipLen === undefined ? 12 : e.whipLen) + 12;
   return [Math.round(hand[0] + d[0] * L), Math.round(hand[1] + d[1] * L)];
 }
 function anchorBoxes(animName, from, to, hb) {
@@ -739,10 +739,10 @@ const moves = {
     ],
   },
   ftilt: {
-    anim: 'ftilt', total: 32, sfx: { 7: 'swingM' }, trail: TRAIL(6, 14),
+    anim: 'ftilt', total: 30, sfx: { 6: 'swingM' }, trail: TRAIL(5, 13),
     hitboxes: [
-      { start: 9, end: 12, at: 'wTip', r: 6, dmg: 10, angle: 36, bkb: 2.8, kbg: 2.4, ...SLASH },
-      { start: 9, end: 12, at: 'wMid', r: 6, dmg: 9, angle: 36, bkb: 2.7, kbg: 2.2, ...SLASH },
+      { start: 8, end: 11, at: 'wTip', r: 6, dmg: 10, angle: 36, bkb: 2.8, kbg: 2.4, ...SLASH },
+      { start: 8, end: 11, at: 'wMid', r: 6, dmg: 9, angle: 36, bkb: 2.7, kbg: 2.2, ...SLASH },
     ],
   },
   utilt: {
@@ -771,12 +771,12 @@ const moves = {
 
   // Anchor swing — slow, his big kill move. Sweetspot = the flukes.
   fstrong: {
-    anim: 'fstrong', total: 60, charge: { frame: 10, max: 60, mult: 0.4 }, sfx: { 4: 'whoosh', 16: 'swingL' },
+    anim: 'fstrong', total: 54, charge: { frame: 9, max: 60, mult: 0.4 }, sfx: { 4: 'whoosh', 14: 'swingL' },
     canUse: (f) => !isHeadless(f), fallback: 'fstrong_nh',
-    events: { 22: (f) => { f.fx('dustLand', { x: 26, y: 0 }); f.sfx('thud', 0.8); } },
+    events: { 20: (f) => { f.fx('dustLand', { x: 26, y: 0 }); f.sfx('thud', 0.8); } },
     hitboxes: [
-      ...anchorBoxes('fstrong', 17, 23, { r: 9, dmg: 19, angle: 38, bkb: 3.5, kbg: 6.6, element: 'stone', sweet: true, group: 0 }),
-      { start: 17, end: 22, at: 'handB', r: 7, dmg: 13, angle: 40, bkb: 3.2, kbg: 4.8, group: 0 },
+      ...anchorBoxes('fstrong', 15, 21, { r: 9, dmg: 19, angle: 38, bkb: 3.5, kbg: 6.6, element: 'stone', sweet: true, group: 0 }),
+      { start: 15, end: 20, at: 'handB', r: 7, dmg: 13, angle: 40, bkb: 3.2, kbg: 4.8, group: 0 },
     ],
   },
   ustrong: {
@@ -830,9 +830,10 @@ const moves = {
   },
   dair: {
     anim: 'dair', total: 44, landLag: 15, autocancel: [5, 32], sfx: { 10: 'swingM' },
+    vel: [{ f: 11, vy: -2.5 }],
     hitboxes: [
-      { start: 12, end: 14, at: 'footF', r: 6, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
-      { start: 15, end: 22, at: 'footF', r: 5, dmg: 8, angle: 70, bkb: 2.5, kbg: 2.0 },
+      { start: 12, end: 14, at: 'footF', off: [0, -3], r: 7, dmg: 12, angle: 275, bkb: 2.4, kbg: 3.8 },
+      { start: 15, end: 22, at: 'footF', off: [0, -2], r: 6, dmg: 8, angle: 70, bkb: 2.5, kbg: 2.0 },
       { start: 12, end: 22, at: 'kneeF', r: 4, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
     ],
   },
@@ -1257,6 +1258,13 @@ export default {
   fx,
   portrait,
   portraitBg: ['#2f5f73', '#0e1a2e'],
+  hurt: [
+    { at: 'head', r: 5.5, off: [0, -1] },
+    { at: 'chest', r: 6 },
+    { at: 'hip', r: 6 },
+    { at: 'kneeF', r: 3.5 },
+    { at: 'kneeB', r: 3.5 },
+  ],
   icon: [
     '..jhhhhh....',
     '.yhhWhhhhy..',

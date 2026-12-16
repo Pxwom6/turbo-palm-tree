@@ -1023,14 +1023,14 @@ const fx = {
     draw(L, i) {
       const w = [6, 10, 14, 16, 17][i], h = [3, 5, 6, 6, 5][i];
       for (let x = -w; x <= w; x++) {
-        const y = -6 + Math.round(h * Math.sqrt(Math.max(0, 1 - (x * x) / (w * w))) * (i < 3 ? 1 : 0.7));
+        const y = -1 + Math.round(h * Math.sqrt(Math.max(0, 1 - (x * x) / (w * w))) * (i < 3 ? 1 : 0.7));
         if (i >= 3 && Math.abs(x) < w - 5) continue;
         L.px(x, y, i < 2 ? 'W' : 't');
         if (i < 4) L.px(x, y - 1, 'T');
       }
       for (let k = 0; k < 4; k++) {
         const x = (k - 1.5) * w * 0.6;
-        L.px(x, -6 + h + 2 + (k % 2), 'T');
+        L.px(x, h + 3 + (k % 2), 'T');
       }
     },
     outline: false,

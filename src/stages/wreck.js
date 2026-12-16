@@ -301,7 +301,8 @@ export default {
     // headland silhouette sitting on the horizon (row LH_H-1)
     for (let x = 0; x < LH_W; x++) {
       const t = x / LH_W;
-      let top = LH_H - 4 - Math.max(0, Math.sin(t * Math.PI * 1.05 - 0.1)) * 18 - A.fbm(x * 0.05, 3, 9, 3) * 10;
+      const env = Math.min(1, x / 30, (LH_W - 1 - x) / 70);
+      let top = LH_H - 1 - (3 + Math.max(0, Math.sin(t * Math.PI * 1.05 - 0.1)) * 18 + A.fbm(x * 0.05, 3, 9, 3) * 10) * env;
       if (x > 100 && x < 165) top = Math.min(top, LH_H - 28 - A.noise(x * 0.3, 1, 4) * 3);
       for (let y = Math.max(0, Math.round(top)); y < LH_H; y++) head.set(x, y, fog(y - top < 2 ? C.rock3 : C.rock1, 0.45));
     }
@@ -607,6 +608,14 @@ export default {
       // coiled rope
       props.ellipse(px(-44), py(-2), 7, 2.5, ROPE); props.ellipse(px(-44), py(-3), 5, 1.6, ROPEH); props.ellipse(px(-44), py(-3), 2, 0.8, ROPE);
     }
+    // a couple of gulls perched on the snapped mast tops
+    const gull = (x, y, flip) => {
+      const g = ['..aa.....', '.abbaa...', 'cbbbbbaa.', '..cbbbbbd', '...e.e...'];
+      const pal = { a: hex('#d9dfdc'), b: hex('#aab4b4'), c: hex('#e8a040'), d: hex('#3c4656'), e: hex('#c08040') };
+      for (let r = 0; r < g.length; r++) for (let c = 0; c < g[r].length; c++) { const ch = g[r][c]; if (pal[ch]) props.set(x + (flip ? 8 - c : c), y + r, pal[ch]); }
+    };
+    gull(px(-23), py(-172) - 4, false);
+    gull(px(174), py(-154) - 5, true);
     layers.push({ buf: props, x: PX, y: PY, parallax: 1 });
 
     // ---- 10. The hull: quarterdeck + main deck (collision art) -----------
@@ -847,7 +856,7 @@ export default {
       fr(-10, 6, 260, -4, 70, 3);
       fr(0, 30, 180, -6, 26, 2);
       fr(118, 60, 118, 112, 0, 2);
-      b.rect(112, 110, 13, 18, S); b.rect(113, 112, 1, 14, SH); b.ellipse(118, 131, 4, 4, S);
+      b.ellipse(118, 118, 6, 9, S); b.rect(117, 110, 3, 4, S); b.set(113, 114, SH); b.set(113, 118, SH); b.set(114, 122, SH); b.ellipse(118, 118, 2, 2, SH); b.ellipse(118, 118, 1, 1, S);
       fr(118, 134, 124, 150, 0, 2);
       // right: torn rope ladder dangling
       fr(1010, 0, 760, 4, 40, 3);

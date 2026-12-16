@@ -62,7 +62,7 @@ for (const name of names) {
   const baked = bakeAnim(ch.rig, pal, anim);
   let idx = baked.frames.map((_, i) => i);
   if (idx.length > maxFrames) {
-    idx = Array.from({ length: maxFrames }, (_, k) => Math.round((k * (baked.frames.length - 1)) / (maxFrames - 1)));
+    idx = Array.from({ length: maxFrames }, (_, k) => Math.round((k * (baked.frames.length - 1)) / Math.max(1, maxFrames - 1)));
   }
   const moves = Object.entries(ch.moves || {}).filter(([, m]) => m.anim === name);
   rows.push({ name, anim, baked, idx, moves });

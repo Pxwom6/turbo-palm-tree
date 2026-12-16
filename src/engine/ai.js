@@ -324,7 +324,7 @@ export class CPU {
       const ko = est > 8.2 || (est > 6.8 && Math.min(t.x - st.blast.l, st.blast.r - t.x) < 190);
       if (ko) score += 22;
       void wmul; void K;
-      if (m.type === 'grab') { score = shielded ? 30 : 5; if (!t.ground) continue; }
+      if (m.type === 'grab') { score = shielded ? 30 : (name.endsWith('special') ? 9 : 5); if (!t.ground) continue; }
       else if (shielded) score -= 6;
       if (helplessT && m.charge) score += 16;
       if (name === 'jab') score += 1.5;
