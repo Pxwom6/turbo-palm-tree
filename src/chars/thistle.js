@@ -549,8 +549,9 @@ Object.assign(anims, {
       { t: 8, ease: 'out', headFrame: 'atk', hip: [0, -5], lean: 6, armF: [160, 30], weapon: 10, extra: { curl: 0.4, wave: 0, skirt: 0.4 } },
       { t: 11, ease: 'in', hip: [1, -6], lean: 20, armF: [70, 4], weapon: 8, legF: { to: [8, 0] }, extra: { curl: 0, wave: 3, skirt: 0.7 } },
       { t: 15, armF: [80, 2], extra: { wave: 6 } },
-      { t: 19, ease: 'in', headFlip: true, lean: -12, armF: [-74, -2], weapon: -6, hip: [-1, -6], extra: { wave: 9, skirt: 0.9, bloom: 12 } },
-      { t: 24, armF: [-82, -2], extra: { wave: 11 } },
+      { t: 17, armF: [190, 4], weapon: 0, lean: 2, extra: { wave: 8, curl: 0.1 } },
+      { t: 20, ease: 'in', headFlip: true, lean: -12, armF: [286, -2], weapon: -6, hip: [-1, -6], extra: { wave: 9, skirt: 0.9, bloom: 12, curl: 0 } },
+      { t: 24, armF: [278, -2], extra: { wave: 11 } },
       { t: 36, headFlip: false, extra: { curl: 0.4 } },
       { t: 52, ease: 'io', ...STAND },
     ],
@@ -814,6 +815,11 @@ const moves = {
   dair: {
     anim: 'dair', total: 40, landLag: 14, autocancel: [5, 34], sfx: { 9: 'swingM' },
     events: { 11: (f) => f.fx('thistle:thorns', { x: 0, y: 12 }) },
+    // Curl up and hang for a beat, then drop as a spiked ball.
+    onFrame: (f, w, t) => {
+      if (t < 11) { f.fastfall = false; f.vy = Math.min(f.vy, t < 6 ? 0.6 : 1.2); }
+      else if (t === 11) f.vy = Math.max(f.vy, 3.6);
+    },
     hitboxes: [
       { start: 11, end: 13, at: 'hip', off: [0, -12], r: 10, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8, ...POISON(160) },
       { start: 11, end: 24, at: 'hip', off: [0, -4], r: 12, dmg: 7, angle: 60, bkb: 2.5, kbg: 2.0, ...POISON(100) },

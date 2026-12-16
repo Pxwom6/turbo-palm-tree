@@ -668,23 +668,23 @@ const anims = {
   // --- specials
   // Kindle: touches the hook to his own flame, then flicks a wisp free.
   kindle: {
-    dur: 34, keys: [
+    dur: 30, keys: [
       { t: 0, ...STAND },
-      { t: 7, ease: 'io', headFrame: 'calm', lean: -4, head: [-1, 0], ...pole(150, 40, 250), armB: [-20, 40], extra: { ...X0, cape: -20 } },
-      { t: 11, headFrame: 'atk', extra: { ...X0, cape: -20, wick: 1, flick: 1 } },
-      { t: 15, ease: 'in', lean: 12, head: [1, 0], ...pole(95, 10, 115), extra: { ...X0, cape: -70, wick: 1 } },
-      { t: 20, ...pole(100, 10, 118) },
-      { t: 34, ease: 'io', ...STAND },
+      { t: 6, ease: 'io', headFrame: 'calm', lean: -4, head: [-1, 0], ...pole(150, 40, 250), armB: [-20, 40], extra: { ...X0, cape: -20 } },
+      { t: 9, headFrame: 'atk', extra: { ...X0, cape: -20, wick: 1, flick: 1 } },
+      { t: 12, ease: 'in', lean: 12, head: [1, 0], ...pole(95, 10, 115), extra: { ...X0, cape: -70, wick: 1 } },
+      { t: 16, ...pole(100, 10, 118) },
+      { t: 30, ease: 'io', ...STAND },
     ],
   },
   kindleAir: {
-    dur: 34, keys: [
+    dur: 30, keys: [
       { t: 0, ...AIR },
-      { t: 7, ease: 'io', headFrame: 'calm', lean: -4, ...pole(150, 40, 250), extra: { ...AIR.extra, cape: -20 } },
-      { t: 11, headFrame: 'atk', extra: { ...AIR.extra, wick: 1, flick: 1 } },
-      { t: 15, ease: 'in', lean: 12, ...pole(95, 10, 115), extra: { ...AIR.extra, cape: -70, wick: 1 } },
-      { t: 20, ...pole(100, 10, 118) },
-      { t: 34, ease: 'io', ...AIR },
+      { t: 6, ease: 'io', headFrame: 'calm', lean: -4, ...pole(150, 40, 250), extra: { ...AIR.extra, cape: -20 } },
+      { t: 9, headFrame: 'atk', extra: { ...AIR.extra, wick: 1, flick: 1 } },
+      { t: 12, ease: 'in', lean: 12, ...pole(95, 10, 115), extra: { ...AIR.extra, cape: -70, wick: 1 } },
+      { t: 16, ...pole(100, 10, 118) },
+      { t: 30, ease: 'io', ...AIR },
     ],
   },
   // Flare: points the pole and sends wisps off one by one.
@@ -894,20 +894,20 @@ const moves = {
     anim: 'nair', total: 36, landLag: 8, autocancel: [4, 28], sfx: { 5: 'whoosh', 14: 'swingS' },
     hitboxes: [
       { start: 6, end: 9, at: 'chest', r: 14, dmg: 5, angle: 70, bkb: 2.2, kbg: 1.0, ...LIGHT },
-      { start: 14, end: 19, at: 'chest', r: 15, dmg: 6, angle: 48, bkb: 2.8, kbg: 2.9, group: 1, ...LIGHT },
+      { start: 14, end: 19, at: 'chest', r: 15, dmg: 7, angle: 48, bkb: 2.8, kbg: 2.9, group: 1, ...LIGHT },
     ],
   },
   fair: {
     anim: 'fair', total: 36, landLag: 10, autocancel: [4, 24], sfx: { 6: 'swingM' }, trail: TRAIL(6, 13),
     hitboxes: [
-      { start: 8, end: 11, at: 'wTip', r: 7, dmg: 11, angle: 45, bkb: 2.9, kbg: 3.6, ...LIGHT },
+      { start: 8, end: 11, at: 'wTip', r: 7, dmg: 12, angle: 45, bkb: 2.9, kbg: 3.6, ...LIGHT },
       { start: 8, end: 11, at: 'wMid', r: 6, dmg: 8, angle: 50, bkb: 2.7, kbg: 2.6 },
     ],
   },
   bair: {
     anim: 'bair', total: 32, landLag: 10, autocancel: [3, 22], sfx: { 5: 'swingM' }, trail: TRAIL(5, 12),
     hitboxes: [
-      { start: 7, end: 11, at: 'wTip', r: 7, dmg: 12, angle: 145, bkb: 3.0, kbg: 4.6, ...LIGHT },
+      { start: 7, end: 11, at: 'wTip', r: 7, dmg: 12, angle: 145, bkb: 3.0, kbg: 4.3, ...LIGHT },
       { start: 7, end: 11, at: 'wMid', r: 6, dmg: 9, angle: 145, bkb: 2.8, kbg: 3.0 },
     ],
   },
@@ -920,6 +920,8 @@ const moves = {
   },
   dair: {
     anim: 'dair', total: 42, landLag: 16, autocancel: [5, 32], sfx: { 10: 'swingM' }, trail: TRAIL(10, 14),
+    // the hook hangs in the air for a beat, then plunges
+    vel: [{ from: 1, to: 11, vy: -0.6 }, { f: 12, vy: -2.4 }],
     hitboxes: [
       { start: 12, end: 14, at: 'wTip', r: 6, dmg: 12, angle: 275, bkb: 2.4, kbg: 4.0, ...LIGHT },
       { start: 15, end: 22, at: 'wTip', r: 5, dmg: 7, angle: 60, bkb: 2.4, kbg: 1.8, ...LIGHT },
@@ -936,13 +938,13 @@ const moves = {
 
   // KINDLE — light a wisp from his own flame (or flare a full set).
   nspecial: {
-    anim: 'kindle', total: 34, sfx: { 6: 'charge' }, air: 'nspecialAir',
-    events: { 14: (f, w) => kindle(f, w) },
-    ai: { type: 'projectile', range: [80, 320] },
+    anim: 'kindle', total: 30, sfx: { 5: 'charge' }, air: 'nspecialAir',
+    events: { 12: (f, w) => kindle(f, w) },
+    ai: { type: 'projectile', range: [55, 320] },
   },
   nspecialAir: {
-    anim: 'kindleAir', total: 34, special: true, sfx: { 6: 'charge' }, gravity: 0.6, grounded: 'nspecial',
-    events: { 14: (f, w) => kindle(f, w) },
+    anim: 'kindleAir', total: 30, special: true, sfx: { 5: 'charge' }, gravity: 0.6, grounded: 'nspecial',
+    events: { 12: (f, w) => kindle(f, w) },
   },
   // FLARE — every orbiting wisp leaves, one after another, as a homing bolt.
   sspecial: {
@@ -993,6 +995,9 @@ const moves = {
       }
     },
     onEnd(f) { if (f.moveData) f.moveData.trail = []; },
+    hitboxes: [
+      { start: 6, end: 8, at: 'chest', r: 13, dmg: 3, angle: 85, bkb: 2.6, kbg: 1.0, ...LIGHT },
+    ],
     ai: { type: 'recovery' },
   },
   // DAZZLE — a flash of lantern-light: reflects, stuns, spends every wisp.
@@ -1018,7 +1023,7 @@ const moves = {
 // ---------------------------------------------------------------------------
 // Projectiles
 
-const wispHit = { dmg: 3, angle: 60, bkb: 2.0, kbg: 0.8, element: 'light', dir: 'away' };
+const wispHit = { dmg: 4, angle: 60, bkb: 2.2, kbg: 0.9, element: 'light', dir: 'away' };
 
 const projectiles = {
   wisp: {
@@ -1052,7 +1057,7 @@ const projectiles = {
   },
   bolt: {
     r: 5, life: 80, collide: 'die',
-    hit: { dmg: 5, angle: 45, bkb: 2.6, kbg: 2.3, element: 'light' },
+    hit: { dmg: 6, angle: 45, bkb: 2.7, kbg: 2.4, element: 'light' },
     onFrame(p, w) {
       p.facing = 1;
       const o = p.ownerFighter;

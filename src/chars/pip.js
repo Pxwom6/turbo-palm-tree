@@ -1294,46 +1294,101 @@ const fx = {
 // ---------------------------------------------------------------------------
 // Portrait
 
-function portrait(L) {
-  // body / shoulders
-  L.ellipse(0, 6, 19, 12, 'n');
-  L.ellipse(4, 4, 11, 9, 'c');
-  L.shade('n', 'N', 'v');
-  L.shade('c', 'C', null);
-  // scarf
-  L.ellipse(0, 15, 16, 4, 'r');
-  L.shade('r', 'R', 'q');
-  for (const x of [-10, -4, 2, 8]) { L.line(x, 12, x + 2, 18, 'w', 2); }
-  L.line(-14, 12, -19, 0, 'r', 4); L.line(-15, 6, -18, 3, 'w', 2);
-  // head
-  L.ellipse(0, 30, 15, 14, 'n');
-  L.ellipse(5, 26, 10, 10, 'c');
-  L.shade('n', 'N', 'v');
-  L.shade('c', 'C', null);
-  // earmuff band + muff
-  L.line(-6, 44, -9, 31, 'R', 2);
-  L.ellipse(-9, 28, 5, 6, 'r');
-  L.shade('r', 'R', 'q');
-  L.px(-10, 31, 'w'); L.px(-11, 30, 'q');
-  // eyes and fierce brows
-  for (const [ex, br] of [[1, -1], [10, 1]]) {
-    L.rect(ex, 27, ex + 2, 31, 'o');
-    L.px(ex + 2, 31, 'w'); L.px(ex + 1, 31, 'w');
-    void br;
+// Each portrait part is drawn on its own layer and composited with a crisp
+// dark outline, like the in-game rig parts.
+function portraitPart(L, draw, outline = 'o') {
+  const B = L.buf, tmp = new B.constructor(B.w, B.h);
+  const T = new L.constructor(tmp, L.pal, L.ox, L.oy);
+  draw(T);
+  const s = tmp.px, d = B.px, w = B.w, h = B.h, oc = outline ? L.c(outline) : 0;
+  if (oc) {
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      if (s[i] >>> 24) continue;
+      if ((x > 0 && s[i - 1] >>> 24) || (x < w - 1 && s[i + 1] >>> 24) || (y > 0 && s[i - w] >>> 24) || (y < h - 1 && s[i + w] >>> 24)) d[i] = oc;
+    }
   }
-  L.line(-1, 35, 4, 33, 'N', 2);
-  L.line(9, 33, 14, 35, 'N', 2);
-  // cheeks
-  L.rect(-2, 24, 0, 25, 'k'); L.rect(13, 24, 15, 25, 'k');
+  for (let i = 0; i < s.length; i++) if (s[i] >>> 24) d[i] = s[i];
+}
+
+function portrait(L) {
+  // drifting snowflakes in the backdrop
+  for (const [x, y] of [[-20, 40], [-15, 44], [19, 42], [21, 30], [-21, 22], [14, 46]]) {
+    L.px(x, y, 'w'); L.px(x - 1, y, 'i'); L.px(x + 1, y, 'i'); L.px(x, y - 1, 'i'); L.px(x, y + 1, 'i');
+  }
+  // scarf tail hanging behind the shoulder
+  portraitPart(L, (T) => {
+    T.poly([[-15, 15], [-9, 14], [-13, 0], [-20, 0]], 'r');
+    T.shade('r', 'R', 'q');
+    T.line(-17, 7, -11, 8, 'w', 2); T.line(-18, 2, -12, 3, 'g', 1);
+  });
+  // body: navy shoulders, cream belly
+  portraitPart(L, (T) => {
+    T.ellipse(0, 2, 20, 12, 'n');
+    T.shade('n', 'N', 'v');
+    T.ellipse(4, 0, 13, 11, 'c');
+    T.ellipse(7, 4, 4, 4, 'w');
+    T.shade('c', 'C', null);
+  });
+  // scarf wrap
+  portraitPart(L, (T) => {
+    T.ellipse(0, 15, 17, 4.5, 'r');
+    T.shade('r', 'R', 'q');
+    for (const x of [-12, -5, 2, 9]) { T.line(x, 11, x + 3, 19, 'w', 2); T.px(x + 1, 11, 'g'); }
+  });
+  // head
+  portraitPart(L, (T) => {
+    T.ellipse(1, 30, 15, 14, 'n');
+    T.shade('n', 'N', 'v');
+    // light catching the top-left of the crown
+    for (let k = 0; k < 9; k++) T.px(-10 + k, 38 + Math.round(Math.sin(k / 8 * Math.PI) * 4), 'v');
+    // cream face mask with a navy widow's peak between the eyes
+    T.ellipse(4, 26, 11, 10, 'c');
+    T.ellipse(-3, 30, 5, 6, 'c');
+    T.ellipse(11, 30, 4, 6, 'c');
+    T.poly([[2, 37], [7, 37], [4, 31]], 'n');
+    T.shade('c', 'C', null);
+    // eyes: big, glossy
+    for (const ex of [-3, 8]) {
+      T.rect(ex, 26, ex + 2, 30, 'o');
+      T.rect(ex + 1, 30, ex + 2, 30, 'w'); T.px(ex + 2, 29, 'w');
+      T.px(ex, 26, 'j');
+    }
+    // fierce brows (inner ends down)
+    T.line(-6, 34, 0, 32, 'N', 2);
+    T.line(14, 34, 8, 32, 'N', 2);
+    // rosy cheeks
+    T.rect(-6, 23, -4, 24, 'k'); T.rect(12, 23, 14, 24, 'k');
+  });
   // beak
-  L.poly([[3, 26], [12, 26], [7, 19]], 'b');
-  L.line(4, 25, 11, 25, 'y', 1);
-  L.line(6, 21, 8, 21, 'B', 1);
-  // mitten raised in a fist
-  L.disc(16, 8, 6, 'r');
-  L.shade('r', 'R', 'q');
-  L.line(11, 3, 20, 3, 'w', 2);
-  L.px(19, 12, 'i'); L.px(20, 11, 'w'); L.px(17, 13, 'i');
+  portraitPart(L, (T) => {
+    T.poly([[0, 26], [10, 26], [5, 18]], 'b');
+    T.line(1, 25, 9, 25, 'y', 1); T.line(3, 24, 6, 24, 'y', 1);
+    T.line(4, 20, 7, 21, 'B', 1); T.px(8, 23, 'B'); T.px(7, 22, 'B');
+    T.px(3, 25, 'B'); T.px(7, 25, 'B');
+  });
+  // earmuffs + band
+  portraitPart(L, (T) => {
+    for (let k = 0; k <= 12; k++) {
+      const a = (100 + k * 6.5) * Math.PI / 180;
+      T.line(1 + Math.cos(a) * 14, 30 + Math.sin(a) * 14, 1 + Math.cos(a + 0.12) * 14, 30 + Math.sin(a + 0.12) * 14, 'R', 2);
+    }
+  });
+  portraitPart(L, (T) => {
+    T.ellipse(-13, 27, 5, 6, 'r');
+    for (const [x, y] of [[-17, 30], [-18, 26], [-16, 22], [-10, 32], [-9, 22]]) T.px(x, y, 'r');
+    T.shade('r', 'R', 'q');
+    T.px(-15, 30, 'w'); T.px(-14, 31, 'q'); T.px(-16, 29, 'q');
+  });
+  // the mitten, raised and ready
+  portraitPart(L, (T) => {
+    T.ellipse(16, 9, 6, 6.5, 'r');
+    T.ellipse(11, 11, 2, 2.5, 'r');
+    T.shade('r', 'R', 'q');
+    T.line(11, 2, 21, 2, 'w', 2); T.line(12, 1, 20, 1, 'g', 1);
+    // ice crust on the knuckles
+    for (const [x, y, k] of [[14, 15, 'i'], [16, 16, 'w'], [18, 15, 'i'], [20, 13, 'I'], [17, 14, 'I'], [12, 14, 'i']]) T.px(x, y, k);
+  });
 }
 
 export default {

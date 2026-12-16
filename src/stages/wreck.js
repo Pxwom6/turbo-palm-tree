@@ -10,7 +10,8 @@
 // Hazard — THE DEEP ONE: every ~16–20 s a giant tentacle rises behind one half
 // of the main deck, sways ~90 frames as a telegraph (splash sfx, bubbles,
 // shadow on the deck), then slams across that half (one swing, shared memo,
-// 14 %, launches up-and-away, no KO below ~105 %), rests and withdraws.
+// 14 %, launches up-and-away at 62°; measured no-DI KO thresholds: 100 % for
+// the floatiest fighter, ~120–145 % for most), rests and withdraws.
 // The quarterdeck and the platform over the other half are always safe.
 
 const QD = { x: -195, y: -30, w: 90, h: 90 };    // quarterdeck (stern), wall at x = -105
@@ -22,6 +23,7 @@ const NET = { x: 95, y: -62, w: 70 };            // hanging cargo net
 const T_LEN = 156, T_N = 50, T_R0 = 15, T_R1 = 3;
 const BASES = { '-1': 180, '1': -88 };           // side +1 = left half (swings right), -1 = right half (swings left)
 const BASE_Y = 6;
+const HZ = { bkb: 4, kbg: 4.7, angle: 62 };   // slam knockback (tuned: no KO below ~100 % on any fighter)
 // Event timeline (frames relative to the start of the event)
 const K_RISE = 30, K_SLAM0 = 96, K_SLAM1 = 110, K_REST = 158, K_END = 200;
 
@@ -108,7 +110,7 @@ export default {
         for (let i = 2; i < pose.length; i += 3) {
           const p = pose[i];
           if (p.y > 2) continue;
-          world.hazard({ x: p.x, y: p.y, r: p.r + 2, dmg: 14, angle: 70, bkb: 4, kbg: 5.4, element: 'water', dir: ev.side > 0 ? 'right' : 'left', memo: ev.memo });
+          world.hazard({ x: p.x, y: p.y, r: p.r + 2, dmg: 14, angle: HZ.angle, bkb: HZ.bkb, kbg: HZ.kbg, element: 'water', dir: ev.side > 0 ? 'right' : 'left', memo: ev.memo });
         }
       }
     }

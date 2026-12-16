@@ -733,13 +733,13 @@ const moves = {
     anim: 'nair', total: 32, landLag: 7, autocancel: [3, 24], sfx: { 4: 'swingM', 12: 'swingM' },
     hitboxes: [
       { start: 5, end: 11, at: 'handF', r: 15, dmg: 5, angle: 55, bkb: 2.4, kbg: 1.2, dir: 'away', reflect: true, group: 0 },
-      { start: 13, end: 20, at: 'handF', r: 15, dmg: 5, angle: 45, bkb: 2.8, kbg: 3.0, dir: 'away', reflect: true, group: 1 },
+      { start: 13, end: 20, at: 'handF', r: 15, dmg: 6, angle: 45, bkb: 2.8, kbg: 3.2, dir: 'away', reflect: true, group: 1 },
     ],
   },
   fair: {
     anim: 'fair', total: 32, landLag: 10, autocancel: [3, 22], sfx: { 6: 'swingM' }, trail: TRAIL(6, 12),
     hitboxes: [
-      { start: 7, end: 10, at: 'wTip', r: 6, dmg: 11, angle: 40, bkb: 2.9, kbg: 4.6 },
+      { start: 7, end: 10, at: 'wTip', r: 6, dmg: 12, angle: 40, bkb: 2.9, kbg: 4.7 },
       { start: 7, end: 10, at: 'wMid', r: 6, dmg: 7, angle: 45, bkb: 2.6, kbg: 2.6 },
     ],
   },
@@ -753,7 +753,7 @@ const moves = {
   uair: {
     anim: 'uair', total: 30, landLag: 7, autocancel: [3, 20], sfx: { 5: 'swingM' }, trail: TRAIL(5, 13),
     hitboxes: [
-      { start: 6, end: 11, at: 'wTip', r: 7, dmg: 8, angle: 82, bkb: 2.7, kbg: 2.8 },
+      { start: 6, end: 11, at: 'wTip', r: 7, dmg: 9, angle: 82, bkb: 2.7, kbg: 3.0 },
       { start: 6, end: 11, at: 'wMid', r: 6, dmg: 7, angle: 82, bkb: 2.6, kbg: 2.4 },
     ],
   },
@@ -1161,8 +1161,8 @@ export default {
     { g: '#b48a9c', G: '#7c5a6e', h: '#e2bccb', c: '#4a2a3e', s: '#e3c34a', S: '#a0842a', y: '#fff08a', i: '#3e7a4a', I: '#285234', j: '#5fa86a', a: '#ffe7a8', A: '#e8b04a' },
   ],
   stats: {
-    weight: 90, walkSpeed: 1.0, runSpeed: 2.35, groundAccel: 0.36,
-    airSpeed: 2.45, airAccel: 0.2, gravity: 0.27, fallSpeed: 3.8, fastFallSpeed: 6.2,
+    weight: 92, walkSpeed: 1.0, runSpeed: 2.45, groundAccel: 0.36,
+    airSpeed: 2.45, airAccel: 0.2, gravity: 0.3, fallSpeed: 4.0, fastFallSpeed: 6.4,
     jumpSpeed: 7.0, hopSpeed: 4.6, djumpSpeed: 6.1, jumps: 3,
     w: 7, h: 46, bodyR: 6, shieldR: 23, grabRange: 18, ledgeReach: [12, 34],
   },
@@ -1204,13 +1204,13 @@ export default {
     if (d.medCd > 0) d.medCd--;
     if (d.cpuMed > 0) d.cpuMed--;
     // CPU players have no way to "hold" a special; meditate when there is room.
-    if (f.cpu) {
+    if (f.cpu && !globalThis.__noMed) {
       const o = f.nearestOpponent();
       const dist = o ? Math.hypot(o.x - f.x, o.y - f.y) : 999;
       const meditating = f.state === 'attack' && f.move && (f.move.name === 'stillwater' || f.move.name === 'dspecial');
-      if (meditating && o && o.state !== 'respawn' && dist < 80) d.cpuMed = 0;
+      if (meditating && o && o.state !== 'respawn' && dist < 120) d.cpuMed = 0;
       if (!meditating && d.gale < 3 && d.medCd <= 0 && f.ground && (f.state === 'idle' || f.state === 'walk') &&
-          (!o || o.state === 'respawn' || dist > 170)) {
+          (!o || o.state === 'respawn' || dist > 200)) {
         d.cpuMed = 44 * (3 - d.gale) + 12;
         d.medCd = 200;
         f.startMove('dspecial');

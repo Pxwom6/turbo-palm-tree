@@ -415,10 +415,10 @@ const anims = {
   fstrong: {
     dur: 56, keys: [
       { t: 0, ...STAND },
-      { t: 10, ease: 'out', headFrame: 'atk', lean: -12, hip: [-2, 1], armF: [172, 22], armB: [176, 14], extra: { cape: 0, flap: 1 } },
-      { t: 14, ease: 'in', armF: [130, 12], armB: [134, 8], lean: 4 },
-      { t: 17, ease: 'in', lean: 26, hip: [4, -4], armF: [62, 10], armB: [66, 6], legF: { to: [11, 0] }, extra: { cape: -95, flap: 2 } },
-      { t: 19, armF: [42, 10], armB: [46, 6] },
+      { t: 9, ease: 'out', headFrame: 'atk', lean: -12, hip: [-2, 1], armF: [172, 22], armB: [176, 14], extra: { cape: 0, flap: 1 } },
+      { t: 12, ease: 'in', armF: [130, 12], armB: [134, 8], lean: 4 },
+      { t: 15, ease: 'in', lean: 26, hip: [4, -4], armF: [62, 10], armB: [66, 6], legF: { to: [11, 0] }, extra: { cape: -95, flap: 2 } },
+      { t: 17, armF: [42, 10], armB: [46, 6] },
       { t: 32, lean: 24 },
       { t: 56, ease: 'io', ...STAND },
     ],
@@ -766,12 +766,12 @@ const moves = {
   },
 
   fstrong: { // double axe handle
-    anim: 'fstrong', total: 56, charge: { frame: 10, max: 60, mult: 0.4 }, sfx: { 14: 'swingL' },
-    armor: [{ start: 4, end: 15, heavy: 4.5 }],
-    events: { 18: (f) => { f.fx('oso:quake', { x: 24, y: 0 }); f.world.emit({ type: 'shake', amt: 3 }); } },
+    anim: 'fstrong', total: 54, charge: { frame: 9, max: 60, mult: 0.4 }, sfx: { 12: 'swingL' },
+    armor: [{ start: 4, end: 13, heavy: 4.5 }],
+    events: { 16: (f) => { f.fx('oso:quake', { x: 24, y: 0 }); f.world.emit({ type: 'shake', amt: 3 }); } },
     hitboxes: [
-      { start: 16, end: 19, at: 'handF', r: 9, dmg: 18, angle: 40, bkb: 3.5, kbg: 6.3 },
-      { start: 16, end: 19, at: 'elF', r: 7, dmg: 15, angle: 40, bkb: 3.3, kbg: 5.6 },
+      { start: 14, end: 17, at: 'handF', r: 10, dmg: 18, angle: 40, bkb: 3.5, kbg: 6.3 },
+      { start: 14, end: 17, at: 'elF', r: 8, dmg: 15, angle: 40, bkb: 3.3, kbg: 5.6 },
     ],
   },
   ustrong: { // sky heave

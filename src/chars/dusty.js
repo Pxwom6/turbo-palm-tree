@@ -1450,7 +1450,7 @@ function portrait(L) {
     P.poly([[-10, 15], [11, 15], [9, 11], [3, 4], [-3, 11]], 'n');
     P.line(-9, 14, 10, 14, 'N', 1);
     P.line(4, 6, 8, 11, 'N', 1);
-    P.line(-8, 13, -3, 9, 'c', 1);
+    P.line(-8, 14, -4, 12, 'c', 1);
     P.px(1, 12, 'N'); P.px(2, 13, 'N');
   });
   // --- far ear, behind the crown
@@ -1461,44 +1461,36 @@ function portrait(L) {
   });
   // --- head: round cranium, long tapering snout pointing right
   part(L, (P) => {
-    const cx = -2, cy = 25, r = 10;
-    const inHead = (x, y) => ((x - cx) ** 2) / 100 + ((y - cy) ** 2) / 81 <= 1;
-    const inSnout = (x, y) => {
-      if (x < 2 || x > 22) return false;
-      const t = (x - 2) / 20;
-      const mid = 24 - t * 6.5, half = 5.2 - t * 3.4;
-      return Math.abs(y - mid) <= half;
-    };
-    fillShaded(P, inHead, -13, 9, 14, 35, cx, cy, r, ['S', 's', 'c'], 0.05);
-    for (let y = 12; y <= 31; y++) for (let x = 2; x <= 23; x++) {
-      if (!inSnout(x, y)) continue;
-      const t = (x - 2) / 20, mid = 24 - t * 6.5, half = 5.2 - t * 3.4;
-      const v = (y - mid) / half; // -1 bottom .. 1 top
-      P.px(x, y, v > 0.45 ? 'c' : v > -0.35 ? 's' : 'S');
+    const cx = -3, cy = 26;
+    const inHead = (x, y) => ((x - cx) ** 2) / 90 + ((y - cy) ** 2) / 72 <= 1;
+    // snout: top edge (2,29)->(19,21), bottom edge (2,18)->(19,17)
+    const top = (x) => 29 - (x - 2) * (8 / 17), bot = (x) => 18 - (x - 2) * (1 / 17);
+    fillShaded(P, inHead, -13, 7, 16, 35, cx, cy, 9, ['S', 's', 'c'], -0.05);
+    for (let x = 1; x <= 19; x++) for (let y = Math.round(bot(x)); y <= Math.round(top(x)); y++) {
+      const v = (y - bot(x)) / Math.max(1, top(x) - bot(x));
+      P.px(x, y, v > 0.72 ? 'c' : v > 0.22 ? 's' : 'S');
     }
-    // nose bulb
-    P.ellipse(22, 18, 1.6, 1.6, 'e');
-    P.px(22, 19, 'S');
-    // cheek scutes and the little head-shield
-    for (const [x, y] of [[-8, 29], [-5, 31], [-9, 25], [-6, 27], [-2, 32], [-10, 21]]) P.px(x, y, 'S');
-    // wry mouth: a long line under the snout, the corner hitched up
-    P.line(6, 19, 15, 16, 'o', 1);
-    P.line(4, 20, 5, 20, 'o', 1);
-    P.px(3, 21, 'o');
-    P.line(7, 18, 13, 16, 'S', 1);
-    // stalk of grass in the corner of the mouth
-    P.line(4, 20, -4, 15, 'h', 1);
-    P.px(-5, 14, 'c'); P.px(-4, 14, 'H');
-    // the squint: heavy lid, a slice of eye, glint
-    P.line(-1, 26, 6, 27, 'o', 1);       // upper lid line
-    P.line(0, 27, 5, 28, 'S', 1);        // lid fold
-    P.line(0, 25, 5, 25, 'c', 1);        // eye white sliver
-    P.line(3, 25, 4, 25, 'e', 1);        // iris
-    P.px(2, 25, 'e');
-    P.px(4, 25, 'w');
-    P.line(0, 24, 5, 24, 'S', 1);        // lower lid
-    P.line(-2, 29, 6, 30, 'S', 1);       // furrowed brow
-    P.px(7, 29, 'S');
+    // nose
+    P.rect(19, 18, 20, 21, 'e');
+    P.px(20, 21, 'S'); P.px(19, 21, 'e'); P.px(20, 18, 'S');
+    P.px(19, 20, 'S');
+    // cheek scutes
+    for (const [x, y] of [[-9, 29], [-6, 31], [-10, 25], [-7, 27], [-3, 32], [-11, 21], [-4, 29]]) P.px(x, y, 'S');
+    // jaw shadow + wry mouth (corner hitched up toward the cheek)
+    P.line(4, 18, 15, 17, 'o', 1);
+    P.px(3, 19, 'o'); P.px(2, 20, 'o');
+    P.px(1, 20, 'S');
+    P.line(-6, 17, 1, 18, 'S', 1);
+    // the squint: slice of eye under a heavy lid, with a glint
+    P.line(-1, 26, 5, 26, 'c', 1);
+    P.line(0, 27, 5, 27, 'c', 1);
+    P.rect(2, 26, 3, 27, 'e');
+    P.px(3, 27, 'w');
+    P.line(-2, 28, 6, 28, 'o', 1);      // heavy upper lid line
+    P.line(-1, 29, 6, 29, 'S', 1);      // lid fold
+    P.line(-1, 25, 5, 25, 'S', 1);      // lower lid
+    P.px(6, 27, 'o'); P.px(-2, 27, 'S');
+    P.line(-3, 31, 3, 30, 'S', 1);      // furrowed brow
   });
   // --- hat crown, tipped back on the head
   part(L, (P) => {
@@ -1567,7 +1559,7 @@ export default {
   projectiles,
   fx,
   portrait,
-  portraitBg: ['#e98b4c', '#6b2f3a'],
+  portraitBg: ['#8cc3cf', '#34406e'],
   hurt: [
     { at: 'head', r: 5 },
     { at: 'chest', r: 6 },
