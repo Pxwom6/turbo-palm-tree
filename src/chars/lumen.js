@@ -315,6 +315,42 @@ const anims = {
       { t: 6, ease: 'out', hip: [0, -7], lean: 16, legF: { to: [5, 0] }, legB: { to: [-5, 0] }, head: [1, -1], ...pole(40, 60, 150), armB: [20, 60], extra: { ...X0, cape: -30, tail: -40 } },
     ],
   },
+  jumpsquat: {
+    dur: 4, keys: [
+      { t: 0, ...STAND },
+      { t: 4, ease: 'out', hip: [0, -5], lean: 12, legF: { to: [4, 0] }, legB: { to: [-4, 0] }, ...pole(20, 70, 160), armB: [-40, 40], extra: { ...X0, cape: 0, tail: 5 } },
+    ],
+  },
+  skid: {
+    dur: 10, keys: [
+      { t: 0, ...STAND, lean: -14, hip: [-2, -3], legF: { to: [8, 0] }, legB: { to: [-2, 0] }, ...pole(70, 30, 140), armB: [40, 40], extra: { ...X0, cape: 10, tail: 15 } },
+      { t: 10, ease: 'out', lean: -6, hip: [-1, -1], extra: { ...X0, cape: -5, tail: 0 } },
+    ],
+  },
+  // Roll: tucks the pole in and tumbles.
+  roll: {
+    dur: 24, keys: [
+      { t: 0, ...STAND, hip: [0, -8], lean: 20, legF: [85, -125], legB: [70, -120], ...pole(60, 100, 160), armB: [50, 100], rot: 0, pivot: [0, 14], extra: { ...X0, cape: -40, tail: -30 } },
+      { t: 18, rot: 360 },
+      { t: 24, rot: 360, hip: [0, -4], legF: { to: [3, 0] }, legB: { to: [-3, 0] }, lean: 10 },
+    ],
+  },
+  // Spotdodge: the flame gutters as he sways back out of reach.
+  spotdodge: {
+    dur: 22, keys: [
+      { t: 0, ...STAND },
+      { t: 4, ease: 'out', headFrame: 'dim', lean: -24, hip: [-3, -2], head: [-2, 0], ...pole(10, 60, 150), armB: [-60, 20], extra: { ...X0, cape: 20, tail: 10 } },
+      { t: 16, lean: -22 },
+      { t: 22, ease: 'io', ...STAND },
+    ],
+  },
+  airdodge: {
+    dur: 26, keys: [
+      { t: 0, ...AIR, headFrame: 'dim', lean: 16, legF: [70, -110], legB: [50, -100], ...pole(60, 100, 170), armB: [50, 100], extra: { ...X0, cape: -20, tail: -20 } },
+      { t: 20, lean: 20 },
+      { t: 26, ease: 'out', ...AIR },
+    ],
+  },
   jump: {
     loop: true, dur: 16, step: 8, keys: [
       { t: 0, ...AIR, legF: [45, -80], legB: [-5, -50], extra: { ...X0, cape: 20, tail: 10 } },
@@ -324,9 +360,9 @@ const anims = {
   },
   fall: {
     loop: true, dur: 20, step: 5, keys: [
-      { t: 0, ...AIR, armB: [-100, 30], ...pole(70, 50, 150), extra: { ...X0, cape: -160, tail: -150, flick: 1 } },
-      { t: 10, armB: [-108, 26], ...pole(74, 50, 152), extra: { ...X0, cape: -168, tail: -158, flick: -1 } },
-      { t: 20, armB: [-100, 30], ...pole(70, 50, 150), extra: { ...X0, cape: -160, tail: -150, flick: 1 } },
+      { t: 0, ...AIR, armB: [-100, 30], ...pole(70, 50, 150), extra: { ...X0, cape: -115, tail: -110, flick: 1 } },
+      { t: 10, armB: [-108, 26], ...pole(74, 50, 152), extra: { ...X0, cape: -122, tail: -116, flick: -1 } },
+      { t: 20, armB: [-100, 30], ...pole(70, 50, 150), extra: { ...X0, cape: -115, tail: -110, flick: 1 } },
     ],
   },
   // Double jump: a lazy, floaty somersault with the pole held out.
@@ -377,14 +413,14 @@ const anims = {
   // Hanging from a ledge one-handed; the pole dangles from the other hand.
   ledge: {
     loop: true, dur: 48, step: 12, keys: [
-      { t: 0, ...STAND, lean: 4, hip: [0, 0], armF: [172, 6], armB: [-20, 30], weapon: 10, legF: [14, -22], legB: [-6, -14], head: [0, -1], extra: { ...X0, cape: 5, tail: 5 } },
+      { t: 0, ...STAND, lean: 4, hip: [0, 0], armF: [172, 6], armB: [-20, 30], weapon: 176, legF: [14, -22], legB: [-6, -14], head: [0, -1], extra: { ...X0, cape: 5, tail: 5 } },
       { t: 24, ease: 'io', legF: [8, -16], legB: [-12, -10], extra: { ...X0, cape: 0, tail: 0, flick: 1 } },
       { t: 48, ease: 'io', legF: [14, -22], legB: [-6, -14], extra: { ...X0, cape: 5, tail: 5 } },
     ],
   },
   ledgeup: {
     dur: 24, keys: [
-      { t: 0, ...STAND, lean: 4, hip: [0, 0], armF: [172, 6], armB: [-20, 30], weapon: 10, legF: [14, -22], legB: [-6, -14], extra: { ...X0, cape: 5, tail: 5 } },
+      { t: 0, ...STAND, lean: 4, hip: [0, 0], armF: [172, 6], armB: [-20, 30], weapon: 176, legF: [14, -22], legB: [-6, -14], extra: { ...X0, cape: 5, tail: 5 } },
       { t: 11, ease: 'in', lean: 20, armF: [120, 60], armB: [110, 60], legF: [70, -100], legB: [30, -60] },
       { t: 12, ease: 'step', hip: [0, -7], lean: 22, legF: { to: [4, 0] }, legB: { to: [-4, 0] }, ...pole(40, 60, 150), armB: [0, 40] },
       { t: 24, ease: 'out', ...STAND },

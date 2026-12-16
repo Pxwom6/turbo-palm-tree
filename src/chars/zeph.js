@@ -1076,6 +1076,9 @@ const fx = {
 
 function portrait(L) {
   const B = L.buf;
+  // --- bo staff resting against the shoulder (behind everything)
+  L.line(-21, 0, -12, 40, 'k', 2); L.line(-20, 0, -11, 40, 'K', 1);
+  L.line(-12, 37, -11, 41, 'b', 2); L.px(-11, 41, 'y');
   // --- robe shoulders (bottom)
   L.ellipse(-1, 0, 24, 12, 'i');
   L.ellipse(-6, 4, 14, 6, 'j');
@@ -1090,43 +1093,41 @@ function portrait(L) {
   L.ellipse(-7, 11, 5, 2, 'h');
   L.ellipse(0, 8, 5, 2, 'G');
   // --- neck: an S curve from the collar up to the head
-  const neck = [[-2, 8], [-6, 13], [-6, 18], [-3, 22], [0, 25]];
+  const neck = [[-2, 8], [-6, 13], [-6, 17], [-3, 20], [0, 22]];
   const wd = [10, 9, 8, 8, 8];
   for (let k = 0; k < neck.length - 1; k++) L.taper(neck[k][0], neck[k][1], neck[k + 1][0], neck[k + 1][1], 'g', wd[k], wd[k + 1]);
   // white throat on the front side, dark streaks down it
-  const fr = [[2, 8], [-2, 13], [-2, 18], [1, 22], [4, 25]];
+  const fr = [[2, 8], [-2, 13], [-2, 17], [1, 20], [4, 22]];
   for (let k = 0; k < fr.length - 1; k++) L.taper(fr[k][0], fr[k][1], fr[k + 1][0], fr[k + 1][1], 'w', 4, 4);
   L.px(1, 10, 'c'); L.px(0, 11, 'G'); L.px(-1, 15, 'c'); L.px(-1, 16, 'G'); L.px(0, 20, 'c');
   // soft shading down the back of the neck, shadow under the jaw
   for (let k = 0; k < neck.length - 1; k++) L.line(neck[k][0] - 3, neck[k][1], neck[k + 1][0] - 3, neck[k + 1][1], 'G', 2);
-  L.line(-2, 24, 4, 24, 'W', 1);
   // --- crest plume, swept far back (drawn before the head)
-  L.taper(-4, 35, -18, 37, 'c', 4, 2);
-  L.taper(-18, 37, -23, 35, 'c', 2, 1);
-  L.taper(-5, 33, -19, 31, 'c', 3, 1);
-  L.line(-19, 31, -22, 29, 'c', 1);
-  L.line(-10, 36, -17, 37, 'G', 1);
+  L.taper(-5, 32, -17, 35, 'c', 4, 2);
+  L.taper(-17, 35, -23, 34, 'c', 2, 1);
+  L.taper(-6, 30, -19, 28, 'c', 3, 1);
+  L.line(-19, 28, -23, 26, 'c', 1);
+  L.line(-9, 33, -16, 35, 'G', 1);
   // --- head
-  L.ellipse(0, 30, 9, 7, 'w');
-  L.ellipse(-3, 26, 6, 3, 'W');
-  L.ellipse(-1, 35, 6, 2, 'h');
-  L.px(-6, 35, 'w'); L.px(-5, 36, 'w');
-  // black eye stripe running from the eye back into the plume
-  L.taper(5, 34, -7, 35, 'c', 2, 3);
+  L.ellipse(0, 28, 9, 8, 'w');
+  L.ellipse(-4, 23, 5, 3, 'W');
+  L.ellipse(5, 22, 3, 1, 'W');
+  L.ellipse(-2, 34, 5, 1, 'h');
+  // black eye stripe from the eye back into the plume
+  L.taper(4, 31, -8, 31, 'c', 2, 3);
   // --- beak: long golden dagger, light on top
-  L.poly([[6, 33], [23, 27], [23, 26], [6, 27]], 'b');
-  L.poly([[6, 29], [23, 26], [6, 27]], 'B');
-  L.line(7, 32, 21, 27, 'y', 1);
-  L.line(7, 29, 22, 26, 'S', 1);
-  L.px(6, 30, 'B');
+  L.poly([[6, 30], [23, 24], [23, 23], [6, 24]], 'b');
+  L.poly([[6, 26], [23, 23], [6, 24]], 'B');
+  L.line(7, 29, 21, 24, 'y', 1);
+  L.line(8, 26, 22, 23, 'S', 1);
   // --- eye: gold iris, dark pupil, calm half-closed lid, one glint
-  L.rect(1, 30, 4, 31, 'b');
-  L.rect(2, 30, 4, 30, 'B');
-  L.px(3, 31, 'c'); L.px(3, 30, 'c');
-  L.px(1, 31, 'y');
-  L.line(0, 32, 5, 32, 'c', 1);
-  L.px(-1, 32, 'c'); L.px(6, 31, 'c');
-  L.line(1, 29, 4, 29, 'W', 1);
+  L.rect(1, 27, 4, 28, 'b');
+  L.rect(2, 27, 4, 27, 'B');
+  L.px(3, 28, 'c'); L.px(3, 27, 'c');
+  L.px(1, 28, 'y');
+  L.line(0, 29, 5, 29, 'c', 1);
+  L.px(6, 28, 'c');
+  L.line(1, 26, 4, 26, 'W', 1);
   // --- outline (dark storm indigo, not black)
   const ol = L.c('o');
   B.outline(ol);

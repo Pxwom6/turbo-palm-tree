@@ -19,8 +19,8 @@ const YARD = { x: -58, y: -75, w: 80 };          // snapped main mast's yard
 const NET = { x: 95, y: -62, w: 70 };            // hanging cargo net
 
 // Tentacle geometry
-const T_LEN = 150, T_N = 44, T_R0 = 12, T_R1 = 3;
-const BASES = { '-1': 188, '1': -90 };           // side +1 = left half (swings right), -1 = right half (swings left)
+const T_LEN = 156, T_N = 50, T_R0 = 15, T_R1 = 3;
+const BASES = { '-1': 180, '1': -88 };           // side +1 = left half (swings right), -1 = right half (swings left)
 const BASE_Y = 6;
 // Event timeline (frames relative to the start of the event)
 const K_RISE = 30, K_SLAM0 = 96, K_SLAM1 = 110, K_REST = 158, K_END = 200;
@@ -127,10 +127,12 @@ export default {
     const k = sd.t - ev.t0, side = ev.side, bx = BASES[side];
     // Warning shadow on the threatened half of the deck
     if (k < K_SLAM1) {
-      const a = (k < K_RISE ? k / K_RISE : 1) * (0.28 + 0.14 * Math.sin(k * 0.3));
-      const x0 = side > 0 ? bx - 4 : bx - T_LEN, w = T_LEN + 8;
-      R.rect(x0, -3, w, 3, '#05030c', a);
-      for (let i = 0; i < 6; i++) { const xx = x0 + ((i * 29 + k * 1.3) % w); R.rect(xx, -1, 6, 1, '#9fdcdc', a * 0.6); }
+      const a = (k < K_RISE ? k / K_RISE : 1) * (0.45 + 0.2 * Math.sin(k * 0.3));
+      const x0 = side > 0 ? bx : bx - T_LEN, w = T_LEN;
+      R.rect(x0 + 4, -2, w - 8, 2, '#05030c', a);
+      R.rect(x0 + 12, -3, w - 24, 1, '#05030c', a * 0.7);
+      // sea water sloshing over the threatened planks
+      for (let i = 0; i < 9; i++) { const xx = x0 + ((i * 31 + k * (side > 0 ? 1.1 : -1.1) + w * 4) % w); R.rect(xx, -1, 5 + (i % 3) * 2, 1, '#9fdcdc', a * 0.9); }
     }
     // Bubbles boiling up at the waterline behind the hull
     if (k < K_SLAM0 + 10) {
@@ -847,7 +849,7 @@ export default {
 
     // ---- Sprites: tentacle discs and hull caps ----------------------------
     const sprites = {};
-    for (let r = 2; r <= 14; r++) {
+    for (let r = 2; r <= 17; r++) {
       const f = A.buf(r * 2 + 1, r * 2 + 1), o = A.buf(r * 2 + 1, r * 2 + 1);
       for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
         const d = Math.hypot(x, y);

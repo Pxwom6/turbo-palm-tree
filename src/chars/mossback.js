@@ -801,7 +801,7 @@ function addHeat(f, w, n) {
 }
 
 // Strong attacks remember whether they started hot.
-function strongStart(f) { f.moveData.erupt = !!(f.data && f.data.hot); f.moveData.boosted = []; }
+function strongStart(f) { f.moveData.erupt = !!(f.data && f.data.hot); f.moveData.boosted = []; f.moveData.burstMemo = new Set(); }
 
 // The eruption itself: a fire burst at (x, y) pose space. Consumes the heat.
 function erupt(f, w, x, y, r) {
@@ -809,7 +809,9 @@ function erupt(f, w, x, y, r) {
   if (!md || !md.erupt || md.erupted) return;
   md.erupted = true;
   f.data.hot = false; f.data.heat = 0;
-  w.burst(f, { x: f.x + f.facing * x, y: f.y - y, r, dmg: 6, angle: 55, bkb: 3.4, kbg: 3.0, element: 'fire', memo: new Set() });
+  // the burst shares a memo with the fist so it never overrides the fist's (boosted) launch
+  md.burstMemo = md.burstMemo || new Set();
+  w.burst(f, { x: f.x + f.facing * x, y: f.y - y, r, dmg: 6, angle: 55, bkb: 3.4, kbg: 3.0, element: 'fire', memo: md.burstMemo });
   f.fx('mossback:erupt', { x, y });
   f.sfx('explode', 1);
   w.emit({ type: 'shake', amt: 6 });
@@ -819,6 +821,7 @@ function erupt(f, w, x, y, r) {
 function strongHit(f, t, hb, w) {
   if (!t) return;
   const md = f.moveData || {};
+  if (md.burstMemo) md.burstMemo.add(t.id);
   if (md.erupted && md.boosted && !md.boosted.includes(t.id)) {
     md.boosted.push(t.id);
     const base = typeof hb.dmg === 'number' ? hb.dmg : 10;
@@ -902,7 +905,7 @@ const moves = {
   ustrong: strong({
     anim: 'ustrong', total: 56, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 13: 'swingL' },
     armor: [{ start: 9, end: 15, heavy: 5 }],
-    events: { 15: (f, w) => { erupt(f, w, 10, 44, 20); } },
+    events: { 14: (f, w) => { erupt(f, w, 10, 40, 20); } },
     hitboxes: [
       { start: 14, end: 16, at: 'handF', r: 11, dmg: 16, angle: 86, bkb: 3.2, kbg: 6.0, ...STONE },
       { start: 17, end: 21, at: 'handF', r: 11, dmg: 17, angle: 90, bkb: 3.3, kbg: 6.2, ...STONE },

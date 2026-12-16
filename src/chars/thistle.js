@@ -605,12 +605,12 @@ Object.assign(anims, {
   },
 
   nspecial: {
-    dur: 40, keys: [
+    dur: 32, keys: [
       { t: 0, ...STAND },
-      { t: 8, ease: 'out', headFrame: 'atk', lean: -16, head: [-1, 1], hip: [-1, 0], armB: [-60, 60], extra: { bloom: 16, puffy: 1.2 } },
-      { t: 12, ease: 'in', headFrame: 'spit', lean: 18, head: [2, -1], hip: [2, -1], armF: [60, 40], extra: { bloom: -16, puffy: 0.9 } },
-      { t: 20, lean: 14 },
-      { t: 40, ease: 'io', ...STAND },
+      { t: 7, ease: 'out', headFrame: 'atk', lean: -16, head: [-1, 1], hip: [-1, 0], armB: [-60, 60], extra: { bloom: 16, puffy: 1.2 } },
+      { t: 10, ease: 'in', headFrame: 'spit', lean: 18, head: [2, -1], hip: [2, -1], armF: [60, 40], extra: { bloom: -16, puffy: 0.9 } },
+      { t: 17, lean: 14 },
+      { t: 32, ease: 'io', ...STAND },
     ],
   },
   sspecial: {
@@ -850,9 +850,9 @@ const moves = {
 
   // SEED SPIT — lob a seed that plants itself wherever it lands.
   nspecial: {
-    anim: 'nspecial', total: 40, sfx: { 12: 'shoot' },
+    anim: 'nspecial', total: 32, sfx: { 10: 'shoot' },
     events: {
-      12: (f) => {
+      10: (f) => {
         const fwd = f.inp ? f.inp.x * f.facing : 0;
         const vx = 2.5 + (fwd > 0.3 ? 1.3 : fwd < -0.3 ? -1.2 : 0);
         const h = f.jointPos('head');
@@ -860,12 +860,12 @@ const moves = {
         f.fx('thistle:pollen', { x: 10, y: 24 });
       },
     },
-    ai: { type: 'none' },
+    ai: { type: 'trap', range: [120, 210] },
   },
 
   // VINE LASH — a very long whip crack; in the air the tip tethers to ledges.
   sspecial: {
-    anim: 'sspecial', total: 48, limit: 1, friction: 0.6, noDrift: true, ledgeSnap: 26,
+    anim: 'sspecial', total: 42, limit: 1, friction: 0.6, noDrift: true, ledgeSnap: 26,
     gravity: (mf) => (mf < 10 ? 0.25 : mf < 26 ? 0 : 0.8), sfx: { 12: 'swingL', 14: 'zap' },
     onStart: (f) => { if (!f.ground) { f.vy = Math.min(f.vy, 1); f.vx *= 0.6; } },
     onFrame: (f, w, t) => {

@@ -199,28 +199,38 @@ function drawBall(L, cx, cy, R, spin) {
   const a = -spin * D2R;
   const ca = Math.cos(a), sa = Math.sin(a);
   const Ri = Math.ceil(R);
-  // 6 flexible bands between two scaled shields (head and rump)
-  const bandAt = (x, y) => {
-    const q = x * ca + y * sa, pp = -x * sa + y * ca;
-    const half = Math.sqrt(Math.max(1, R * R - pp * pp));
-    return Math.floor((q / half + 1) * 5);
-  };
   // little features that orbit with the spin
   const feat = (ang, d) => [cx + Math.cos(a + ang) * d, cy + Math.sin(a + ang) * d];
   const [tx, ty] = feat(Math.PI * 0.95, R + 0.6);
   L.line(cx + Math.cos(a + Math.PI * 0.95) * (R - 2), cy + Math.sin(a + Math.PI * 0.95) * (R - 2), tx, ty, 'A', 2);
-  for (let y = -Ri; y <= Ri; y++) for (let x = -Ri; x <= Ri; x++) {
-    const d2 = x * x + y * y;
-    if (d2 > R * R + 0.6) continue;
+  const TONES = ['L', 'A', 'a', 'i'];
+  const toneAt = (x, y) => {
     const nx = x / R, ny = y / R, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
     const lit = -0.5 * nx + 0.62 * ny + 0.6 * nz;
-    let tone = lit > 0.72 ? 2 : lit > 0.2 ? 1 : 0;
-    const b = bandAt(x, y);
-    if (b <= 1 || b >= 8) {
-      if (((x + 2 * y) % 4 + 4) % 4 === 0 && tone > 0 && d2 < (R - 1.5) * (R - 1.5)) tone -= 1;
-    } else if (b !== bandAt(x + ca, y + sa)) tone = tone >= 2 ? 0 : -1;
-    else if (b !== bandAt(x - ca, y - sa) && tone < 2) tone += 1; // lit lip on each band
-    L.px(cx + x, cy + y, tone >= 2 ? 'i' : tone === 1 ? 'a' : tone === 0 ? 'A' : 'L');
+    return lit > 0.72 ? 3 : lit > 0.2 ? 2 : 1;
+  };
+  const R2 = R * R + 0.6;
+  for (let y = -Ri; y <= Ri; y++) for (let x = -Ri; x <= Ri; x++) {
+    if (x * x + y * y > R2) continue;
+    L.px(cx + x, cy + y, TONES[toneAt(x, y)]);
+  }
+  // local (q along the roll axis, w across it) → pose space
+  const toXY = (q, w) => [Math.round(q * ca - w * sa), Math.round(q * sa + w * ca)];
+  // six flexible bands: meridian seams, darker than the plate they cut
+  for (let k = -2; k <= 2; k++) {
+    const u = k * 0.3;
+    for (let w = -R; w <= R; w += 0.4) {
+      const half = Math.sqrt(Math.max(0, R * R - w * w));
+      const [x, y] = toXY(u * half, w);
+      if (x * x + y * y > R * R - 0.5) continue;
+      L.px(cx + x, cy + y, TONES[toneAt(x, y) - 1]);
+    }
+  }
+  // scutes on the two shields
+  for (const [q, w] of [[0.87, 0.0], [0.9, 0.42], [0.9, -0.42], [-0.87, 0.0], [-0.9, 0.42], [-0.9, -0.42], [0.95, 0.75], [-0.95, -0.75]]) {
+    const half = Math.sqrt(Math.max(0, 1 - w * w)) * R;
+    const [x, y] = toXY(q * half * 0.92, w * R * 0.92);
+    L.px(cx + x, cy + y, TONES[Math.max(0, toneAt(x, y) - 1)]);
   }
   // ear tips and kerchief poke out of the seam
   const [ex1, ey1] = feat(0.15, R + 0.2);

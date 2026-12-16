@@ -28,7 +28,8 @@ export function layerPlacement(L, buf, cam, stage, frame, VW = 640, VH = 360, wo
   const sx = (lx - cam.x * p) * scale + VW / 2;
   const sy = (ly - cam.y * p) * scale + VH / 2;
   if (!L.repeatX) return [{ x: sx, y: sy, scale }];
-  const w = buf.w * scale;
+  const w = (buf.w !== undefined ? buf.w : buf.width) * scale; // PixBuf (tools) or canvas (browser)
+  if (!(w > 0)) return [{ x: sx, y: sy, scale }];
   const out = [];
   let start = ((sx % w) + w) % w - w;
   for (let x = start; x < VW; x += w) out.push({ x, y: sy, scale });
