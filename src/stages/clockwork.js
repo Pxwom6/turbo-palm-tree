@@ -18,6 +18,7 @@ const PEND_T = 60;                 // pendulum period (frames)
 const PEND_A = 0.2;                // pendulum amplitude (rad)
 const PEND_FRAMES = 15;
 const BELL_A = 0.34, BELL_FRAMES = 9;
+const LAMPS = [-130, -90, -50, 50, 90, 130];
 const WAVE_START = 90, WAVE_LEN = 16, WAVE_SPEED = 11;
 
 const TAU = Math.PI * 2;
@@ -265,8 +266,7 @@ export default {
         if (m >= STRIKE - 90 && sd.strike !== undefined || (m >= STRIKE - 90 && f > STRIKE - 90)) a = 0.25 + 0.25 * (Math.floor(f / 10) % 2);
         if (s >= 0 && s < WAVE_START) { a = 0.45 + 0.45 * Math.abs(Math.sin(s * 0.18)) * (0.4 + 0.6 * s / WAVE_START); col = s > 60 ? P.cream : P.lamp; }
         if (s >= WAVE_START && s < WAVE_START + 24) { a = 1 - (s - WAVE_START) / 24; col = P.cream; }
-        if (a > 0) for (let i = 0; i < 8; i++) {
-          const lx = -140 + i * 40;
+        if (a > 0) for (const lx of LAMPS) {
           R.rect(lx - 2, 15, 5, 5, col, a);
           R.rect(lx - 4, 13, 9, 9, col, a * 0.3);
         }
@@ -276,10 +276,17 @@ export default {
       const k = s - WAVE_START, rad = Math.min(FLOOR.w / 2, (k + 1) * WAVE_SPEED);
       const al = Math.max(0, 1 - k / (WAVE_LEN + 8));
       R.rect(-rad, -1, rad * 2, 2, P.cream, al * 0.8);
+      R.rect(-rad, 1, rad * 2, 5, P.goldL, al * 0.35);
       for (const d of [-1, 1]) {
         const x = d * rad;
-        R.rect(x - 1, -12, 3, 12, P.cream, al);
-        R.rect(x - 3 - (d > 0 ? 2 : -2), -7, 3, 7, P.goldL, al * 0.6);
+        // a standing ring of light at the wave front, trailing a smaller echo
+        for (const [ox, h, aa] of [[0, 16, 1], [-d * 9, 10, 0.6], [-d * 17, 6, 0.35]]) {
+          for (let i = 0; i < 12; i++) {
+            const t = (i / 12) * TAU;
+            R.rect(x + ox + Math.round(Math.cos(t) * 3), -h / 2 - 1 + Math.round(Math.sin(t) * h / 2), 1, 1, i % 3 ? P.cream : P.goldL, al * aa);
+          }
+        }
+        R.rect(x - 1, -3, 3, 3, P.cream, al);
       }
     }
   },
@@ -444,13 +451,13 @@ export default {
         const xa = x0 + (x2 - x0) * t, xb = x1 + (x3 - x1) * t;
         for (let x = Math.floor(xa); x <= xb; x++) {
           const u = (x - xa) / Math.max(1, xb - xa);
-          const dens = (1 - t) * 0.75 * Math.sin(u * Math.PI);
+          const dens = (1 - t * 0.8) * Math.sin(u * Math.PI) * (0.55 + 0.25 * Math.sin(u * 17 + t * 3));
           if (dens > bayer(x, y)) sh.set(x, y, C.glass4);
         }
       }
     };
     shaft(90, 140, 280, 420); shaft(620, 670, 340, 480);
-    layers.push({ buf: sh, x: -380, y: -215, parallax: 0.12, alpha: 0.2 });
+    layers.push({ buf: sh, x: -380, y: -215, parallax: 0.12, alpha: 0.22 });
 
     // ===== 3. Far gears silhouetted against the glass ===============================
     const farPal = [P.teal2, P.ink, P.ink, P.deep, P.teal, P.teal2];
@@ -476,9 +483,9 @@ export default {
       for (let y = 6; y < 520; y += 12) { mid.set(x + 6, y, C.verd); mid.set(x + 20, y, C.ink); mid.set(x + 6, y + 1, C.ink); }
       for (let y = 40; y < 520; y += 96) { mid.rect(x - 3, y, 34, 7, C.teal); mid.rect(x - 3, y, 34, 1, C.verd); mid.rect(x - 3, y + 6, 34, 1, C.ink); }
     };
-    column(-372); column(372);
+    column(-346); column(346);
     // diagonal braces from the columns
-    mid.line(MX - 358, MY - 250, MX - 270, MY - 330, C.deep, 5); mid.line(MX + 358, MY - 250, MX + 270, MY - 330, C.deep, 5);
+    mid.line(MX - 332, MY - 250, MX - 250, MY - 330, C.deep, 5); mid.line(MX + 332, MY - 250, MX + 250, MY - 330, C.deep, 5);
     layers.push({ buf: mid, x: -MX, y: -MY, parallax: 0.5 });
     const midGear = (lx, ly, o, F, dir, phase, fps) => {
       const fr = gearFrames(A, { pal: midPal, web: true, holes: o.spokes, ...o }, F, dir, phase);
@@ -598,8 +605,8 @@ export default {
       b.rect(xb, TOP + 8, 1, 17, C.bronzeD);
     }
     // telegraph lamps (dark until the bell is about to strike)
-    for (let i = 0; i < 8; i++) {
-      const lx = X0 + 160 - 140 + i * 40;
+    for (const l of LAMPS) {
+      const lx = X0 + 160 + l;
       b.disc(lx, TOP + 17, 3.2, C.bronzeS); b.disc(lx, TOP + 17, 2, C.bronzeD); b.set(lx - 1, TOP + 16, C.dusk2);
     }
     // deck plate

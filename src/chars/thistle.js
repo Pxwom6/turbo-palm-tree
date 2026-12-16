@@ -850,7 +850,7 @@ const moves = {
 
   // SEED SPIT — lob a seed that plants itself wherever it lands.
   nspecial: {
-    anim: 'nspecial', total: 40, sfx: { 12: 'shoot' },
+    anim: 'nspecial', total: 34, sfx: { 12: 'shoot' },
     events: {
       12: (f) => {
         const fwd = f.inp ? f.inp.x * f.facing : 0;
@@ -860,7 +860,7 @@ const moves = {
         f.fx('thistle:pollen', { x: 10, y: 24 });
       },
     },
-    ai: { type: 'trap', range: [40, 150] },
+    ai: { type: 'trap', range: [90, 170] },
   },
 
   // VINE LASH — a very long whip crack; in the air the tip tethers to ledges.

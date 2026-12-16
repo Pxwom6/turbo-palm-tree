@@ -1442,7 +1442,8 @@ export default {
     const pulse = 0.5 + 0.5 * Math.sin(t * 0.25);
     const P = (gx, gy) => { const p = torsoPt(j, gx, gy); return [f.x + f.facing * p[0] * (f.scale || 1), f.y - p[1] * (f.scale || 1)]; };
     const c = P(8, 13);
-    R.rect(c[0] - 4, c[1] - 4, 9, 9, '#ff7a1a', 0.18 + 0.12 * pulse);
+    R.rect(c[0] - 6, c[1] - 6, 13, 13, '#ff7a1a', 0.10 + 0.08 * pulse);
+    R.rect(c[0] - 4, c[1] - 4, 9, 9, '#ffb63e', 0.16 + 0.14 * pulse);
     const pts = [[8, 10], [7, 11], [6, 12], [5, 13], [6, 14], [5, 15], [8, 14], [9, 15], [10, 13]];
     for (const [gx, gy] of pts) {
       const q = P(gx, gy);

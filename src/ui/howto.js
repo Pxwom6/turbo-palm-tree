@@ -133,22 +133,22 @@ export class HowToScene {
       ['JUMPS', clamp((st.jumps - 1) / 4, 0.05, 1)],
     ];
     bars.forEach(([k, v], i) => {
-      const bx = x + 12, by = y + 76 + i * 12;
+      const bx = x + 12, by = y + 88 + i * 11;
       drawText(ctx, k, bx, by, { color: UI.dim });
       ctx.fillStyle = '#10101a'; ctx.fillRect(bx + 44, by + 1, 62, 5);
       ctx.fillStyle = UI.gold; ctx.fillRect(bx + 44, by + 1, Math.round(62 * v), 5);
     });
     // specials
-    yy = y + 130;
+    yy = y + 138;
     if (ml.mechanic) {
       drawText(ctx, 'UNIQUE MECHANIC', x + 12, yy, { color: '#7fe3ff' }); yy += 11;
-      yy += drawWrapped(ctx, ml.mechanic, x + 22, yy, w - 170, { color: UI.soft, lh: 10 }) + 6;
+      yy += drawWrapped(ctx, ml.mechanic, x + 22, yy, w - 170, { color: UI.soft, lh: 10 }) + 5;
     }
     for (const [input, name, desc] of ml.specials || []) {
       drawText(ctx, input, x + 12, yy, { color: UI.dim });
       drawText(ctx, name.toUpperCase(), x + 100, yy, { color: UI.gold });
       yy += 10;
-      yy += drawWrapped(ctx, desc, x + 100, yy, w - 250, { color: UI.soft, lh: 10 }) + 4;
+      yy += drawWrapped(ctx, desc, x + 100, yy, w - 250, { color: UI.soft, lh: 10 }) + 3;
     }
     // animated fighter
     const anims = ['idle', 'taunt', 'fstrong', 'nspecial', 'uspecial', 'win'];

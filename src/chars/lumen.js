@@ -50,43 +50,43 @@ const head = {
   at: [6, 16],
   frames: {
     idle: lantern([
-      '..yqqyqqfqgY.',
-      '..yqryqfFfgY.',
-      '..yqryfWfWfY.',
-      '..yqryfWfWfY.',
+      '..yqqyqqFqgY.',
+      '..yqryqfFfqY.',
+      '..yqryfWrWfY.',
+      '..yqryrWrWrY.',
       '..yqqyrfFfrY.',
       '..yqqyqrfrqY.',
     ]),
     atk: lantern([
-      '..yrryqfFfgY.',
+      '..yrryqFWFgY.',
       '..yrfyfFFFfY.',
-      '..yrfyWfFfWY.',
-      '..yrfyfWfWfY.',
-      '..yrryrfFfrY.',
-      '..yqryrrfrrY.',
+      '..yrfyWrFrWY.',
+      '..yrfyrWrWrY.',
+      '..yrryfFWFfY.',
+      '..yqryrfFfrY.',
     ]),
     hurt: lantern([
       '..yqqyqqqqgY.',
-      '..yqqyqqqqgY.',
+      '..yqqyqqqqqY.',
       '..yqqyqrqqqY.',
       '..yqqyqfrqqY.',
-      '..yqryrWfWqY.',
+      '..yqqyrWfWrY.',
       '..yqqyqrfrqY.',
     ]),
     calm: lantern([
-      '..yqqyqqfqgY.',
-      '..yqryqfFfgY.',
+      '..yqqyqqFqgY.',
+      '..yqryqfFfqY.',
       '..yqryfWfWfY.',
-      '..yqryWfFfWY.',
+      '..yqryWrFrWY.',
       '..yqqyrfFfrY.',
       '..yqqyqrfrqY.',
     ]),
     dim: lantern([
       '..yqqyqqqqgY.',
-      '..yqqyqqqqgY.',
+      '..yqqyqqqqqY.',
       '..yqqyqqrqqY.',
       '..yqqyqrfrqY.',
-      '..yqryrWfWrY.',
+      '..yqqyrWrWrY.',
       '..yqqyqrrrqY.',
     ]),
   },
@@ -103,10 +103,13 @@ const torso = {
     '.CcccyvC.',
     '.CccccvC.',
     '.KKKKyKK.',
-    '.Ccccvcc.',
+    '.CcccvccC',
     'CcccCcvcc',
+    'CcccCCcvc',
     'Cccc.Ccvc',
-    'CCc...Cvc',
+    'CCcc.Ccvc',
+    'CCc..CCvc',
+    'CC....Cc.',
   ],
 };
 
@@ -134,7 +137,9 @@ const weapon = {
     L.px(...P(25), 'f');
     L.px(...P(26), 'F');
     L.px(...P(27), 'W');
-    if (fl > 0.5) { L.px(...P(28), 'F'); L.px(...P(26, 1), 'f'); L.px(...P(26, -1), 'f'); }
+    L.px(...P(28), 'F');
+    L.px(...P(26, -1), 'f');
+    if (fl > 0.5) { L.px(...P(29), 'f'); L.px(...P(27, -1), 'F'); L.px(...P(27, 1), 'f'); }
     if (p.extra && p.extra.lamp > 0.5) {
       const h = P(25, 3);
       const cx = Math.round(h[0]), top = Math.round(h[1]) - 2;

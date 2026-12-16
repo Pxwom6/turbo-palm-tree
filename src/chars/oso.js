@@ -921,17 +921,21 @@ const moves = {
 
   // LARIAT EXPRESS — an armoured charging clothesline.
   sspecial: {
-    anim: 'lariat', total: 62, limit: 1, edgeSlide: true, noDrift: true, sfx: { 9: 'dash', 12: 'swingL' },
+    anim: 'lariat', total: 62, limit: 1, edgeSlide: true, noDrift: true, ledgeSnap: 22, sfx: { 9: 'dash', 12: 'swingL' },
     armor: [{ start: 8, end: 34, heavy: 9 }],
     gravity: (t) => (t < 34 ? 0.12 : 1),
-    onStart(f) { f.moveData.air = !f.ground; if (!f.ground && f.vy > 0) f.vy *= 0.3; },
+    onStart(f) {
+      f.moveData.air = !f.ground;
+      if (!f.ground) { if (f.vy > 0) f.vy *= 0.3; f.moveData.iasa = 40; }
+    },
     onFrame(f, w, t) {
       if (t >= 10 && t <= 34) {
         const sp = f.moveData.hit ? 1.4 : f.moveData.air ? 3.1 : 4.1;
         f.vx = f.facing * sp;
         if (f.moveData.air && t < 26) f.vy = Math.min(f.vy, 0.4);
         if (f.ground && t % 4 === 0) f.fx('dust', { x: -6, y: 0, dir: -f.facing });
-      } else if (t === 35) f.vx *= 0.4;
+      } else if (t === 35) f.vx *= f.moveData.air ? 0.7 : 0.4;
+      if (f.moveData.air && t >= 40 && !f.ground) f.endMove();
     },
     onHit(f) { f.moveData.hit = true; },
     hitboxes: [

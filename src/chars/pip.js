@@ -419,7 +419,7 @@ const anims = {
   },
   tumble: {
     loop: true, dur: 32, step: 4, keys: [
-      { t: 0, ...AIR, headFrame: 'hurt', armF: [150, 30], armB: [-150, -30], legF: [40, -20], legB: [-30, -20], rot: 0, extra: { ...AIR.extra, scarf: 150, sw: 0 } },
+      { t: 0, ...AIR, headFrame: 'hurt', armF: [150, 30], armB: [-150, -30], legF: [40, -20], legB: [-30, -20], rot: 0, pivot: [0, 14], extra: { ...AIR.extra, scarf: 150, sw: 0 } },
       { t: 32, rot: -360, extra: { sw: 1 } },
     ],
   },
@@ -551,6 +551,788 @@ const anims = {
   },
 };
 
+// ----- attack animations
+const HOLD = (t, extra = {}) => ({ t, ...extra });
+
+Object.assign(anims, {
+  // Rapid mitten jabs: left, right, then a flurry capped by a frosty haymaker.
+  jab: {
+    dur: 16, keys: [
+      { t: 0, ...STAND },
+      { t: 2, ease: 'out', lean: -6, armF: [30, 80], hip: [-1, 0], extra: { scarf: -100 } },
+      { t: 4, ease: 'in', headFrame: 'atk', lean: 12, hip: [2, 0], armF: [92, 0], armB: [-60, 20], legF: { to: [5, 0] }, extra: { scarf: -150, sw: 0.3 } },
+      HOLD(8, { armF: [90, 4] }),
+      { t: 16, ease: 'io', ...STAND },
+    ],
+  },
+  jab2: {
+    dur: 18, keys: [
+      { t: 0, ...STAND, headFrame: 'atk', lean: 10, hip: [2, 0], armF: [80, 10], armB: [-40, 40] },
+      { t: 2, ease: 'out', lean: 4, armF: [0, 40], armB: [20, 80] },
+      { t: 5, ease: 'in', lean: 16, hip: [3, 0], armB: [94, 0], armF: [-50, 30], legF: { to: [6, 0] }, extra: { scarf: -150, sw: 0.5 } },
+      HOLD(9, { armB: [92, 4] }),
+      { t: 18, ease: 'io', ...STAND },
+    ],
+  },
+  jab3: {
+    dur: 40, keys: [
+      { t: 0, ...STAND, headFrame: 'atk', lean: 14, hip: [2, 0], armB: [90, 0], armF: [0, 60], extra: { scarf: -140 } },
+      { t: 3, armF: [95, 0], armB: [10, 70], lean: 16, extra: { sw: 0.2 } },
+      { t: 6, armF: [20, 70], armB: [92, 0], extra: { sw: 0.4 } },
+      { t: 9, armF: [88, 0], armB: [10, 70], lean: 18, extra: { sw: 0.6 } },
+      { t: 12, armF: [20, 70], armB: [98, 0], extra: { sw: 0.8 } },
+      { t: 15, armF: [100, 0], armB: [10, 70], extra: { sw: 1 } },
+      { t: 18, armF: [20, 70], armB: [90, 0], extra: { sw: 1.2 } },
+      { t: 21, ease: 'out', lean: -12, hip: [-2, 0], armF: [-110, 50], armB: [60, 60], sy: 0.94, extra: { scarf: -90 } },
+      { t: 25, ease: 'in', lean: 24, hip: [4, 0], armF: [94, 0], armB: [-90, 0], sy: 1.04, legF: { to: [8, 0] }, extra: { scarf: -165, sw: 1.5 } },
+      HOLD(30, { armF: [92, 2] }),
+      { t: 40, ease: 'io', ...STAND },
+    ],
+  },
+  // Headbutt: rock back, then throw the whole round head forward.
+  ftilt: {
+    dur: 28, keys: [
+      { t: 0, ...STAND },
+      { t: 5, ease: 'out', lean: -20, hip: [-2, 0], head: [-1, 0], armF: [-70, 10], armB: [-80, 10], sy: 1.05, extra: { scarf: -70 } },
+      { t: 8, ease: 'in', headFrame: 'atk', lean: 26, hip: [3, 0], head: [3, -1], armF: [-60, 0], armB: [-75, 0], legF: { to: [7, 0] }, sy: 0.96, extra: { scarf: -170, sw: 0.4 } },
+      HOLD(14, { lean: 24 }),
+      { t: 28, ease: 'io', ...STAND },
+    ],
+  },
+  // Beak peck straight up.
+  utilt: {
+    dur: 24, keys: [
+      { t: 0, ...STAND },
+      { t: 4, ease: 'out', hip: [0, -1], sy: 0.86, sx: 1.1, lean: 10, head: [0, -1], armF: [-30, 20], armB: [-50, 20] },
+      { t: 6, ease: 'in', headFrame: 'atk', hip: [0, 2], sy: 1.14, sx: 0.9, lean: -14, head: [0, 4], armF: [-80, 0], armB: [-95, 0], extra: { scarf: -40, sw: 0.4 } },
+      HOLD(12, { head: [0, 4] }),
+      { t: 24, ease: 'io', ...STAND },
+    ],
+  },
+  // Slide kick along the floor.
+  dtilt: {
+    dur: 24, keys: [
+      { t: 0, ...STAND },
+      { t: 3, ease: 'out', hip: [-1, -1], sy: 0.86, lean: -12, legF: [60, -60], armF: [40, 60] },
+      { t: 5, ease: 'in', headFrame: 'atk', lean: -26, hip: [2, -1], legF: [94, 0], footF: 100, armF: [-100, 0], armB: [-110, 0], sy: 0.9, extra: { scarf: -60, sw: 0.4 } },
+      HOLD(11, { legF: [92, 0] }),
+      { t: 24, ease: 'io', ...STAND },
+    ],
+  },
+  // Dash attack: a long, fast belly slide.
+  dash: {
+    dur: 38, keys: [
+      { t: 0, ...STAND, lean: 18, hip: [1, -1], armF: [-120, 20], armB: [-130, 20], sy: 0.9, headFrame: 'atk' },
+      { t: 3, ease: 'out', lean: 30, hip: [2, 1], sy: 1.08, sx: 0.94, armF: [170, 0], armB: [-170, 0] },
+      { t: 6, ease: 'in', ...BELLY, extra: { ...BELLY.extra, sw: 0 } },
+      { t: 12, armF: [-6, 0], legF: [16, -4], extra: { sw: 0.5 } },
+      { t: 20, armF: [-14, 0], legF: [6, -4], extra: { sw: 1 } },
+      { t: 28, extra: { sw: 1.5 } },
+      { t: 38, ease: 'io', ...STAND },
+    ],
+  },
+  // Haymaker: winds the mitten all the way back, then everything goes into it.
+  fstrong: {
+    dur: 46, keys: [
+      { t: 0, ...STAND },
+      { t: 7, ease: 'out', headFrame: 'atk', lean: -18, hip: [-2, 0], armF: [-140, 50], armB: [60, 40], sx: 0.94, sy: 1.04, legF: { to: [4, 0] }, legB: { to: [-5, 0] }, extra: { scarf: -60 } },
+      HOLD(10, { armF: [-146, 54], lean: -20 }),
+      { t: 14, ease: 'in', lean: 24, hip: [4, 0], armF: [92, 0], armB: [-90, 0], sx: 1.08, sy: 0.95, legF: { to: [9, 0] }, legB: { to: [-4, 0] }, extra: { scarf: -170, sw: 0.4 } },
+      HOLD(18, { armF: [95, 0] }),
+      HOLD(30, { lean: 20, sx: 1, sy: 1 }),
+      { t: 46, ease: 'io', ...STAND },
+    ],
+  },
+  // Snow geyser uppercut: squat, then rocket both mittens skyward.
+  ustrong: {
+    dur: 44, keys: [
+      { t: 0, ...STAND },
+      { t: 6, ease: 'out', hip: [0, -2], sy: 0.78, sx: 1.18, lean: 8, armF: [-20, 100], armB: [-30, 100], headFrame: 'atk' },
+      { t: 9, ease: 'in', hip: [0, 5], sy: 1.16, sx: 0.88, lean: -6, armF: [178, 0], armB: [170, 0], legF: [10, -10], legB: [-10, -10], extra: { scarf: -20, sw: 0.4 } },
+      HOLD(15, { hip: [0, 6] }),
+      { t: 22, ease: 'in', hip: [0, 0], sy: 0.84, sx: 1.12, legF: { to: [3, 0] }, legB: { to: [-3, 0] }, armF: [120, 20], armB: [110, 20] },
+      { t: 28, sy: 1, sx: 1 },
+      { t: 44, ease: 'io', ...STAND },
+    ],
+  },
+  // Spinning flipper sweep: low, hits in front then behind.
+  dstrong: {
+    dur: 46, keys: [
+      { t: 0, ...STAND },
+      { t: 6, ease: 'out', hip: [0, -2], sy: 0.8, sx: 1.16, armF: [-80, 60], armB: [80, 60], headFrame: 'atk' },
+      { t: 9, ease: 'in', armF: [96, 0], armB: [-96, 0], sy: 0.78, sx: 1.2, extra: { scarf: -60, sw: 0.3 } },
+      HOLD(12, { armF: [98, 0] }),
+      { t: 13, ease: 'step', headFlip: true, armF: [-96, 0], armB: [96, 0], extra: { scarf: 60 } },
+      { t: 16, armF: [-98, 0], extra: { sw: 0.7 } },
+      HOLD(26, { headFlip: true }),
+      { t: 30, ease: 'step', headFlip: false, extra: { scarf: -100 } },
+      { t: 46, ease: 'io', ...STAND },
+    ],
+  },
+  // Aerials
+  nair: {
+    dur: 30, keys: [
+      { t: 0, ...AIR, headFrame: 'atk', armF: [92, 0], armB: [-92, 0], legF: [40, -40], legB: [-30, -40], pivot: [0, 13], rot: 0 },
+      { t: 4, rot: 0 },
+      { t: 12, rot: 360, extra: { sw: 0.5 } },
+      { t: 20, rot: 720, extra: { sw: 1 } },
+      { t: 30, ease: 'io', ...AIR, pivot: [0, 13], rot: 720 },
+    ],
+  },
+  fair: {
+    dur: 30, keys: [
+      { t: 0, ...AIR },
+      { t: 4, ease: 'out', headFrame: 'atk', lean: -12, armF: [175, 0], armB: [165, 0], legF: [-10, -10], legB: [-20, -10], extra: { scarf: -100 } },
+      { t: 7, ease: 'in', lean: 16, armF: [70, 0], armB: [62, 0], legF: [40, -30], extra: { scarf: -170, sw: 0.4 } },
+      { t: 10, armF: [45, 0], armB: [40, 0] },
+      HOLD(16, { armF: [42, 0] }),
+      { t: 30, ease: 'io', ...AIR },
+    ],
+  },
+  bair: {
+    dur: 28, keys: [
+      { t: 0, ...AIR },
+      { t: 4, ease: 'out', headFlip: true, lean: 12, armF: [80, 40], extra: { scarf: -170 } },
+      { t: 7, ease: 'in', headFrame: 'atk', lean: -16, armF: [-102, 0], armB: [-60, 0], legF: [40, -30], legB: [-60, -20], extra: { scarf: 120, sw: 0.4 } },
+      HOLD(12, { armF: [-100, 0] }),
+      { t: 20, ease: 'step', headFlip: false },
+      { t: 28, ease: 'io', ...AIR },
+    ],
+  },
+  uair: {
+    dur: 26, keys: [
+      { t: 0, ...AIR },
+      { t: 3, ease: 'out', armF: [70, 40], armB: [-70, 40], sy: 0.92 },
+      { t: 6, ease: 'in', headFrame: 'atk', armF: [172, 0], armB: [188, 0], sy: 1.1, sx: 0.92, extra: { scarf: -30, sw: 0.4 } },
+      HOLD(12, { armF: [176, 0], armB: [184, 0] }),
+      { t: 26, ease: 'io', ...AIR },
+    ],
+  },
+  dair: {
+    dur: 34, keys: [
+      { t: 0, ...AIR },
+      { t: 5, ease: 'out', sy: 0.86, armF: [160, 0], armB: [-160, 0], legF: [70, -90], legB: [50, -90], extra: { scarf: -150 } },
+      { t: 9, ease: 'in', headFrame: 'atk', sy: 1.12, sx: 0.92, armF: [140, 20], armB: [-140, -20], legF: [4, 0], legB: [-4, 0], footF: 100, footB: 80, extra: { scarf: 175, sw: 0.4 } },
+      HOLD(20, { extra: { sw: 0.8 } }),
+      { t: 34, ease: 'io', ...AIR },
+    ],
+  },
+
+  // Specials
+  sspecial: {
+    dur: 44, keys: [
+      { t: 0, ...STAND },
+      { t: 5, ease: 'out', headFrame: 'atk', lean: -12, hip: [0, 2], sy: 1.12, sx: 0.9, armF: [170, 0], armB: [-170, 0], extra: { scarf: -60 } },
+      { t: 8, ease: 'in', ...BELLY, extra: { ...BELLY.extra, sw: 0 } },
+      { t: 14, armF: [-4, 0], legF: [20, -4], legB: [-16, -4], extra: { sw: 0.5 } },
+      { t: 20, armF: [-14, 0], legF: [0, -4], legB: [4, -4], extra: { sw: 1 } },
+      { t: 26, armF: [-4, 0], legF: [20, -4], legB: [-16, -4], extra: { sw: 1.5 } },
+      { t: 34, armF: [-14, 0], legF: [6, -4], legB: [-6, -4], extra: { sw: 2 } },
+      { t: 44, ease: 'io', ...STAND },
+    ],
+  },
+  sspecialAir: {
+    dur: 34, keys: [
+      { t: 0, ...AIR, headFrame: 'atk', sy: 0.9, armF: [170, 0], armB: [-170, 0] },
+      { t: 5, ease: 'in', ...BELLY, pivot: [0, 12], extra: { ...BELLY.extra, sw: 0 } },
+      { t: 12, armF: [-4, 0], legF: [20, -4], extra: { sw: 0.5 } },
+      { t: 20, armF: [-14, 0], legF: [6, -4], extra: { sw: 1 } },
+      { t: 34, ease: 'io', ...AIR },
+    ],
+  },
+  dspecial: {
+    dur: 34, keys: [
+      { t: 0, ...STAND },
+      { t: 5, ease: 'out', hip: [0, -2], sy: 0.8, sx: 1.16, armF: [70, 110], armB: [60, 110], headFrame: 'hurt', head: [0, -1], extra: { scarf: -80, amp: 4 } },
+      { t: 8, ease: 'in', sy: 1.14, sx: 0.9, hip: [0, 1], armF: [140, 0], armB: [-140, 0], legF: { to: [5, 0] }, legB: { to: [-5, 0] }, headFrame: 'atk', head: [0, 0], extra: { scarf: -170, amp: 12, sw: 0.4 } },
+      HOLD(14, { armF: [146, 0], armB: [-146, 0] }),
+      { t: 34, ease: 'io', ...STAND },
+    ],
+  },
+  dspecialAir: {
+    dur: 72, keys: [
+      { t: 0, ...AIR },
+      { t: 4, ease: 'out', headFrame: 'atk', sy: 0.9, armF: [4, 0], armB: [-8, 0], legF: [80, -110], legB: [60, -110], weapon: 0, extra: { ...AIR.extra, ice: 2, scarf: -110 } },
+      HOLD(11, { sy: 0.88 }),
+      { t: 13, ease: 'in', sy: 1.12, sx: 0.92, extra: { scarf: 178, sw: 0.5 } },
+      { t: 30, extra: { sw: 1.5 } },
+      { t: 50, extra: { sw: 2.5 } },
+      { t: 72, extra: { sw: 3.5 } },
+    ],
+  },
+  counterhit: undefined,
+});
+delete anims.counterhit;
+
+// Snowball: same timeline, three sizes of ball (anim is swapped while packing).
+function snowAnim(size) {
+  return {
+    dur: 40, keys: [
+      { t: 0, ...STAND },
+      { t: 4, ease: 'out', hip: [0, -1], sy: 0.9, lean: 18, armF: [40, 40], armB: [30, 40], extra: { scarf: -100 } },
+      { t: 8, armF: [62, 50], armB: [50, 54], extra: { ball: 1, sw: 0.2 } },
+      { t: 12, headFrame: 'atk', armF: [70, 60], armB: [58, 66], extra: { ball: size, sw: 0.4 } },
+      { t: 16, ease: 'out', lean: -14, hip: [-1, 0], sy: 1.04, armF: [195, 20], armB: [-70, 0], extra: { scarf: -60, sw: 0.6 } },
+      { t: 19, ease: 'in', lean: 20, hip: [3, 0], sy: 0.96, armF: [84, 0], armB: [-90, 0], legF: { to: [7, 0] }, extra: { ball: 0, scarf: -165, sw: 0.8 } },
+      HOLD(26, { armF: [70, 0] }),
+      { t: 40, ease: 'io', ...STAND },
+    ],
+  };
+}
+anims.nspecial = snowAnim(1);
+anims.nspecial2 = snowAnim(2);
+anims.nspecial3 = snowAnim(3);
+
+// Ice Rocket: riding a big icicle firework. Three tilts for steering.
+function rocketAnim(r) {
+  const RIDE = { headFrame: 'atk', armF: [178, 0], armB: [170, 0], weapon: 0, legF: [14, -10], legB: [-12, -10], pivot: [0, 16] };
+  return {
+    dur: 52, keys: [
+      { t: 0, ...STAND, hip: [0, -2], sy: 0.84, sx: 1.14, armF: [120, 40], armB: [100, 40], extra: { scarf: -80 } },
+      { t: 6, ease: 'out', ...RIDE, sy: 1.06, sx: 0.95, rot: 0, extra: { ...EX, ice: 1, scarf: -10, sw: 0 } },
+      { t: 10, ease: 'in', rot: r, sy: 1, sx: 1, extra: { sw: 0.5 } },
+      { t: 16, legF: [-10, -10], legB: [12, -10], extra: { sw: 1 } },
+      { t: 22, legF: [14, -10], legB: [-12, -10], extra: { sw: 1.5 } },
+      { t: 28, legF: [-10, -10], legB: [12, -10], extra: { sw: 2 } },
+      { t: 34, legF: [14, -10], legB: [-12, -10], extra: { sw: 2.5 } },
+      { t: 37, ease: 'step', extra: { ice: 0 } },
+      { t: 44, ease: 'out', rot: 0, armF: [150, 10], armB: [-150, -10] },
+      { t: 52, ease: 'io', ...AIR },
+    ],
+  };
+}
+anims.uspecial = rocketAnim(22);
+anims.uspecialF = rocketAnim(48);
+anims.uspecialB = rocketAnim(-6);
+
+// Throws
+Object.assign(anims, {
+  throwf: {
+    dur: 28, keys: [
+      { t: 0, ...STAND, lean: 8, armF: [90, 10], armB: [80, 15], headFrame: 'atk' },
+      { t: 5, ease: 'out', lean: -22, hip: [-2, 0], head: [-1, 0] },
+      { t: 9, ease: 'in', lean: 26, hip: [3, 0], head: [3, -1], armF: [-60, 0], armB: [-70, 0], legF: { to: [7, 0] }, extra: { scarf: -170, sw: 0.5 } },
+      HOLD(16, { lean: 22 }),
+      { t: 28, ease: 'io', ...STAND },
+    ],
+  },
+  throwb: {
+    dur: 30, keys: [
+      { t: 0, ...STAND, lean: 8, armF: [90, 10], armB: [80, 15], headFrame: 'atk', pivot: [0, 12], rot: 0 },
+      { t: 10, ease: 'in', rot: -200, armF: [100, 0], armB: [100, 0], extra: { sw: 0.5 } },
+      { t: 12, ease: 'step', rot: 0, headFlip: true, lean: -20, armF: [-100, 0], armB: [-90, 0], extra: { scarf: 60 } },
+      HOLD(20, { lean: -16 }),
+      { t: 22, ease: 'step', headFlip: false },
+      { t: 30, ease: 'io', ...STAND },
+    ],
+  },
+  throwu: {
+    dur: 28, keys: [
+      { t: 0, ...STAND, lean: 8, armF: [90, 10], armB: [80, 15], headFrame: 'atk' },
+      { t: 5, ease: 'out', hip: [0, -2], sy: 0.82, sx: 1.15, lean: 14 },
+      { t: 9, ease: 'in', hip: [0, 3], sy: 1.14, sx: 0.9, lean: -14, head: [0, 4], armF: [176, 0], armB: [168, 0], extra: { scarf: -30, sw: 0.5 } },
+      HOLD(16, { head: [0, 4] }),
+      { t: 28, ease: 'io', ...STAND },
+    ],
+  },
+  throwd: {
+    dur: 30, keys: [
+      { t: 0, ...STAND, lean: 8, armF: [90, 10], armB: [80, 15], headFrame: 'atk' },
+      { t: 6, ease: 'out', hip: [0, 6], sy: 1.1, armF: [170, 0], armB: [-170, 0], legF: [10, -10], legB: [-10, -10] },
+      { t: 10, ease: 'in', ...BELLY, rot: 80, pivot: [0, 6], extra: { ...BELLY.extra, sw: 0.4 } },
+      HOLD(18, { rot: 80 }),
+      { t: 30, ease: 'io', ...STAND },
+    ],
+  },
+});
+
+// ---------------------------------------------------------------------------
+// CHILL — per-target frost stacks.
+
+const CHILL_MAX = 3, CHILL_MELT = 360;
+
+function chillTable(f) {
+  if (!f.data.chill || typeof f.data.chill !== 'object') f.data.chill = {};
+  return f.data.chill;
+}
+
+// Called whenever an ice-element hit from Pip lands on `t`.
+function addChill(f, t, n = 1) {
+  if (!f || !t || t === f || !f.data || t.dead || !f.char || f.char.id !== 'pip') return;
+  if (t.team === f.team) return;
+  const tab = chillTable(f);
+  const s = tab[t.id] || (tab[t.id] = { n: 0, t: 0 });
+  s.t = 0;
+  if (s.n >= CHILL_MAX) {
+    s.n = 0;
+    f.data.freezes = (f.data.freezes || 0) + 1;
+    if (t.state === 'frozen' || t.launchK >= 5.5) {
+      // Already flying (or already an ice cube): the frost shatters for bonus damage.
+      t.pct += 4; t.tally.taken += 4; f.tally.dealt += 4;
+      f.world.emit({ type: 'fx', name: 'iceBreak', x: t.x, y: t.y - t.stats.h * 0.5, dir: 1 });
+      f.sfx('freeze', 0.8);
+    } else {
+      t.applyEffect('freeze', 34, f);
+    }
+    return;
+  }
+  s.n = Math.min(CHILL_MAX, s.n + n);
+  f.world.emit({ type: 'fx', name: 'pip:flake', x: t.x, y: t.y - t.stats.h - 4, dir: 1, owner: f.id, char: 'pip', pal: f.pal });
+}
+const chillOnHit = (n) => (f, t) => addChill(f, t, n);
+
+function maxChill(f) {
+  let m = 0;
+  const tab = f.data && f.data.chill;
+  if (!tab) return 0;
+  for (const k in tab) if (tab[k].n > m) m = tab[k].n;
+  return m;
+}
+
+function overStage(f, w) {
+  const st = w && w.stage;
+  if (!st) return true;
+  for (const p of st.platforms) if (f.x >= p.x - 6 && f.x <= p.x + p.w + 6 && p.y >= f.y - 2) return true;
+  return false;
+}
+
+// ---------------------------------------------------------------------------
+// Moves
+
+const ICE = { element: 'ice' };
+const SB = [null,
+  { r: 4, dmg: 5, angle: 45, bkb: 2.3, kbg: 1.4, element: 'ice' },
+  { r: 6, dmg: 8, angle: 45, bkb: 2.8, kbg: 2.4, element: 'ice' },
+  { r: 8, dmg: 12, angle: 42, bkb: 3.3, kbg: 3.6, element: 'ice' },
+];
+
+const moves = {
+  jab: {
+    anim: 'jab', total: 16, sfx: { 3: 'swingS' }, next: { from: 6, move: 'jab2' },
+    hitboxes: [
+      { start: 3, end: 5, at: 'handF', r: 5, dmg: 2.5, angle: 70, bkb: 1.4, kbg: 0.3 },
+      { start: 3, end: 5, at: 'elF', r: 4, dmg: 2.5, angle: 70, bkb: 1.4, kbg: 0.3 },
+    ],
+  },
+  jab2: {
+    anim: 'jab2', total: 18, sfx: { 4: 'swingS' }, next: { from: 7, move: 'jab3' },
+    hitboxes: [
+      { start: 4, end: 6, at: 'handB', r: 5, dmg: 2.5, angle: 70, bkb: 1.5, kbg: 0.3 },
+      { start: 4, end: 6, at: 'chest', off: [6, 0], r: 4, dmg: 2.5, angle: 70, bkb: 1.5, kbg: 0.3 },
+    ],
+  },
+  jab3: {
+    anim: 'jab3', total: 40, sfx: { 3: 'swingS', 9: 'swingS', 15: 'swingS', 24: 'swingM' },
+    events: { 25: (f) => { f.fx('pip:frost', { x: 13, y: 12 }); } },
+    hitboxes: [
+      { start: 3, end: 19, x: 11, y: 12, r: 7, dmg: 1, angle: 20, fixed: 1.2, rehit: 4, group: 0, hitlag: 0.5, selfLag: 1 },
+      { start: 25, end: 27, at: 'handF', r: 6, dmg: 4, angle: 40, bkb: 3.0, kbg: 2.2, group: 1, ...ICE },
+    ],
+    onHit: (f, t, hb) => { if (hb.element === 'ice') addChill(f, t, 1); },
+  },
+  ftilt: {
+    anim: 'ftilt', total: 28, sfx: { 6: 'swingM' },
+    hitboxes: [
+      { start: 7, end: 10, at: 'head', off: [2, 0], r: 6.5, dmg: 8, angle: 38, bkb: 2.7, kbg: 2.4 },
+    ],
+  },
+  utilt: {
+    anim: 'utilt', total: 24, sfx: { 5: 'swingS' },
+    hitboxes: [
+      { start: 5, end: 9, at: 'head', off: [3, 5], r: 6, dmg: 7, angle: 88, bkb: 2.8, kbg: 2.1 },
+      { start: 5, end: 7, at: 'head', off: [0, 0], r: 6, dmg: 6, angle: 85, bkb: 2.7, kbg: 1.9 },
+    ],
+  },
+  dtilt: {
+    anim: 'dtilt', total: 24, sfx: { 4: 'swingS' }, vel: [{ from: 4, to: 7, vx: 2.4 }],
+    hitboxes: [
+      { start: 5, end: 9, at: 'toeF', r: 5, dmg: 6, angle: 22, bkb: 2.6, kbg: 1.6 },
+      { start: 5, end: 9, at: 'footF', r: 4, dmg: 6, angle: 22, bkb: 2.6, kbg: 1.6 },
+    ],
+  },
+  dash: {
+    anim: 'dash', total: 38, sfx: { 3: 'whoosh' }, friction: 1.3,
+    vel: [{ f: 5, vx: 4.6 }],
+    onFrame: (f, w, t) => { if (t >= 6 && t <= 24 && t % 4 === 1) f.fx('pip:frost', { x: -6, y: 2 }); },
+    hitboxes: [
+      { start: 6, end: 12, at: 'head', r: 7, dmg: 9, angle: 40, bkb: 3.0, kbg: 2.2 },
+      { start: 13, end: 24, at: 'head', r: 6, dmg: 6, angle: 50, bkb: 2.6, kbg: 1.6 },
+    ],
+  },
+  fstrong: {
+    anim: 'fstrong', total: 46, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 12: 'swingL' },
+    events: { 14: (f) => { f.fx('pip:frostpunch', { x: 16, y: 12 }); f.sfx('freeze', 0.4); } },
+    hitboxes: [
+      { start: 13, end: 16, at: 'handF', r: 7, dmg: 17, angle: 38, bkb: 3.4, kbg: 6.7, ...ICE },
+      { start: 13, end: 16, at: 'elF', r: 5, dmg: 14, angle: 40, bkb: 3.2, kbg: 5.6, ...ICE },
+    ],
+    onHit: chillOnHit(1),
+  },
+  ustrong: {
+    anim: 'ustrong', total: 44, charge: { frame: 6, max: 60, mult: 0.4 }, sfx: { 8: 'swingL' },
+    events: { 10: (f) => f.fx('pip:frost', { x: 2, y: 34 }) },
+    hitboxes: [
+      { start: 9, end: 13, at: 'handF', r: 7, dmg: 15, angle: 88, bkb: 3.3, kbg: 6.0 },
+      { start: 9, end: 13, at: 'handB', r: 6, dmg: 14, angle: 88, bkb: 3.2, kbg: 5.6 },
+      { start: 8, end: 10, at: 'head', r: 7, dmg: 11, angle: 85, bkb: 3.0, kbg: 4.2 },
+    ],
+  },
+  dstrong: {
+    anim: 'dstrong', total: 46, charge: { frame: 6, max: 60, mult: 0.4 }, sfx: { 8: 'swingM', 13: 'swingL' },
+    hitboxes: [
+      { start: 9, end: 11, at: 'handF', r: 6.5, dmg: 13, angle: 28, bkb: 3.2, kbg: 5.6, group: 0 },
+      { start: 9, end: 11, at: 'elF', r: 5, dmg: 12, angle: 28, bkb: 3.1, kbg: 5.0, group: 0 },
+      { start: 14, end: 16, at: 'handF', r: 6.5, dmg: 13, angle: 152, bkb: 3.2, kbg: 5.8, group: 1 },
+      { start: 14, end: 16, at: 'elF', r: 5, dmg: 12, angle: 152, bkb: 3.1, kbg: 5.2, group: 1 },
+    ],
+  },
+
+  nair: {
+    anim: 'nair', total: 30, landLag: 7, autocancel: [3, 24], sfx: { 4: 'swingM', 12: 'swingS' },
+    hitboxes: [
+      { start: 5, end: 9, at: 'chest', r: 9.5, dmg: 8, angle: 45, bkb: 2.8, kbg: 2.8, dir: 'away' },
+      { start: 10, end: 19, at: 'chest', r: 8.5, dmg: 5, angle: 50, bkb: 2.4, kbg: 1.8, dir: 'away' },
+    ],
+  },
+  fair: {
+    anim: 'fair', total: 30, landLag: 9, autocancel: [3, 22], sfx: { 5: 'swingM' },
+    hitboxes: [
+      { start: 6, end: 9, at: 'handF', r: 6.5, dmg: 10, angle: 40, bkb: 2.8, kbg: 3.6 },
+      { start: 6, end: 9, at: 'elF', r: 5, dmg: 9, angle: 40, bkb: 2.7, kbg: 3.2 },
+    ],
+  },
+  bair: {
+    anim: 'bair', total: 28, landLag: 9, autocancel: [3, 20], sfx: { 5: 'swingM' },
+    hitboxes: [
+      { start: 7, end: 10, at: 'handF', r: 6.5, dmg: 11, angle: 145, bkb: 3.0, kbg: 4.1, ...ICE },
+      { start: 7, end: 10, at: 'elF', r: 5, dmg: 9, angle: 145, bkb: 2.8, kbg: 3.6, ...ICE },
+    ],
+    onHit: chillOnHit(1),
+  },
+  uair: {
+    anim: 'uair', total: 26, landLag: 7, autocancel: [3, 18], sfx: { 4: 'swingS' },
+    hitboxes: [
+      { start: 5, end: 9, at: 'handF', r: 7, dmg: 8, angle: 85, bkb: 2.6, kbg: 2.9 },
+      { start: 5, end: 9, at: 'handB', r: 6, dmg: 7, angle: 85, bkb: 2.6, kbg: 2.6 },
+    ],
+  },
+  dair: {
+    anim: 'dair', total: 34, landLag: 13, autocancel: [4, 26], sfx: { 8: 'swingM' },
+    hitboxes: [
+      { start: 9, end: 11, at: 'footF', r: 6, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8 },
+      { start: 9, end: 11, at: 'footB', r: 5, dmg: 11, angle: 275, bkb: 2.4, kbg: 3.8 },
+      { start: 12, end: 20, at: 'footF', r: 5, dmg: 7, angle: 70, bkb: 2.4, kbg: 1.8 },
+    ],
+  },
+
+  // SNOWBALL — hold special to pack it bigger, release to lob it.
+  nspecial: {
+    anim: 'nspecial', total: 40, sfx: { 6: 'swingS', 17: 'swingM' }, gravity: 0.6, drift: 0.4,
+    onStart: (f, w) => {
+      f.moveData.pack = 0; f.moveData.size = 1;
+      // CPUs cannot hold the button through this hook: plan a pack time instead.
+      if (f.cpu) {
+        const o = f.nearestOpponent();
+        const d = o ? Math.abs(o.x - f.x) : 0;
+        f.moveData.cpuPack = d > 140 ? (w.rng.chance(0.5) ? 54 : 26) : d > 80 ? (w.rng.chance(0.5) ? 26 : 0) : 0;
+      }
+    },
+    onFrame: (f, w, t) => {
+      const md = f.moveData;
+      if (t === 12) {
+        const held = f.held('special') || (f.cpu && md.cpuPack > md.pack);
+        if (held && md.pack < 72) {
+          md.pack++;
+          f.mf = 11;
+          const size = md.pack >= 50 ? 3 : md.pack >= 22 ? 2 : 1;
+          if (size !== md.size) {
+            md.size = size; f.flash = 4; f.sfx('charge', 0.5);
+            f.fx('pip:flake', { x: 9, y: 12 });
+          }
+          if (md.pack % 9 === 1) f.fx('pip:frost', { x: 8, y: 6 });
+          f.setAnim(size === 1 ? 'nspecial' : 'nspecial' + size, 0);
+        }
+      }
+      if (t === 19) {
+        const s = md.size || 1;
+        const v = [null, [3.9, 2.9], [3.3, 2.7], [2.8, 2.4]][s];
+        f.shoot('snowball', { x: 10, y: 22, vx: v[0], vy: v[1], data: { size: s } });
+        f.sfx('shoot', 0.6);
+      }
+    },
+    ai: { type: 'projectile', range: [50, 210], air: true },
+  },
+
+  // BELLY ROCKET — flop and rocket along the ground; jump-cancel after a few frames.
+  sspecial: {
+    anim: 'sspecial', total: 44, edgeSlide: true, friction: 0.55, air: 'sspecialAir', iasa: 18,
+    sfx: { 6: 'whoosh', 8: 'dash' },
+    vel: [{ from: 0, to: 4, vx: 0.6 }, { f: 8, vx: 6.0 }],
+    onFrame: (f, w, t) => {
+      if (t >= 8 && t <= 34 && t % 3 === 0) f.fx('pip:frost', { x: -8, y: 2 });
+      if (!f.ground && t > 8 && t < 30) f.vx *= 0.99;
+    },
+    hitboxes: [
+      { start: 8, end: 16, at: 'head', r: 7, dmg: 10, angle: 35, bkb: 3.2, kbg: 2.6 },
+      { start: 17, end: 32, at: 'head', r: 6, dmg: 6, angle: 42, bkb: 2.6, kbg: 1.8 },
+    ],
+    ai: { type: 'rush', range: [30, 150], recovery: 'side' },
+  },
+  sspecialAir: {
+    anim: 'sspecialAir', total: 34, special: true, limit: 1, landLag: 10, noDrift: true,
+    gravity: (t) => (t < 5 ? 0.1 : t < 20 ? 0.15 : 1), sfx: { 4: 'dash' },
+    onStart: (f) => { f.usedMoves.sspecial = 1; f.fastfall = false; },
+    vel: [{ from: 0, to: 4, vx: 0.4, vy: 0.4 }, { f: 5, vx: 5.4, vy: 1.4 }],
+    onFrame: (f, w, t) => { if (t >= 5 && t <= 20 && t % 3 === 0) f.fx('pip:frost', { x: -8, y: 10 }); },
+    hitboxes: [
+      { start: 5, end: 16, at: 'head', r: 7, dmg: 8, angle: 40, bkb: 3.0, kbg: 2.2 },
+    ],
+  },
+
+  // ICE ROCKET — ride an icicle firework diagonally up; steer left/right.
+  uspecial: {
+    anim: 'uspecial', total: 52, limit: 1, helpless: true, ledgeSnap: 10, noDrift: true,
+    gravity: (t) => (t < 10 ? 0.25 : t <= 36 ? 0 : 1), sfx: { 5: 'swingM', 9: 'whoosh' },
+    vel: [{ f: 1, vx: 0, vy: 1.6 }],
+    onStart: (f) => { f.moveData.ang = 22; f.fastfall = false; },
+    onFrame: (f, w, t) => {
+      const md = f.moveData;
+      if (t >= 10 && t <= 36) {
+        const steer = (f.inp ? f.inp.x : 0) * f.facing;
+        if (Math.abs(steer) > 0.3) md.ang = Math.max(-14, Math.min(60, (md.ang || 22) + Math.sign(steer) * 2.6));
+        const sp = t < 14 ? 3 + (t - 10) * 0.6 : 5.4;
+        const a = (md.ang || 22) * D2R;
+        f.vx = Math.sin(a) * sp * f.facing; f.vy = -Math.cos(a) * sp;
+        if (f.ground && f.vy < 0) f.leaveGround();
+        const want = md.ang < 9 ? 'uspecialB' : md.ang < 35 ? 'uspecial' : 'uspecialF';
+        f.setAnim(want, 0); f.af = f.mf;
+        if (t % 3 === 0) f.fx('pip:frost', { x: -Math.sin(a) * 4, y: 22 - Math.cos(a) * 6 });
+      }
+      if (t === 37) {
+        const tip = f.jointPos('wTip');
+        f.vx *= 0.3; f.vy = -1;
+        const p = w.spawn(f, 'shatter', { x: tip[0], y: tip[1], vx: 0, vy: 0, facing: f.facing, data: { big: 1 } });
+        void p;
+        f.fx('pip:shards', { world: true, x: tip[0], y: tip[1] });
+        f.sfx('freeze', 0.7);
+      }
+    },
+    hitboxes: [
+      { start: 10, end: 35, at: 'wTip', r: 6, dmg: 2, angle: 80, fixed: 3.0, rehit: 6, group: 0, hitlag: 0.5, selfLag: 1 },
+      { start: 10, end: 35, at: 'chest', r: 6, dmg: 2, angle: 85, fixed: 3.0, rehit: 6, group: 0, hitlag: 0.5, selfLag: 1 },
+    ],
+    ai: { type: 'recovery' },
+  },
+
+  // COLD SNAP — frosty burst around the body: +2 chill, light push.
+  dspecial: {
+    anim: 'dspecial', total: 34, air: 'dspecialAir', sfx: { 4: 'charge', 8: 'freeze' },
+    events: { 8: (f) => f.fx('pip:snap', { x: 0, y: 12 }) },
+    hitboxes: [
+      { start: 8, end: 10, at: 'chest', r: 16, dmg: 4, angle: 30, bkb: 2.4, kbg: 0.8, dir: 'away', ...ICE },
+    ],
+    onHit: chillOnHit(2),
+    ai: { type: 'attack' },
+  },
+  // ICICLE DROP — stall, then plunge on an icicle; shatters on landing.
+  dspecialAir: {
+    anim: 'dspecialAir', total: 72, special: true, limit: 1, landLag: 16, drift: 0.35,
+    gravity: (t) => (t < 12 ? 0 : 1.4), sfx: { 3: 'charge', 12: 'whoosh' },
+    canUse: (f, w) => !f.cpu || overStage(f, w),
+    fallback: 'nair',
+    vel: [{ from: 0, to: 11, vx: 0, vy: 0.35 }, { f: 12, vy: -6 }],
+    events: { 12: (f) => { f.fastfall = true; } },
+    onFrame: (f, w, t) => { if (t > 12 && t % 4 === 0) f.fx('pip:frost', { x: 0, y: 26 }); },
+    onLand: (f, w) => {
+      w.spawn(f, 'shatter', { x: f.x, y: f.y - 4, vx: 0, vy: 0, facing: f.facing, data: { big: 0 } });
+      f.fx('pip:shards', { x: 0, y: 4 });
+      f.sfx('freeze', 0.8);
+      w.emit({ type: 'shake', amt: 2 });
+      return false;
+    },
+    hitboxes: [
+      { start: 12, end: 24, at: 'wTip', r: 6, dmg: 11, angle: 280, bkb: 2.4, kbg: 3.6, ...ICE },
+      { start: 25, end: 71, at: 'wTip', r: 5.5, dmg: 7, angle: 65, bkb: 2.6, kbg: 2.0, ...ICE },
+    ],
+    onHit: chillOnHit(1),
+  },
+
+  grab: { anim: 'grab', total: 30, grab: { start: 6, end: 8, x: 11, y: 10, r: 7 } },
+  fthrow: { anim: 'throwf', total: 28, throw: { release: 9, dmg: 8, angle: 38, bkb: 4.2, kbg: 2.4 } },
+  bthrow: { anim: 'throwb', total: 30, throw: { release: 12, dmg: 9, angle: 145, bkb: 4.4, kbg: 2.7 } },
+  uthrow: { anim: 'throwu', total: 28, throw: { release: 9, dmg: 7, angle: 88, bkb: 4.6, kbg: 2.4 } },
+  dthrow: {
+    anim: 'throwd', total: 30,
+    throw: { release: 11, dmg: 6, angle: 72, bkb: 3.6, kbg: 1.5, element: 'ice', onRelease: (f, t) => addChill(f, t, 1) },
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Projectiles & effects
+
+function iceOwner(p) {
+  const o = p.ownerFighter;
+  return o && o.char && o.char.id === 'pip' ? o : null;
+}
+
+const projectiles = {
+  snowball: {
+    r: 5, life: 110, gravity: 0.17, maxFall: 6, collide: 'die', data: { size: 1 },
+    hit: (p) => SB[Math.max(1, Math.min(3, p.data.size | 0))],
+    onSpawn: (p) => { const s = Math.max(1, Math.min(3, p.data.size | 0)); p.r = SB[s].r; p.hp = s; },
+    onHit: (p, t, w, res) => { if (res === 'hit' || res === 'armor') addChill(iceOwner(p), t, 1); },
+    onDeath: (p, w) => w.emit({ type: 'fx', name: 'pip:puff', x: p.x, y: p.y, dir: 1, char: 'pip', owner: p.owner }),
+    frame: (p) => Math.max(0, Math.min(2, (p.data.size | 0) - 1)) * 2 + (Math.floor(p.age / 6) % 2),
+    sprite: {
+      size: [20, 20], frames: 6, fps: 10, outline: 'o',
+      draw(L, i) {
+        const s = Math.floor(i / 2) + 1, spin = i % 2;
+        const r = [0, 3.5, 5.5, 7.5][s];
+        L.disc(0, 0, r, 'w');
+        L.shade('w', 'g', null);
+        L.px(-Math.round(r * 0.45), Math.round(r * 0.45), 'w');
+        // packed lumps and ice chips that tumble as it spins
+        const a = spin ? 0.8 : 2.3;
+        L.px(Math.round(Math.cos(a) * r * 0.55), Math.round(Math.sin(a) * r * 0.55), 'i');
+        if (s > 1) { L.px(Math.round(Math.cos(a + 2.4) * r * 0.5), Math.round(Math.sin(a + 2.4) * r * 0.5), 'I'); L.px(Math.round(Math.cos(a + 4) * r * 0.6), Math.round(Math.sin(a + 4) * r * 0.6), 'g'); }
+        if (s > 2) { L.px(1, -2, 'i'); L.px(-3, 1, 'w'); L.px(Math.round(r * 0.6), -1, 'g'); }
+      },
+    },
+  },
+  // One-shot ice burst (Ice Rocket's shatter, Icicle Drop's landing): a short
+  // piercing hitbox so that it can add chill when it lands.
+  shatter: {
+    r: 13, life: 4, collide: 'none', pierce: true, destructible: false, reflectable: false,
+    hit: (p) => (p.data.big
+      ? { r: 15, dmg: 6, angle: 78, bkb: 3.4, kbg: 3.4, element: 'ice' }
+      : { r: 16, dmg: 5, angle: 60, bkb: 2.8, kbg: 2.2, element: 'ice' }),
+    onHit: (p, t, w, res) => { if (res === 'hit' || res === 'armor') addChill(iceOwner(p), t, 1); },
+    alpha: () => 0,
+    sprite: { size: [4, 4], frames: 1, fps: 1, draw(L) { L.px(0, 0, 'i'); }, outline: false },
+  },
+};
+
+const fx = {
+  // Snow puff when a snowball breaks.
+  puff: {
+    size: [24, 24], frames: 5, fps: 14, loop: false, outline: false,
+    draw(L, i) {
+      const r = [3, 6, 8, 9, 9][i];
+      for (let k = 0; k < 8; k++) {
+        const a = k * 0.785 + i * 0.2, d = r;
+        const x = Math.round(Math.cos(a) * d), y = Math.round(Math.sin(a) * d);
+        if (i < 4) L.disc(x, y, [2, 2, 1.5, 1, 0][i], k % 2 ? 'w' : 'g');
+        else L.px(x, y, 'g');
+      }
+      if (i < 2) L.disc(0, 0, 3 - i, 'w');
+    },
+  },
+  // Ice shards flying apart.
+  shards: {
+    size: [40, 40], frames: 6, fps: 15, loop: false, outline: 'j',
+    draw(L, i) {
+      const d = 3 + i * 3;
+      for (let k = 0; k < 7; k++) {
+        const a = k * 0.9 + 0.3, c = Math.cos(a), s = Math.sin(a);
+        const x = c * d, y = s * d;
+        if (i < 5) L.line(x, y, x + c * (3 - i * 0.4), y + s * (3 - i * 0.4), k % 2 ? 'i' : 'w', 1);
+        else L.px(x, y, 'I');
+      }
+      if (i < 2) { L.disc(0, 0, 4 - i * 2, 'w'); }
+    },
+  },
+  // Cold Snap: a ring of frost spikes bursting out.
+  snap: {
+    size: [44, 44], frames: 6, fps: 16, loop: false, outline: false,
+    draw(L, i) {
+      const r = [5, 10, 14, 16, 17, 18][i];
+      L.ring(0, 0, r, i < 3 ? 'w' : 'i');
+      if (i < 4) L.ring(0, 0, r - 1, 'I');
+      for (let k = 0; k < 8; k++) {
+        const a = k * 0.785 + 0.39, c = Math.cos(a), s = Math.sin(a);
+        if (i < 5) L.line(c * (r - 3), s * (r - 3), c * (r + 2), s * (r + 2), k % 2 ? 'i' : 'w', 1);
+      }
+      if (i < 2) L.disc(0, 0, 4, 'w');
+    },
+  },
+  // Frost spray behind slides / around strong attacks.
+  frost: {
+    size: [12, 12], frames: 5, fps: 14, loop: false, outline: false,
+    draw(L, i) {
+      const pts = [[0, 0], [-2, 1], [1, 2], [-1, -2], [2, -1]];
+      for (let k = 0; k < pts.length - i; k++) L.px(pts[k][0] * (1 + i * 0.6), pts[k][1] * (1 + i * 0.6) + i, k === 0 ? 'w' : (k % 2 ? 'i' : 'I'));
+    },
+  },
+  // Big icy flash on the haymaker.
+  frostpunch: {
+    size: [30, 30], frames: 5, fps: 16, loop: false, outline: 'j',
+    draw(L, i) {
+      const r = [4, 7, 9, 10, 10][i];
+      if (i < 3) L.disc(0, 0, r - 2, i === 0 ? 'w' : 'i');
+      for (let k = 0; k < 6; k++) {
+        const a = k * 1.047 + 0.5, c = Math.cos(a), s = Math.sin(a);
+        L.line(c * (r - 2), s * (r - 2), c * (r + 2), s * (r + 2), k % 2 ? 'w' : 'I', 1);
+      }
+      if (i >= 2) L.disc(0, 0, r - 4, '#00000000');
+    },
+  },
+  // Snowflake popping over a newly chilled foe.
+  flake: {
+    size: [11, 11], frames: 6, fps: 12, loop: false, outline: 'j',
+    draw(L, i) {
+      if (i >= 5) { L.px(0, 0, 'i'); return; }
+      const r = i < 1 ? 2 : 3;
+      L.line(-r, 0, r, 0, 'w', 1); L.line(0, -r, 0, r, 'w', 1);
+      L.px(-r + 1, -r + 1, 'i'); L.px(r - 1, r - 1, 'i'); L.px(-r + 1, r - 1, 'i'); L.px(r - 1, -r + 1, 'i');
+    },
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Portrait
+
+function portrait(L) {
+  // body / shoulders
+  L.ellipse(0, 6, 19, 12, 'n');
+  L.ellipse(4, 4, 11, 9, 'c');
+  L.shade('n', 'N', 'v');
+  L.shade('c', 'C', null);
+  // scarf
+  L.ellipse(0, 15, 16, 4, 'r');
+  L.shade('r', 'R', 'q');
+  for (const x of [-10, -4, 2, 8]) { L.line(x, 12, x + 2, 18, 'w', 2); }
+  L.line(-14, 12, -19, 0, 'r', 4); L.line(-15, 6, -18, 3, 'w', 2);
+  // head
+  L.ellipse(0, 30, 15, 14, 'n');
+  L.ellipse(5, 26, 10, 10, 'c');
+  L.shade('n', 'N', 'v');
+  L.shade('c', 'C', null);
+  // earmuff band + muff
+  L.line(-6, 44, -9, 31, 'R', 2);
+  L.ellipse(-9, 28, 5, 6, 'r');
+  L.shade('r', 'R', 'q');
+  L.px(-10, 31, 'w'); L.px(-11, 30, 'q');
+  // eyes and fierce brows
+  for (const [ex, br] of [[1, -1], [10, 1]]) {
+    L.rect(ex, 27, ex + 2, 31, 'o');
+    L.px(ex + 2, 31, 'w'); L.px(ex + 1, 31, 'w');
+    void br;
+  }
+  L.line(-1, 35, 4, 33, 'N', 2);
+  L.line(9, 33, 14, 35, 'N', 2);
+  // cheeks
+  L.rect(-2, 24, 0, 25, 'k'); L.rect(13, 24, 15, 25, 'k');
+  // beak
+  L.poly([[3, 26], [12, 26], [7, 19]], 'b');
+  L.line(4, 25, 11, 25, 'y', 1);
+  L.line(6, 21, 8, 21, 'B', 1);
+  // mitten raised in a fist
+  L.disc(16, 8, 6, 'r');
+  L.shade('r', 'R', 'q');
+  L.line(11, 3, 20, 3, 'w', 2);
+  L.px(19, 12, 'i'); L.px(20, 11, 'w'); L.px(17, 13, 'i');
+}
+
 export default {
   id: 'pip',
   name: 'Pip',
@@ -558,9 +1340,67 @@ export default {
   blurb: 'A tiny, very loud penguin with a big scarf and bigger mittens. Slides everywhere, stacks chill on foes and freezes them solid.',
   difficulty: 2,
   palette,
-  alts: [],
-  stats: {},
+  alts: [
+    // Emperor: charcoal, gold scarf
+    { n: '#3a3a46', N: '#24242e', v: '#5c5c6e', r: '#f0b432', R: '#a8701c', q: '#ffe07a', k: '#ffb08a' },
+    // Glacier: teal back, blue scarf
+    { n: '#21656e', N: '#133f47', v: '#3a8f94', r: '#3f7fe0', R: '#24489a', q: '#8ab8ff' },
+    // Berry: plum back, green scarf
+    { n: '#5a2e6e', N: '#3a1a4a', v: '#7e4c94', r: '#4cb04a', R: '#256a33', q: '#9be07a', b: '#ffc23a', B: '#d0861a', y: '#ffe68a' },
+  ],
+  stats: {
+    weight: 86, walkSpeed: 1.0, runSpeed: 2.9, groundAccel: 0.38, friction: 0.12,
+    airSpeed: 1.95, airAccel: 0.17, gravity: 0.33, fallSpeed: 4.4, fastFallSpeed: 6.8,
+    jumpSpeed: 7.0, hopSpeed: 4.6, djumpSpeed: 7.6, jumps: 2,
+    w: 7, h: 27, bodyR: 6, shieldR: 17, grabRange: 12, ledgeReach: [10, 28], rollSpeed: 3.1,
+  },
+  hurt: [
+    { at: 'head', r: 6.5 },
+    { at: 'chest', r: 6.5 },
+    { at: 'hip', r: 5.5 },
+  ],
   rig,
   anims,
-  moves: {},
+  moves,
+  projectiles,
+  fx,
+  portrait,
+  portraitBg: ['#8fd3ff', '#2a4f9a'],
+
+  onSpawn(f) { f.data.chill = {}; f.data.freezes = 0; },
+  onUpdate(f, w) {
+    const tab = f.data && f.data.chill;
+    if (!tab) return;
+    for (const k of Object.keys(tab)) {
+      const s = tab[k], t = w.fighters[+k];
+      s.t++;
+      if (!t || t.dead || s.t > CHILL_MELT || s.n <= 0) delete tab[k];
+    }
+  },
+  meter(f) {
+    const m = maxChill(f);
+    const blink = m >= CHILL_MAX && Math.floor(((f.world && f.world.frame) || 0) / 6) % 2;
+    return { value: m / CHILL_MAX, color: blink ? '#ffffff' : '#7ec8f2' };
+  },
+  overlay(f, R) {
+    const tab = f.data && f.data.chill;
+    if (!tab || !f.world) return;
+    const fr = f.world.frame || 0;
+    for (const k of Object.keys(tab)) {
+      const s = tab[k], t = f.world.fighters[+k];
+      if (!t || t.dead || t.invisible || s.n <= 0) continue;
+      if (s.t > CHILL_MELT - 90 && Math.floor(fr / 5) % 2) continue; // melting: blink
+      const y = Math.round(t.y - t.stats.h * (t.scale || 1) - 10);
+      const x0 = Math.round(t.x) - 10;
+      for (let i = 0; i < CHILL_MAX; i++) {
+        const x = x0 + i * 7, on = i < s.n;
+        const col = on ? (s.n >= CHILL_MAX && fr % 12 < 6 ? '#ffffff' : '#c4ecff') : '#3f86cc';
+        R.rect(x + 1, y - 1, 3, 7, '#161a36', on ? 0.9 : 0.5);
+        R.rect(x - 1, y + 1, 7, 3, '#161a36', on ? 0.9 : 0.5);
+        R.rect(x + 2, y, 1, 5, col, on ? 1 : 0.6);
+        R.rect(x, y + 2, 5, 1, col, on ? 1 : 0.6);
+        if (on) { R.rect(x + 2, y + 2, 1, 1, '#ffffff'); }
+      }
+    }
+  },
 };

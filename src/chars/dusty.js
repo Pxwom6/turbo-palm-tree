@@ -199,10 +199,11 @@ function drawBall(L, cx, cy, R, spin) {
   const a = -spin * D2R;
   const ca = Math.cos(a), sa = Math.sin(a);
   const Ri = Math.ceil(R);
+  // 6 flexible bands between two scaled shields (head and rump)
   const bandAt = (x, y) => {
     const q = x * ca + y * sa, pp = -x * sa + y * ca;
     const half = Math.sqrt(Math.max(1, R * R - pp * pp));
-    return Math.floor((q / half + 1) * 4.5);
+    return Math.floor((q / half + 1) * 5);
   };
   // little features that orbit with the spin
   const feat = (ang, d) => [cx + Math.cos(a + ang) * d, cy + Math.sin(a + ang) * d];
@@ -213,11 +214,12 @@ function drawBall(L, cx, cy, R, spin) {
     if (d2 > R * R + 0.6) continue;
     const nx = x / R, ny = y / R, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
     const lit = -0.5 * nx + 0.62 * ny + 0.6 * nz;
-    let tone = lit > 0.74 ? 2 : lit > 0.24 ? 1 : 0;
+    let tone = lit > 0.72 ? 2 : lit > 0.2 ? 1 : 0;
     const b = bandAt(x, y);
-    if (b <= 1 || b >= 7) {
-      if (((x + 2 * y + Math.round(spin / 40)) % 3 + 3) % 3 === 0 && d2 < (R - 1) * (R - 1)) tone -= 1;
-    } else if (b !== bandAt(x + ca, y + sa)) tone -= 1;
+    if (b <= 1 || b >= 8) {
+      if (((x + 2 * y) % 4 + 4) % 4 === 0 && tone > 0 && d2 < (R - 1.5) * (R - 1.5)) tone -= 1;
+    } else if (b !== bandAt(x + ca, y + sa)) tone = tone >= 2 ? 0 : -1;
+    else if (b !== bandAt(x - ca, y - sa) && tone < 2) tone += 1; // lit lip on each band
     L.px(cx + x, cy + y, tone >= 2 ? 'i' : tone === 1 ? 'a' : tone === 0 ? 'A' : 'L');
   }
   // ear tips and kerchief poke out of the seam

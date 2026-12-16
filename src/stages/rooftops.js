@@ -188,8 +188,8 @@ export default {
     ]);
     A.stars(sky, 34, rnd, ['#8f88c8', '#c9c4f0', '#6d66a8'], 150);
     // hazy moon high on the right, half lost in cloud
-    A.glow(sky, 250, 20, 40, '#2c2463', 0.9);
-    A.glow(sky, 250, 20, 24, '#3e3478', 0.8);
+    A.glow(sky, 250, 20, 30, '#1f1a4f', 0.7);
+    A.glow(sky, 250, 20, 19, '#2c2463', 0.8);
     sky.ellipse(250, 20, 11, 11, H('#c8c0ea'));
     sky.ellipse(252, 18, 9, 9, H('#e4defa'));
     for (const [mx, my, r] of [[246, 22, 2], [254, 16, 1.5], [249, 15, 1]]) sky.ellipse(mx, my, r, r, H('#b3abde'));
@@ -486,7 +486,7 @@ export default {
           if (r < 0.32) {
             near.wr(xx, yy, 4, 5, H(r < 0.07 ? C.sod : C.sodD));
             near.wr(xx, yy + 4, 4, 1, H('#6e4038'));
-            if (r < 0.15) near.wr(xx + 1, yy + 2, 2, 2, H('#5a2c3c'));
+            if (r < 0.15) near.wr(xx, yy + 1, 1, 3, H('#6e4038'));
           } else if (r > 0.95) {
             near.wr(xx, yy, 4, 5, H(C.cyanD)); near.ws(xx + 1, yy + 1, H(C.cyan));
           } else {

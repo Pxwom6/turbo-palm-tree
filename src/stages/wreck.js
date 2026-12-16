@@ -401,9 +401,9 @@ export default {
       }
     };
     rockAt(70, 74, 46, 40, 1); rockAt(132, 76, 22, 20, 2); rockAt(190, 68, 12, 9, 3); rockAt(18, 78, 20, 22, 9);
-    rockAt(300, 62, 8, 6, 4); rockAt(690, 68, 10, 8, 5); rockAt(820, 76, 40, 30, 6); rockAt(880, 72, 22, 40, 7); rockAt(930, 64, 12, 10, 8);
+    rockAt(300, 62, 8, 6, 4); rockAt(560, 66, 10, 7, 5); rockAt(650, 76, 34, 26, 6); rockAt(700, 72, 16, 30, 7); rockAt(760, 66, 12, 10, 8);
     {
-      const [lx, ly] = place(0.3, 0, HORIZON + 50, 160, 70);
+      const [lx, ly] = place(0.3, -20, HORIZON + 46, 0, 70);
       layers.push({ buf: reef, x: lx, y: ly, parallax: 0.3 });
     }
 
@@ -814,8 +814,8 @@ export default {
       const l = fgRock(190, 150, 3, true);
       const [lx, ly] = place(1.25, -6, 262);
       layers.push({ buf: l, x: lx, y: ly, parallax: 1.25, z: 'front' });
-      const r = fgRock(170, 140, 7, false);
-      const [rx, ry] = place(1.25, 492, 282);
+      const r = fgRock(230, 140, 7, false);
+      const [rx, ry] = place(1.25, 478, 282);
       layers.push({ buf: r, x: rx, y: ry, parallax: 1.25, z: 'front' });
     }
 

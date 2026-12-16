@@ -1075,40 +1075,68 @@ const fx = {
 // Portrait: 48x48 bust, light from the upper left.
 
 function portrait(L) {
-  // robe shoulders
-  L.ellipse(-2, 2, 21, 11, 'i');
-  L.poly([[-22, 0], [-12, 14], [2, 10], [-4, 0]], 'I');
-  L.poly([[-10, 13], [6, 12], [14, 0], [2, 0]], 's');
-  L.line(-9, 13, 3, 1, 'y', 1);
-  L.poly([[8, 11], [14, 8], [20, 0], [14, 0]], 'S');
-  // feathered shoulder / collar
-  L.ellipse(-8, 13, 9, 5, 'g');
-  L.ellipse(-10, 14, 5, 2, 'h');
-  // neck: S-curve
-  const neck = [[-4, 11], [-6, 17], [-5, 22], [-1, 26], [2, 30]];
-  for (let k = 0; k < neck.length - 1; k++) L.taper(neck[k][0], neck[k][1], neck[k + 1][0], neck[k + 1][1], 'g', 9 - k, 8 - k);
-  for (let k = 0; k < neck.length - 1; k++) L.line(neck[k][0] + 3, neck[k][1] - 1, neck[k + 1][0] + 3, neck[k + 1][1], 'w', 2);
-  L.px(-1, 15, 'G'); L.px(-1, 18, 'G'); L.px(0, 21, 'G'); L.px(2, 24, 'G');
-  L.line(-9, 13, -9, 20, 'G', 1);
-  // head
-  L.ellipse(1, 33, 8, 6, 'w');
-  L.ellipse(-2, 31, 6, 3, 'W');
-  L.ellipse(2, 36, 5, 2, '#ffffff');
-  // crest plume swept back
-  L.taper(-3, 36, -16, 38, 'c', 3, 1);
-  L.taper(-3, 35, -14, 33, 'c', 2, 1);
-  L.line(-16, 38, -20, 37, 'c', 1);
-  // eye stripe
-  L.line(-4, 36, 4, 36, 'c', 2);
-  // beak
-  L.poly([[6, 35], [23, 30], [22, 29], [6, 32]], 'b');
-  L.poly([[6, 32], [22, 29], [6, 30]], 'B');
-  L.line(7, 34, 20, 31, 'y', 1);
-  // eye (half-lidded, calm)
-  L.px(4, 34, 'b'); L.px(5, 34, 'b'); L.px(5, 33, 'c'); L.px(4, 33, 'b');
-  L.line(3, 35, 6, 35, 'c', 1);
-  L.px(6, 34, 'w');
-  L.buf.outline(L.c('o'));
+  const B = L.buf;
+  // --- robe shoulders (bottom)
+  L.ellipse(-1, 0, 24, 12, 'i');
+  L.ellipse(-6, 4, 14, 6, 'j');
+  L.poly([[-24, 0], [-24, 6], [-14, 9], [-8, 0]], 'I');
+  // saffron over-robe draped over the far shoulder, diagonally across
+  L.poly([[2, 11], [12, 10], [23, 2], [23, 0], [8, 0]], 's');
+  L.poly([[12, 10], [16, 8], [23, 3], [23, 1]], 'S');
+  L.line(3, 10, 10, 1, 'y', 1);
+  L.line(4, 11, 12, 10, 'y', 1);
+  // feathered collar
+  L.ellipse(-4, 10, 9, 4, 'g');
+  L.ellipse(-7, 11, 5, 2, 'h');
+  L.ellipse(0, 8, 5, 2, 'G');
+  // --- neck: an S curve from the collar up to the head
+  const neck = [[-2, 8], [-6, 13], [-6, 18], [-3, 22], [0, 25]];
+  const wd = [10, 9, 8, 8, 8];
+  for (let k = 0; k < neck.length - 1; k++) L.taper(neck[k][0], neck[k][1], neck[k + 1][0], neck[k + 1][1], 'g', wd[k], wd[k + 1]);
+  // white throat on the front side, dark streaks down it
+  const fr = [[2, 8], [-2, 13], [-2, 18], [1, 22], [4, 25]];
+  for (let k = 0; k < fr.length - 1; k++) L.taper(fr[k][0], fr[k][1], fr[k + 1][0], fr[k + 1][1], 'w', 4, 4);
+  for (let k = 0; k < fr.length - 1; k++) L.line(fr[k][0] - 3, fr[k][1], fr[k + 1][0] - 3, fr[k + 1][1], 'h', 1);
+  L.px(1, 10, 'G'); L.px(0, 11, 'G'); L.px(-1, 14, 'G'); L.px(-1, 15, 'G'); L.px(-1, 18, 'G'); L.px(0, 19, 'G');
+  // back edge shading of the neck
+  for (let k = 0; k < neck.length - 1; k++) L.line(neck[k][0] - 4, neck[k][1], neck[k + 1][0] - 4, neck[k + 1][1], 'G', 1);
+  // --- crest plume, swept far back (drawn before the head)
+  L.taper(-4, 35, -18, 37, 'c', 4, 2);
+  L.taper(-18, 37, -23, 35, 'c', 2, 1);
+  L.taper(-5, 33, -19, 31, 'c', 3, 1);
+  L.line(-19, 31, -22, 29, 'c', 1);
+  L.line(-10, 36, -17, 37, 'G', 1);
+  // --- head
+  L.ellipse(0, 30, 9, 7, 'w');
+  L.ellipse(-3, 26, 6, 3, 'W');
+  L.ellipse(-1, 35, 6, 2, 'h');
+  L.px(-6, 35, 'w'); L.px(-5, 36, 'w');
+  // black eye stripe running from the eye back into the plume
+  L.taper(5, 34, -7, 35, 'c', 2, 3);
+  // --- beak: long golden dagger, light on top
+  L.poly([[6, 33], [23, 27], [23, 26], [6, 27]], 'b');
+  L.poly([[6, 29], [23, 26], [6, 27]], 'B');
+  L.line(7, 32, 21, 27, 'y', 1);
+  L.line(7, 29, 22, 26, 'S', 1);
+  L.px(6, 30, 'B');
+  // --- eye: gold iris, dark pupil, calm half-closed lid, one glint
+  L.rect(1, 30, 4, 32, 'b');
+  L.rect(3, 30, 3, 31, 'c');
+  L.px(2, 31, 'y');
+  L.line(0, 33, 5, 33, 'c', 1);
+  L.line(1, 32, 4, 32, 'B');
+  L.px(4, 32, 'c'); L.px(3, 32, 'c');
+  L.px(2, 31, 'w');
+  // --- outline (dark storm indigo, not black)
+  const ol = L.c('o');
+  B.outline(ol);
+  // --- wind curls in the backdrop (no outline)
+  const curl = (cx, cy, r, k) => { for (let s = 0; s < 16; s++) { const a = s * 0.38 + k; const rr = r - s * 0.22; L.px(cx + Math.round(Math.cos(a) * rr), cy + Math.round(Math.sin(a) * rr), s < 5 ? 'w' : 'a'); } };
+  const bg = (x, y, k) => { if (!(B.get(L.X(x), L.Y(y)) >>> 24)) L.px(x, y, k); };
+  for (let x = -23; x <= -10; x++) bg(x, 44 - Math.round(Math.sin(x * 0.4) * 1.2), x < -14 ? 'A' : 'a');
+  for (let x = 10; x <= 22; x++) bg(x, 41 + Math.round(Math.sin(x * 0.5)), 'a');
+  for (let x = 13; x <= 23; x++) bg(x, 16 + Math.round(Math.sin(x * 0.6)), 'A');
+  void curl;
 }
 
 // ---------------------------------------------------------------------------
