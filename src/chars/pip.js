@@ -1450,7 +1450,7 @@ export default {
       const s = tab[k], t = f.world.fighters[+k];
       if (!t || t.dead || t.invisible || s.n <= 0) continue;
       if (s.t > CHILL_MELT - 90 && Math.floor(fr / 5) % 2) continue; // melting: blink
-      const y = Math.round(t.y - t.stats.h * (t.scale || 1) - 10);
+      const y = Math.round(t.y - t.stats.h * (t.scale || 1) - 7);
       const x0 = Math.round(t.x) - 10;
       for (let i = 0; i < CHILL_MAX; i++) {
         const x = x0 + i * 7, on = i < s.n;

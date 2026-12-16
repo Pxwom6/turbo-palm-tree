@@ -537,8 +537,8 @@ const anims = {
     dur: 34, keys: [
       { t: 0, ...STAND },
       { t: 6, ease: 'out', headFrame: 'atk', lean: -8, hip: [-2, -1], ...pole(-40, 40, 205), extra: { ...X0, cape: -30 } },
-      { t: 9, ease: 'in', lean: 16, hip: [3, -2], ...pole(70, 10, 95), legF: { to: [8, 0] }, extra: { ...X0, cape: -85, tail: -30, wick: 1 } },
-      { t: 11, ...pole(95, 5, 74) },
+      { t: 8, ease: 'in', lean: 16, hip: [3, -2], ...pole(70, 10, 95), legF: { to: [8, 0] }, extra: { ...X0, cape: -85, tail: -30, wick: 1 } },
+      { t: 10, ...pole(95, 5, 74) },
       { t: 18, ...pole(100, 5, 66) },
       { t: 34, ease: 'io', ...STAND },
     ],
@@ -577,10 +577,10 @@ const anims = {
   fstrong: {
     dur: 56, keys: [
       { t: 0, ...STAND, extra: { ...X0, lamp: 1 } },
-      { t: 8, ease: 'out', headFrame: 'atk', lean: -14, hip: [-2, 0], ...pole(165, 20, 205), armB: [120, 60], extra: { ...X0, lamp: 1, cape: -15, tail: 5 } },
-      { t: 12, lean: -10, ...pole(160, 20, 195) },
-      { t: 15, ease: 'in', lean: 24, hip: [4, -4], ...pole(80, 10, 100), armB: [30, 60], legF: { to: [10, 0] }, extra: { ...X0, lamp: 1, cape: -100, tail: -50, wick: 1 } },
-      { t: 18, ...pole(60, 10, 75) },
+      { t: 7, ease: 'out', headFrame: 'atk', lean: -14, hip: [-2, 0], ...pole(165, 20, 205), armB: [120, 60], extra: { ...X0, lamp: 1, cape: -15, tail: 5 } },
+      { t: 10, lean: -10, ...pole(160, 20, 195) },
+      { t: 13, ease: 'in', lean: 24, hip: [4, -4], ...pole(80, 10, 100), armB: [30, 60], legF: { to: [10, 0] }, extra: { ...X0, lamp: 1, cape: -100, tail: -50, wick: 1 } },
+      { t: 16, ...pole(60, 10, 75) },
       { t: 30, lean: 22, ...pole(58, 10, 72) },
       { t: 50, ease: 'io', ...STAND, extra: { ...X0, lamp: 1 } },
       { t: 56, extra: X0 },
@@ -628,9 +628,9 @@ const anims = {
   fair: {
     dur: 36, keys: [
       { t: 0, ...AIR },
-      { t: 5, ease: 'out', headFrame: 'atk', lean: -8, ...pole(170, 15, 205), extra: { ...AIR.extra, cape: -10 } },
-      { t: 8, ease: 'in', lean: 16, ...pole(80, 10, 100), extra: { ...AIR.extra, cape: -80, wick: 1 } },
-      { t: 11, ...pole(40, 10, 60) },
+      { t: 4, ease: 'out', headFrame: 'atk', lean: -8, ...pole(170, 15, 205), extra: { ...AIR.extra, cape: -10 } },
+      { t: 7, ease: 'in', lean: 16, ...pole(80, 10, 100), extra: { ...AIR.extra, cape: -80, wick: 1 } },
+      { t: 10, ...pole(40, 10, 60) },
       { t: 18, ...pole(36, 10, 55) },
       { t: 36, ease: 'io', ...AIR },
     ],
@@ -835,8 +835,8 @@ const moves = {
   ftilt: {
     anim: 'ftilt', total: 34, sfx: { 7: 'swingM' }, trail: TRAIL(7, 13),
     hitboxes: [
-      { start: 9, end: 11, at: 'wTip', r: 7, dmg: 10, angle: 38, bkb: 2.8, kbg: 2.5, ...LIGHT },
-      { start: 9, end: 11, at: 'wMid', r: 6, dmg: 7, angle: 38, bkb: 2.6, kbg: 2.1 },
+      { start: 8, end: 10, at: 'wTip', r: 7, dmg: 10, angle: 38, bkb: 2.8, kbg: 2.5, ...LIGHT },
+      { start: 8, end: 10, at: 'wMid', r: 6, dmg: 7, angle: 38, bkb: 2.6, kbg: 2.1 },
     ],
   },
   utilt: {
@@ -863,13 +863,13 @@ const moves = {
   },
 
   fstrong: {
-    anim: 'fstrong', total: 56, charge: { frame: 8, max: 60, mult: 0.4 }, sfx: { 13: 'swingL' }, trail: TRAIL(13, 19),
+    anim: 'fstrong', total: 54, charge: { frame: 7, max: 60, mult: 0.4 }, sfx: { 11: 'swingL' }, trail: TRAIL(11, 17),
     events: {
-      17: (f) => { const t = f.jointPos('wTip'); f.fx('lumen:burst', { world: true, x: t[0], y: t[1] + 4 }); f.sfx('explode', 0.5); },
+      15: (f) => { const t = f.jointPos('wTip'); f.fx('lumen:burst', { world: true, x: t[0], y: t[1] + 4 }); f.sfx('explode', 0.5); },
     },
     hitboxes: [
-      { start: 15, end: 18, at: 'wTip', off: [0, -3], r: 9, dmg: 16, angle: 38, bkb: 3.4, kbg: 6.3, element: 'fire' },
-      { start: 15, end: 18, at: 'wMid', r: 6, dmg: 12, angle: 40, bkb: 3.2, kbg: 5.0 },
+      { start: 13, end: 16, at: 'wTip', off: [0, -3], r: 9, dmg: 16, angle: 38, bkb: 3.4, kbg: 6.3, element: 'fire' },
+      { start: 13, end: 16, at: 'wMid', r: 6, dmg: 12, angle: 40, bkb: 3.2, kbg: 5.0 },
     ],
   },
   ustrong: {
@@ -900,8 +900,8 @@ const moves = {
   fair: {
     anim: 'fair', total: 36, landLag: 10, autocancel: [4, 24], sfx: { 6: 'swingM' }, trail: TRAIL(6, 13),
     hitboxes: [
-      { start: 8, end: 11, at: 'wTip', r: 7, dmg: 12, angle: 45, bkb: 2.9, kbg: 3.6, ...LIGHT },
-      { start: 8, end: 11, at: 'wMid', r: 6, dmg: 8, angle: 50, bkb: 2.7, kbg: 2.6 },
+      { start: 7, end: 10, at: 'wTip', r: 7, dmg: 12, angle: 45, bkb: 2.9, kbg: 3.6, ...LIGHT },
+      { start: 7, end: 10, at: 'wMid', r: 6, dmg: 8, angle: 50, bkb: 2.7, kbg: 2.6 },
     ],
   },
   bair: {
@@ -1003,6 +1003,7 @@ const moves = {
   // DAZZLE — a flash of lantern-light: reflects, stuns, spends every wisp.
   dspecial: {
     anim: 'dazzle', total: 40, gravity: 0.4, sfx: { 3: 'charge', 7: 'zap' },
+    invuln: [{ start: 3, end: 10 }], // the flash is blinding: nothing lands during it
     onStart(f, w) {
       const ws = myWisps(f, w);
       for (const p of ws) { p.data.launched = true; popAt(w, p, f.id); p.kill(); }
@@ -1014,7 +1015,7 @@ const moves = {
       { start: 7, end: 10, at: 'chest', r: 40, minCharge: 3, dmg: 12, angle: 65, bkb: 3.6, kbg: 5.6, dir: 'away', ...LIGHT },
       { start: 7, end: 10, at: 'chest', r: 30, minCharge: 2, dmg: 6, angle: 80, fixed: 1.2, stun: 50, dir: 'away', ...LIGHT },
       { start: 7, end: 10, at: 'chest', r: 24, minCharge: 1, dmg: 4, angle: 80, fixed: 1.0, stun: 40, dir: 'away', ...LIGHT },
-      { start: 7, end: 10, at: 'chest', r: 17, dmg: 2, angle: 80, fixed: 0.8, stun: 30, dir: 'away', ...LIGHT },
+      { start: 7, end: 10, at: 'chest', r: 19, dmg: 2, angle: 80, fixed: 0.8, stun: 30, dir: 'away', ...LIGHT },
     ],
     ai: { type: 'counter' },
   },

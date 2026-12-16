@@ -962,7 +962,6 @@ const projectiles = {
           px = x; py = y;
         }
         L.line(-13, 3, -6, 3, 'a', 1); L.line(-12, -4, -7, -4, 'a', 1); L.line(-9, 7, -4, 7, 'w', 1);
-        L.px(4 - i, 9, 'w');
       },
       outline: 'A',
     },
@@ -1249,11 +1248,15 @@ export default {
       const x = Math.round(cx + Math.cos(a) * 15), y = Math.round(cy + Math.sin(a) * 6);
       const back = Math.sin(a) < 0;
       const al = back ? 0.55 : 1;
-      R.rect(x - 1, y - 1, 2, 1, ca, al);
-      R.rect(x + 1, y, 1, 1, cA, al);
-      R.rect(x - 1, y + 1, 2, 1, ca, al);
-      R.rect(x - 2, y, 1, 1, cw, al);
-      R.rect(x - Math.round(Math.sin(a) * 3) - 2, y + Math.round(Math.cos(a) * 1), 2, 1, ca, al * 0.5);
+      // a tiny curl: arc over the top, hook underneath, bright core
+      R.rect(x - 1, y - 2, 3, 1, ca, al);
+      R.rect(x - 2, y - 1, 1, 2, ca, al);
+      R.rect(x + 2, y - 1, 1, 1, cA, al);
+      R.rect(x, y, 1, 1, cw, al);
+      R.rect(x - 1, y + 1, 3, 1, cA, al);
+      // short wake trailing behind its orbit
+      const tx = Math.round(-Math.sin(a) * 4), ty = Math.round(Math.cos(a) * 1.5);
+      R.rect(x + tx - 1, y + ty, 2, 1, ca, al * 0.45);
     }
   },
 };

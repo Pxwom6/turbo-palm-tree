@@ -1245,76 +1245,84 @@ const fx = {
 // Portrait
 
 function portrait(L) {
-  // shoulders: woven stem body and leaf pads
-  L.ellipse(0, 4, 14, 8, 'M');
-  L.ellipse(0, 5, 12, 7, 'm');
-  for (let y = 0; y < 12; y += 3) for (let x = -10; x <= 10; x += 4) L.line(x, y, x + 2, y + 2, 'M', 1);
-  leafP(L, -9, 10, -120, 16, 5, 'M', 'M', 'm');
-  leafP(L, 10, 10, 115, 17, 5, 'm', 'M', 'n');
-  // neck
-  L.rect(-3, 8, 3, 14, 'M');
-  // bloom (hair)
-  for (let k = 0; k < 15; k++) {
-    const u = k / 14 - 0.5;
-    const a = 180 + u * 150, d = dirv(a);
-    const len = 15 - Math.abs(u) * 6 + (k % 2 ? 2 : 0);
-    L.line(1, 33, 1 + d[0] * len, 33 + d[1] * len, 'p', 3);
+  const inE = (x, y, cx, cy, rx, ry) => ((x - cx) * (x - cx)) / (rx * rx) + ((y - cy) * (y - cy)) / (ry * ry) <= 1;
+  // --- shoulders: woven stem body with broad leaf pads
+  L.ellipse(0, 3, 14, 8, 'm');
+  for (let y = -4; y <= 11; y++) for (let x = -15; x <= 15; x++) {
+    if (!inE(x, y, 0, 3, 14, 8)) continue;
+    const weave = ((x + y * 2) % 6 + 6) % 6;
+    if (weave === 0) L.px(x, y, 'M');
+    else if (weave === 1 && x < 2) L.px(x, y, 'n');
+    if (x > 7 && weave < 3) L.px(x, y, 'M');
   }
-  L.ellipse(1, 37, 12, 7, 'p');
-  for (let k = 0; k < 15; k++) {
-    const u = k / 14 - 0.5;
-    const a = 180 + u * 150, d = dirv(a);
-    const len = 15 - Math.abs(u) * 6 + (k % 2 ? 2 : 0);
-    L.px(1 + d[0] * (len + 1), 33 + d[1] * (len + 1), 'q');
-    if (u < 0) L.line(1 + d[0] * len * 0.6, 33 + d[1] * len * 0.6, 1 + d[0] * len, 33 + d[1] * len, 'q', 1);
-    else L.line(1 + d[0] * len * 0.3, 33 + d[1] * len * 0.3, 1 + d[0] * len * 0.7, 33 + d[1] * len * 0.7, 'P', 1);
+  leaf(L, -8, 9, -118, 17, 5.5, 'M', 'M', 'm');
+  leaf(L, 9, 9, 116, 18, 5.5, 'm', 'M', 'n');
+  L.rect(-3, 7, 3, 12, 'M'); L.rect(-3, 9, -1, 12, 'm');
+
+  // --- the bloom: a dome of magenta filaments, spiky at the rim
+  const BX = 1, BY = 30;
+  L.ellipse(BX, BY + 5, 13, 7, 'p');
+  for (let k = 0; k < 25; k++) {
+    const u = k / 24 - 0.5;
+    const d = dirv(180 + u * 172);
+    const len = 15 + (k % 3) * 1.6 - Math.abs(u) * 5;
+    const c = u > 0.22 ? 'P' : 'p';
+    L.line(BX + d[0] * 6, BY + d[1] * 6, BX + d[0] * len, BY + d[1] * len, c, k % 2 ? 1 : 2);
+    L.px(BX + d[0] * (len + 1), BY + d[1] * (len + 1), u < 0.05 ? 'q' : c);
   }
-  // bulb face
-  L.ellipse(0, 24, 13, 11, 'g');
-  L.ellipse(3, 21, 10, 8, 'g');
-  // shading: bottom/right shade, top-left light
-  for (let y = 12; y <= 36; y++) for (let x = -14; x <= 14; x++) {
-    const inF = (x * x) / 169 + ((y - 24) * (y - 24)) / 121 <= 1;
-    if (!inF) continue;
-    const v = (x * 0.55 - (y - 24) * 0.8);
+  // strand shading inside the dome: light upper-left, deep magenta lower-right
+  for (let y = BY; y <= BY + 18; y++) for (let x = -14; x <= 16; x++) {
+    if (!inE(x, y, BX, BY + 5, 12, 7)) continue;
+    const v = (x - BX) * 0.5 - (y - BY - 5) * 0.8;
+    const strand = ((x * 2 + y) % 5 + 5) % 5 === 0;
+    if (v > 3.5 || (strand && v > -1)) L.px(x, y, 'P');
+    else if (v < -4.5 && !strand) L.px(x, y, 'q');
+  }
+  // --- bulb face
+  const FY = 21;
+  L.ellipse(0, FY, 13, 11, 'g');
+  for (let y = FY - 12; y <= FY + 12; y++) for (let x = -14; x <= 14; x++) {
+    if (!inE(x, y, 0, FY, 13, 11)) continue;
+    const v = x * 0.55 - (y - FY) * 0.75;
     if (v > 6.5) L.px(x, y, 'G');
-    else if (v < -8) L.px(x, y, 'l');
+    else if (v < -7.5) L.px(x, y, 'l');
   }
-  // bract scales on the crown of the bulb, cupping the bloom
+  // bract scales cupping the bloom (point upward)
   for (let k = -5; k <= 5; k++) {
-    const x = k * 2.4, y = 33 - Math.abs(k) * 0.9;
-    L.poly([[x - 2, y - 2], [x + 2, y - 2], [x, y + 3]], k < 0 ? 'l' : 'g');
-    L.px(x, y + 3, k < 2 ? 'l' : 'G');
-    L.px(x + 1, y - 1, 'G');
+    const x = k * 2.5 + 0.5, y = FY + 10 - Math.abs(k) * 0.8;
+    L.poly([[x - 2, y - 1], [x + 2, y - 1], [x, y + 4]], k < 1 ? 'l' : 'g');
+    L.px(x + 1, y, 'G'); L.px(x, y + 4, k < 1 ? 'l' : 'G');
   }
-  // side spikes
-  L.poly([[-13, 26], [-17, 28], [-13, 23]], 'g'); L.poly([[13, 27], [17, 29], [13, 24]], 'G');
-  L.poly([[-12, 18], [-16, 17], [-12, 21]], 'G'); L.poly([[12, 18], [16, 16], [11, 21]], 'G');
-  // eyes: big glowing yellow-green, mischievous lids
-  eyeP(L, -5, 24, 1); eyeP(L, 6, 24, 0);
-  // brows: angled down toward centre
-  L.line(-9, 29, -3, 28, 'G', 1); L.line(3, 28, 10, 30, 'G', 1);
-  L.line(-8, 30, -4, 29, 'o', 1); L.line(4, 29, 9, 31, 'o', 1);
-  // grin: crooked, wider on the right with a little fang
-  L.line(-6, 17, -2, 15, 'o', 1); L.line(-2, 15, 4, 15, 'o', 1); L.line(4, 15, 9, 18, 'o', 1);
-  L.line(-4, 16, 6, 16, 'k', 1); L.line(-1, 17, 6, 17, 'k', 1);
-  L.px(5, 16, 'w'); L.px(0, 16, 'w');
-  L.px(10, 19, 'o'); L.px(-7, 18, 'o');
+  // spiky side bracts
+  L.poly([[-12, FY + 3], [-18, FY + 6], [-12, FY]], 'g'); L.px(-17, FY + 5, 'l');
+  L.poly([[12, FY + 3], [18, FY + 6], [12, FY]], 'G');
+  L.poly([[-12, FY - 4], [-16, FY - 6], [-11, FY - 1]], 'G');
+  L.poly([[12, FY - 4], [16, FY - 6], [11, FY - 1]], 'G');
+  // eyes: glowing yellow-green, heavy mischievous lids
+  eyeP(L, -5, FY + 1); eyeP(L, 6, FY + 1);
+  // brows tilted down toward the middle
+  L.line(-9, FY + 6, -3, FY + 5, 'o', 1); L.line(3, FY + 5, 10, FY + 7, 'o', 1);
+  // crooked grin with a little fang
+  L.line(-6, FY - 5, -3, FY - 7, 'o', 1); L.line(-3, FY - 7, 4, FY - 7, 'o', 1); L.line(4, FY - 7, 9, FY - 4, 'o', 1);
+  L.line(-3, FY - 6, 5, FY - 6, 'k', 1); L.line(5, FY - 5, 7, FY - 5, 'k', 1);
+  L.px(-1, FY - 6, 'w'); L.px(4, FY - 6, 'w');
+  L.px(-7, FY - 4, 'o'); L.px(10, FY - 3, 'o');
   // cheeks
-  L.px(-9, 19, 'P'); L.px(-10, 19, 'q'); L.px(10, 21, 'P');
+  L.px(-9, FY - 3, 'q'); L.px(-10, FY - 3, 'P'); L.px(10, FY - 1, 'P');
+  // dark tinted outline around the whole bust
+  L.buf.outline(L.c('o'));
 }
 
 function leafP(L, x, y, a, len, hw, col, sh, hi) { leaf(L, x, y, a, len, hw, col, sh, hi); }
 
-function eyeP(L, x, y, back) {
+function eyeP(L, x, y) {
   L.ellipse(x, y, 3, 3, 'o');
   L.ellipse(x, y, 2, 2, 'e');
-  L.px(x + 1, y - 1, 'o'); L.px(x + 1, y, 'o'); L.px(x + 2, y - 1, 'o');
-  L.px(x - 1, y + 1, 'w');
-  // heavy upper lid: a mischievous half-closed look
+  L.px(x + 1, y - 1, 'o'); L.px(x + 1, y, 'o'); L.px(x + 2, y - 1, 'o'); L.px(x + 1, y - 2, 'o');
+  L.px(x - 1, y + 1, 'w'); L.px(x - 2, y, 'l');
+  // heavy upper lid
   L.line(x - 3, y + 2, x + 3, y + 2, 'G', 1);
   L.line(x - 3, y + 3, x + 3, y + 3, 'o', 1);
-  void back;
 }
 
 // ---------------------------------------------------------------------------
@@ -1345,7 +1353,7 @@ export default {
   projectiles,
   fx,
   portrait,
-  portraitBg: ['#3d5a3a', '#1c2a22'],
+  portraitBg: ['#3b4f86', '#171a34'],
   onSpawn(f) { f.data.bloomPulse = 0; },
   meter(f) {
     const n = f && f.world ? garden(f, f.world).length : 0;
